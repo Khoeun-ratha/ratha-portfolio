@@ -30,6 +30,9 @@ class _ContactFormState extends State<ContactForm> {
   var _sentName = '';
   var _thanks = false;
 
+  /// Off until the first Send; then errors update as the user types.
+  var _autovalidate = AutovalidateMode.disabled;
+
   @override
   void dispose() {
     _name.dispose();
@@ -40,7 +43,10 @@ class _ContactFormState extends State<ContactForm> {
 
   Future<void> _submit() async {
     if (_state != _SendState.idle) return;
-    setState(() => _failed = false);
+    setState(() {
+      _failed = false;
+      _autovalidate = AutovalidateMode.onUserInteraction;
+    });
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() => _state = _SendState.sending);
@@ -62,7 +68,10 @@ class _ContactFormState extends State<ContactForm> {
       _name.clear();
       _email.clear();
       _message.clear();
-      setState(() => _thanks = true);
+      setState(() {
+        _thanks = true;
+        _autovalidate = AutovalidateMode.disabled;
+      });
     } catch (e) {
       debugPrint('[portfolio] sendMessage failed: $e');
       if (!mounted) return;
@@ -114,6 +123,7 @@ class _ContactFormState extends State<ContactForm> {
 
     return Form(
       key: _formKey,
+      autovalidateMode: _autovalidate,
       child: AutofillGroup(
         child: Column(
           key: const ValueKey('form'),

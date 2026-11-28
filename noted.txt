@@ -464,11 +464,25 @@ content not writable, invalid message rejected.
 ---------------------------------------------------------------------
 STEP 9 - TEST
 ---------------------------------------------------------------------
-[ ] flutter run -d chrome  -> click every section, link, button
-[ ] Test small / medium / large widths (Chrome DevTools device toolbar)
-[ ] Send a test message, confirm it appears in Firestore
-[ ] Proofread all text
-[ ] Check images load fast
+DONE 2026-11-28 (in real Chrome, debug build with sample content):
+[x] flutter run -d chrome -> nav links scroll + highlight, project card
+    opens details, Escape closes it, light/dark toggle, choice kept
+    after reload
+[x] Widths: desktop 1536, tablet 820, phone 390 - layouts correct,
+    phone hamburger menu opens and scrolls to sections
+[x] Sent a real test message -> appears in Firestore console
+    (messages: name "Step 9 Test", server createdAt). Delete it in the
+    console when you like.
+[x] Fixed from testing: form errors now clear while you type after the
+    first Send (they used to stay until the next Send)
+[x] Automated: 23 Flutter tests + 9 security-rule tests pass
+[ ] Proofread all text   -> after your real content is in Firestore
+[ ] Check images load fast -> after you add photo + screenshots
+    (profile.jpg is missing now: a 404 in the console, initials shown)
+
+Re-run anytime:
+    flutter test
+    firebase emulators:exec --only firestore --project demo-portfolio-rules "npm --prefix rules-test test"
 
 
 ---------------------------------------------------------------------

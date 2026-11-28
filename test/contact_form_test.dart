@@ -110,6 +110,17 @@ void main() {
     expect(repo.sent, hasLength(1));
   });
 
+  testWidgets('errors clear as soon as a field is fixed', (tester) async {
+    await tester.pumpWidget(host(FakeRepo()));
+    await tester.tap(find.text('Send message'));
+    await tester.pump();
+    expect(find.text('Please enter your name'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField).at(0), 'Dara');
+    await tester.pump();
+    expect(find.text('Please enter your name'), findsNothing);
+    expect(find.text('Please enter your email'), findsOneWidget);
+  });
+
   test('limits match the Step 8 rule (size() < 100 / 200 / 2000)', () {
     expect(ContactMessage.validateName('a' * 99), isNull);
     expect(ContactMessage.validateName('a' * 100), isNotNull);
