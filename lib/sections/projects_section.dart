@@ -138,41 +138,194 @@ class ProjectCard extends StatelessWidget {
 }
 
 /// Screenshot, or a soft gradient tile with the first letter.
+/// Card image: the branded cover when the project has one, otherwise the
+/// screenshot (or a letter tile). [screenshotFirst] is used by the details
+/// dialog to prefer the real screenshot.
 class ProjectImage extends StatelessWidget {
-  const ProjectImage({super.key, required this.project});
+  const ProjectImage({
+    super.key,
+    required this.project,
+    this.screenshotFirst = false,
+  });
 
   final Project project;
+  final bool screenshotFirst;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final hasShot = project.imageUrl.trim().isNotEmpty;
+    if (project.hasCover && !(screenshotFirst && hasShot)) {
+      return ProjectCover(project: project);
+    }
     final letter = project.title.trim().isEmpty
         ? '?'
         : project.title.trim()[0].toUpperCase();
     return SmartImage(
       project.imageUrl,
       semanticLabel: 'Screenshot of ${project.title}',
-      placeholder: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              p.primary.withValues(alpha: 0.18),
-              p.accent.withValues(alpha: 0.12),
-            ],
-          ),
+      placeholder: project.hasCover
+          ? ProjectCover(project: project)
+          : Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    p.primary.withValues(alpha: 0.18),
+                    p.accent.withValues(alpha: 0.12),
+                  ],
+                ),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                letter,
+                style: context.text.displayMedium?.copyWith(
+                  color: p.primary.withValues(alpha: 0.7),
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+/// Branded cover: gradient in the product's colors, soft circles and dots,
+/// the logo (or a designed mark) on a white tile with a shadow.
+class ProjectCover extends StatelessWidget {
+  const ProjectCover({super.key, required this.project});
+
+  final Project project;
+
+  static Color? parseHex(String hex) {
+    final h = hex.replaceFirst('#', '').trim();
+    final v = int.tryParse(h.length == 6 ? 'FF$h' : h, radix: 16);
+    return v == null ? null : Color(v);
+  }
+
+  static IconData markFor(String key) => switch (key) {
+    'shield' => Icons.shield_outlined,
+    'leaf' => Icons.eco_rounded,
+    'bag' => Icons.shopping_bag_outlined,
+    'book' => Icons.menu_book_rounded,
+    'globe' => Icons.public_rounded,
+    'chart' => Icons.insights_rounded,
+    'phone' => Icons.phone_iphone_rounded,
+    _ => Icons.code_rounded,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final parsed = [for (final c in project.colors) ?parseHex(c)];
+    final colors = switch (parsed.length) {
+      0 => [p.ctaStart, p.ctaEnd],
+      1 => [parsed.first, Color.lerp(parsed.first, Colors.black, 0.35)!],
+      _ => parsed,
+    };
+    final markColor = colors.first;
+    final wide = project.logoWide;
+
+    final logo = project.logoUrl.isNotEmpty
+        ? SmartImage(
+            project.logoUrl,
+            fit: BoxFit.contain,
+            semanticLabel: '${project.title} logo',
+            placeholder: Icon(markFor(project.logoIcon), color: markColor),
+          )
+        : FittedBox(
+            child: Icon(
+              markFor(project.logoIcon),
+              color: markColor,
+              semanticLabel: '${project.title} logo',
+            ),
+          );
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
         ),
-        alignment: Alignment.center,
-        child: Text(
-          letter,
-          style: context.text.displayMedium?.copyWith(
-            color: p.primary.withValues(alpha: 0.7),
+      ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const RepaintBoundary(child: CustomPaint(painter: _CoverPainter())),
+          // light sheen from the top
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.white.withValues(alpha: 0.14),
+                  Colors.white.withValues(alpha: 0),
+                ],
+                stops: const [0, 0.6],
+              ),
+            ),
           ),
-        ),
+          Center(
+            child: Container(
+              width: wide ? 176 : 88,
+              height: wide ? 72 : 88,
+              padding: EdgeInsets.all(wide ? 12 : 18),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.28),
+                    blurRadius: 28,
+                    offset: const Offset(0, 12),
+                  ),
+                ],
+              ),
+              child: logo,
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+/// Decorative rings and dots in white, low opacity.
+class _CoverPainter extends CustomPainter {
+  const _CoverPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = Colors.white.withValues(alpha: 0.12);
+    for (final r in [0.28, 0.42, 0.56]) {
+      canvas.drawCircle(Offset(w * 0.5, h * 0.5), w * r, ring);
+    }
+    canvas.drawCircle(
+      Offset(w * 0.95, h * 0.05),
+      w * 0.32,
+      Paint()..color = Colors.white.withValues(alpha: 0.07),
+    );
+    canvas.drawCircle(
+      Offset(w * 0.02, h * 1.0),
+      w * 0.26,
+      Paint()..color = Colors.black.withValues(alpha: 0.10),
+    );
+    final dot = Paint()..color = Colors.white.withValues(alpha: 0.16);
+    const gap = 18.0;
+    for (var y = gap; y < h * 0.45; y += gap) {
+      for (var x = gap; x < w * 0.30; x += gap) {
+        canvas.drawCircle(Offset(x, y), 1.1, dot);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CoverPainter oldDelegate) => false;
 }
 
 class _FeaturedBadge extends StatelessWidget {
@@ -288,7 +441,10 @@ class _ProjectDialog extends StatelessWidget {
                 children: [
                   AspectRatio(
                     aspectRatio: 16 / 9,
-                    child: ProjectImage(project: project),
+                    child: ProjectImage(
+                      project: project,
+                      screenshotFirst: true,
+                    ),
                   ),
                   Positioned(
                     top: AppSpacing.xs,

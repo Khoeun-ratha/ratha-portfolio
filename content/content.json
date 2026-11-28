@@ -238,7 +238,12 @@
       "liveUrl": "https://crimetip.police.gov.kh/",
       "githubUrl": "",
       "order": 1,
-      "featured": true
+      "featured": true,
+      "logoIcon": "shield",
+      "colors": [
+        "#1E3A8A",
+        "#0F172A"
+      ]
     },
     "globeso": {
       "title": "GlobeSO SuperApp",
@@ -252,7 +257,12 @@
       "liveUrl": "https://globeso.com/",
       "githubUrl": "",
       "order": 2,
-      "featured": true
+      "featured": true,
+      "logoUrl": "assets/images/logos/globeso.png",
+      "colors": [
+        "#047857",
+        "#0E7490"
+      ]
     },
     "agritech": {
       "title": "AgriTech Farm Management",
@@ -269,7 +279,12 @@
       "liveUrl": "https://agritech.icloud-erp.com/dashboard",
       "githubUrl": "",
       "order": 3,
-      "featured": false
+      "featured": false,
+      "logoIcon": "leaf",
+      "colors": [
+        "#65A30D",
+        "#166534"
+      ]
     },
     "eragold": {
       "title": "Eragold E-commerce Back Office",
@@ -283,7 +298,12 @@
       "liveUrl": "https://eragold.globeso.com/dashboard",
       "githubUrl": "",
       "order": 4,
-      "featured": false
+      "featured": false,
+      "logoIcon": "bag",
+      "colors": [
+        "#B91C1C",
+        "#D97706"
+      ]
     },
     "digital-kirivong": {
       "title": "Digital Kirivong",
@@ -299,7 +319,13 @@
       "liveUrl": "https://digital-library.cloudnet.com.kh/",
       "githubUrl": "",
       "order": 5,
-      "featured": false
+      "featured": false,
+      "logoUrl": "assets/images/logos/kirivong.png",
+      "logoWide": true,
+      "colors": [
+        "#EA580C",
+        "#7C2D12"
+      ]
     }
   },
   "experience": {

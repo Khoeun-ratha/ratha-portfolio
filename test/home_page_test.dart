@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfolio/data/sample_content.dart';
+import 'package:portfolio/models/models.dart';
 import 'package:portfolio/pages/home_page.dart';
 import 'package:portfolio/sections/projects_section.dart';
 import 'package:portfolio/sections/skills_section.dart';
@@ -223,6 +224,40 @@ void main() {
       final c = TechIcon.of('GitHub').colorOn(darkSurface, text, text);
       final l1 = c.computeLuminance(), l2 = darkSurface.computeLuminance();
       expect((l1 + 0.05) / (l2 + 0.05), greaterThanOrEqualTo(3.5));
+    });
+
+    test('project covers: hex colors and when to show them', () {
+      expect(ProjectCover.parseHex('#1E3A8A'), const Color(0xFF1E3A8A));
+      expect(ProjectCover.parseHex('nope'), isNull);
+      const plain = Project(
+        id: 'a',
+        title: 'A',
+        summary: '',
+        description: '',
+        techStack: [],
+        imageUrl: 'x.png',
+        liveUrl: '',
+        githubUrl: '',
+        order: 1,
+        featured: false,
+      );
+      expect(plain.hasCover, isFalse);
+      const branded = Project(
+        id: 'b',
+        title: 'B',
+        summary: '',
+        description: '',
+        techStack: [],
+        imageUrl: '',
+        liveUrl: '',
+        githubUrl: '',
+        order: 1,
+        featured: false,
+        logoIcon: 'leaf',
+        colors: ['#65A30D'],
+      );
+      expect(branded.hasCover, isTrue);
+      expect(Project.fromMap('b', branded.toMap()).colors, ['#65A30D']);
     });
 
     test('featured projects first', () {

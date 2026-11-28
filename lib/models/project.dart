@@ -11,6 +11,10 @@ class Project {
     required this.githubUrl,
     required this.order,
     required this.featured,
+    this.logoUrl = '',
+    this.logoIcon = '',
+    this.logoWide = false,
+    this.colors = const [],
   });
 
   final String id;
@@ -23,12 +27,31 @@ class Project {
   final String description;
   final List<String> techStack;
 
-  /// Asset path (assets/images/projects/x.png) or full https URL.
+  /// Screenshot: asset path (assets/images/projects/x.png) or https URL.
+  /// Shown in the details dialog (and on the card if there is no cover).
   final String imageUrl;
   final String liveUrl;
   final String githubUrl;
   final int order;
   final bool featured;
+
+  /// Product logo for the branded card cover (asset path or https URL).
+  final String logoUrl;
+
+  /// Designed mark when there is no usable logo: shield, leaf, bag, book,
+  /// globe, chart, phone, code.
+  final String logoIcon;
+
+  /// Logo is a wide wordmark (gets a wider tile).
+  final bool logoWide;
+
+  /// Cover gradient, 1-3 hex colors like "#1E3A8A".
+  final List<String> colors;
+
+  /// True when the card should show the branded cover instead of the
+  /// screenshot.
+  bool get hasCover =>
+      logoUrl.isNotEmpty || logoIcon.isNotEmpty || colors.isNotEmpty;
 
   factory Project.fromMap(String id, Map<String, dynamic> m) => Project(
     id: id,
@@ -41,6 +64,10 @@ class Project {
     githubUrl: m['githubUrl'] as String? ?? '',
     order: (m['order'] as num?)?.toInt() ?? 0,
     featured: m['featured'] as bool? ?? false,
+    logoUrl: m['logoUrl'] as String? ?? '',
+    logoIcon: m['logoIcon'] as String? ?? '',
+    logoWide: m['logoWide'] as bool? ?? false,
+    colors: [for (final c in (m['colors'] as List?) ?? const []) c.toString()],
   );
 
   Map<String, dynamic> toMap() => {
@@ -53,5 +80,9 @@ class Project {
     'githubUrl': githubUrl,
     'order': order,
     'featured': featured,
+    'logoUrl': logoUrl,
+    'logoIcon': logoIcon,
+    'logoWide': logoWide,
+    'colors': colors,
   };
 }
