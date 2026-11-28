@@ -33,6 +33,7 @@ class HeroSection extends StatelessWidget {
     final screenH = MediaQuery.sizeOf(context).height;
     return Stack(
       children: [
+        const Positioned.fill(child: IgnorePointer(child: _Aurora())),
         Positioned.fill(
           child: IgnorePointer(
             child: RepaintBoundary(
@@ -100,7 +101,8 @@ class _HeroContent extends StatelessWidget {
     final align = wide ? WrapAlignment.start : WrapAlignment.center;
 
     var i = 0;
-    Widget line(Widget child) => Reveal(delay: 100 + (i++) * 90, child: child);
+    Widget line(Widget child) =>
+        Reveal(delay: 100 + (i++) * 90, blur: true, child: child);
 
     final text = Column(
       crossAxisAlignment: wide
@@ -136,6 +138,7 @@ class _HeroContent extends StatelessWidget {
         line(
           GradientText(
             profile.name,
+            shimmer: true,
             style: t.displayLarge?.copyWith(fontWeight: FontWeight.w800),
           ),
         ),
@@ -364,6 +367,83 @@ class _StatsRow extends StatelessWidget {
   }
 }
 
+/// Three soft aurora lights (blue, violet, cyan) behind the hero.
+/// Static on purpose: animating them repainted the whole hero every frame
+/// (measured ~36 fps), for motion nobody could really see.
+class _Aurora extends StatelessWidget {
+  const _Aurora();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final a = context.isDark ? 0.22 : 0.10;
+    return RepaintBoundary(
+      child: CustomPaint(
+        painter: _AuroraPainter(
+          t: const AlwaysStoppedAnimation(0.08),
+          colors: [
+            p.primary.withValues(alpha: a),
+            p.accent.withValues(alpha: a),
+            p.accent2.withValues(alpha: a * 0.8),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AuroraPainter extends CustomPainter {
+  _AuroraPainter({required this.t, required this.colors}) : super(repaint: t);
+
+  final Animation<double> t;
+  final List<Color> colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final a = t.value * 2 * math.pi;
+    // Each light moves on its own slow loop.
+    final blobs = [
+      (
+        Offset(
+          w * (0.70 + 0.08 * math.cos(a)),
+          h * (0.30 + 0.10 * math.sin(a)),
+        ),
+        0.42,
+      ),
+      (
+        Offset(
+          w * (0.88 + 0.06 * math.sin(a * 2)),
+          h * (0.62 + 0.08 * math.cos(a)),
+        ),
+        0.36,
+      ),
+      (
+        Offset(
+          w * (0.20 + 0.10 * math.sin(a)),
+          h * (0.80 + 0.06 * math.cos(a * 2)),
+        ),
+        0.32,
+      ),
+    ];
+    for (var i = 0; i < blobs.length; i++) {
+      final (c, r) = blobs[i];
+      final radius = size.longestSide * r;
+      canvas.drawCircle(
+        c,
+        radius,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [colors[i], colors[i].withValues(alpha: 0)],
+          ).createShader(Rect.fromCircle(center: c, radius: radius)),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_AuroraPainter old) => old.colors != colors;
+}
+
 /// Faint dot grid that fades out from a soft glow at the top right.
 class _DotGridPainter extends CustomPainter {
   _DotGridPainter({required this.color, required this.glow});
@@ -375,14 +455,6 @@ class _DotGridPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width * 0.75, size.height * 0.35);
     final maxD = size.longestSide * 0.7;
-    canvas.drawCircle(
-      center,
-      maxD * 0.6,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [glow.withValues(alpha: 0.10), glow.withValues(alpha: 0)],
-        ).createShader(Rect.fromCircle(center: center, radius: maxD * 0.6)),
-    );
     const gap = 26.0;
     final dot = Paint();
     for (var y = gap / 2; y < size.height; y += gap) {
@@ -459,7 +531,9 @@ class _Roles extends StatelessWidget {
       child: Align(
         alignment: center ? Alignment.topCenter : Alignment.topLeft,
         child: AnimatedTextKit(
-          key: ValueKey(roles),
+          key: ValueKey(
+            '$roles|${context.brightness}',
+          ), // restart with new colors on theme change
           pause: const Duration(milliseconds: 1600),
           isRepeatingAnimation: list.length > 1,
           totalRepeatCount: 2,
@@ -577,10 +651,11 @@ class _HeroPhotoState extends State<_HeroPhoto>
                     colors: [
                       p.primary,
                       p.accent,
+                      p.accent2,
                       p.primary.withValues(alpha: 0.15),
                       p.primary,
                     ],
-                    stops: const [0, 0.35, 0.7, 1],
+                    stops: const [0, 0.3, 0.55, 0.8, 1],
                   ),
                 ),
               ),

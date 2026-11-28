@@ -16,6 +16,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.primary,
     required this.onPrimary,
     required this.accent,
+    required this.accent2,
+    required this.ctaStart,
+    required this.ctaEnd,
     required this.success,
     required this.error,
   });
@@ -32,6 +35,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Highlights and gradient end only. Not for body text
   /// (too little contrast on light backgrounds).
   final Color accent;
+
+  /// Third aurora color (cyan). Decoration only.
+  final Color accent2;
+
+  /// Gradient call-to-action buttons (white text on top).
+  final Color ctaStart;
+  final Color ctaEnd;
   final Color success;
   final Color error;
 
@@ -45,6 +55,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     primary: AppColors.primaryLight,
     onPrimary: AppColors.onPrimaryLight,
     accent: AppColors.accentLight,
+    accent2: AppColors.accent2Light,
+    ctaStart: AppColors.ctaStartLight,
+    ctaEnd: AppColors.ctaEndLight,
     success: AppColors.successLight,
     error: AppColors.errorLight,
   );
@@ -59,14 +72,24 @@ class AppPalette extends ThemeExtension<AppPalette> {
     primary: AppColors.primaryDark,
     onPrimary: AppColors.onPrimaryDark,
     accent: AppColors.accentDark,
+    accent2: AppColors.accent2Dark,
+    ctaStart: AppColors.ctaStartDark,
+    ctaEnd: AppColors.ctaEndDark,
     success: AppColors.successDark,
     error: AppColors.errorDark,
   );
 
-  /// Primary -> accent, left to right. Use in 1-3 places max
-  /// (hero name, primary CTA, section underline).
+  /// Aurora: primary -> accent -> accent2. Use sparingly
+  /// (hero name, title bars, borders on hover).
   LinearGradient get brandGradient => LinearGradient(
-    colors: [primary, accent],
+    colors: [primary, accent, accent2],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+
+  /// Gradient for primary buttons (white text).
+  LinearGradient get ctaGradient => LinearGradient(
+    colors: [ctaStart, ctaEnd],
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
   );
@@ -82,6 +105,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? primary,
     Color? onPrimary,
     Color? accent,
+    Color? accent2,
+    Color? ctaStart,
+    Color? ctaEnd,
     Color? success,
     Color? error,
   }) => AppPalette(
@@ -94,6 +120,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
     primary: primary ?? this.primary,
     onPrimary: onPrimary ?? this.onPrimary,
     accent: accent ?? this.accent,
+    accent2: accent2 ?? this.accent2,
+    ctaStart: ctaStart ?? this.ctaStart,
+    ctaEnd: ctaEnd ?? this.ctaEnd,
     success: success ?? this.success,
     error: error ?? this.error,
   );
@@ -112,6 +141,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
       primary: l(primary, other.primary),
       onPrimary: l(onPrimary, other.onPrimary),
       accent: l(accent, other.accent),
+      accent2: l(accent2, other.accent2),
+      ctaStart: l(ctaStart, other.ctaStart),
+      ctaEnd: l(ctaEnd, other.ctaEnd),
       success: l(success, other.success),
       error: l(error, other.error),
     );

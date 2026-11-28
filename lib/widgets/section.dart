@@ -50,6 +50,7 @@ class Section extends StatelessWidget {
               children: [
                 if (title != null) ...[
                   Reveal(
+                    blur: true,
                     child: SectionTitle(
                       title!,
                       eyebrow: eyebrow,

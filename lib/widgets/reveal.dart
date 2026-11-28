@@ -15,6 +15,7 @@ class Reveal extends StatelessWidget {
     required this.child,
     this.delay = 0,
     this.pop = false,
+    this.blur = false,
   });
 
   final Widget child;
@@ -25,18 +26,30 @@ class Reveal extends StatelessWidget {
   /// Scale up with a spring instead of sliding up (chips, badges).
   final bool pop;
 
+  /// Also come into focus (blur -> sharp). Use on a few large items only.
+  final bool blur;
+
   @override
   Widget build(BuildContext context) {
     if (context.reduceMotion) return child;
     return RevealBuilder(
       builder: (context, visible) {
-        final a = child
+        var a = child
             .animate(target: visible ? 1 : 0)
             .fadeIn(
               duration: AppMotion.entrance,
               delay: delay.ms,
               curve: AppMotion.entranceCurve,
             );
+        if (blur) {
+          a = a.blurXY(
+            begin: 8,
+            end: 0,
+            duration: AppMotion.entrance,
+            delay: delay.ms,
+            curve: AppMotion.entranceCurve,
+          );
+        }
         return pop
             ? a.scaleXY(
                 begin: 0.8,

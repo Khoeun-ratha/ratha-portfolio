@@ -198,32 +198,26 @@ DONE 2026-11-28 (code in lib/theme/ + lib/widgets/):
 Rule: one design system in code (lib/theme/), every widget uses it.
 Never hard-code a color or size inside a section.
 
-A) COLOR PALETTE (professional: neutral base + 1 primary + 1 accent)
+A) COLOR PALETTE ("aurora", updated 2026-11-28; source of truth:
+   lib/theme/app_colors.dart)
 
   Token              LIGHT MODE     DARK MODE      Used for
   -----------------  -------------  -------------  --------------------------
-  background         #FFFFFF        #0B1120        page background
-  surface            #F8FAFC        #111827        cards, nav bar
-  surfaceVariant     #F1F5F9        #1E293B        chips, inputs, hover
-  border             #E2E8F0        #1E293B        card borders, dividers
-  textPrimary        #0F172A        #F1F5F9        headings, body
+  background         #FFFFFF        #060912        page background
+  surface            #F7F9FD        #0D1322        cards, nav bar
+  surfaceVariant     #EEF2FA        #161E31        chips, inputs, hover
+  border             #E2E8F0        #1F2A40        card borders, dividers
+  textPrimary        #0B1220        #E8EDF7        headings, body
   textSecondary      #475569        #94A3B8        captions, dates
-  primary            #1E40AF        #60A5FA        buttons, links, active nav
-                     (navy to match the CV; was indigo #4F46E5 / #818CF8)
-  onPrimary          #FFFFFF        #0B1120        text on primary buttons
-  accent             #0284C7        #38BDF8        highlights, gradient end
-  success            #15803D        #4ADE80        "message sent"
-                     (was #16A34A: only 3.3:1 on white)
+  primary (blue)     #1D4ED8        #60A5FA        links, active nav, icons
+  accent (violet)    #7C3AED        #A78BFA        gradient middle
+  accent2 (cyan)     #0891B2        #22D3EE        gradient end (decor only)
+  CTA gradient       #1D4ED8>#7C3AED #2563EB>#7C3AED  buttons, white text
+  success            #15803D        #4ADE80        "message sent", open pill
   error              #DC2626        #F87171        form errors
 
-  accent is NOT for text in light mode (2.4:1) - gradients/highlights only.
-
-  Hero gradient: primary -> accent (left to right), used sparingly
-  (hero name, primary button, section underline). Too much gradient
-  looks cheap; 1-3 places max.
-
-  Check contrast: text on background must be >= 4.5:1
-  (https://webaim.org/resources/contrastchecker/)
+  Aurora gradient = primary -> accent -> accent2: hero name (shimmer),
+  title bars, photo ring, card borders on hover. All text >= 4.5:1.
 
 B) TYPOGRAPHY (Google Fonts)
   Headings : "Plus Jakarta Sans" or "Poppins"  (600-700 weight)

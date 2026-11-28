@@ -39,12 +39,57 @@ class _ArrowButtonState extends State<ArrowButton> {
         ),
       ],
     );
+    final p = context.palette;
+    final Widget button;
+    if (widget.outlined) {
+      button = OutlinedButton(
+        onPressed: widget.onPressed,
+        style: OutlinedButton.styleFrom(
+          side: BorderSide(color: _hover ? p.primary : p.border),
+          backgroundColor: _hover
+              ? p.primary.withValues(alpha: 0.06)
+              : Colors.transparent,
+        ),
+        child: content,
+      );
+    } else {
+      // Aurora CTA: gradient pill with a glow that grows on hover.
+      button = AnimatedContainer(
+        duration: AppMotion.hover,
+        curve: AppMotion.hoverCurve,
+        decoration: BoxDecoration(
+          gradient: p.ctaGradient,
+          borderRadius: AppRadius.pillBorder,
+          boxShadow: [
+            BoxShadow(
+              color: p.ctaEnd.withValues(alpha: _hover ? 0.45 : 0.25),
+              blurRadius: _hover ? 28 : 16,
+              offset: Offset(0, _hover ? 10 : 6),
+            ),
+          ],
+        ),
+        child: FilledButton(
+          onPressed: widget.onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: Colors.transparent,
+            foregroundColor: Colors.white,
+            shadowColor: Colors.transparent,
+            overlayColor: Colors.white,
+          ),
+          child: content,
+        ),
+      );
+    }
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: widget.outlined
-          ? OutlinedButton(onPressed: widget.onPressed, child: content)
-          : FilledButton(onPressed: widget.onPressed, child: content),
+      child: AnimatedSlide(
+        // lift 2px on hover
+        offset: Offset(0, _hover && !context.reduceMotion ? -0.04 : 0),
+        duration: AppMotion.hover,
+        curve: AppMotion.hoverCurve,
+        child: button,
+      ),
     );
   }
 }
