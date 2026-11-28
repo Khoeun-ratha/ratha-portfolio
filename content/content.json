@@ -243,7 +243,10 @@
       "colors": [
         "#1E3A8A",
         "#0F172A"
-      ]
+      ],
+      "logoUrl": "assets/images/logos/crimetip.png",
+      "logoWide": false,
+      "category": "Government"
     },
     "globeso": {
       "title": "GlobeSO SuperApp",
@@ -262,7 +265,10 @@
       "colors": [
         "#047857",
         "#0E7490"
-      ]
+      ],
+      "logoIcon": "globe",
+      "logoWide": false,
+      "category": "Super App"
     },
     "agritech": {
       "title": "AgriTech Farm Management",
@@ -282,9 +288,12 @@
       "featured": false,
       "logoIcon": "leaf",
       "colors": [
-        "#65A30D",
-        "#166534"
-      ]
+        "#34A36A",
+        "#14532D"
+      ],
+      "logoUrl": "assets/images/logos/agritech.png",
+      "logoWide": false,
+      "category": "AgriTech"
     },
     "eragold": {
       "title": "Eragold E-commerce Back Office",
@@ -303,7 +312,10 @@
       "colors": [
         "#B91C1C",
         "#D97706"
-      ]
+      ],
+      "logoUrl": "assets/images/logos/eragold.png",
+      "logoWide": true,
+      "category": "E-commerce"
     },
     "digital-kirivong": {
       "title": "Digital Kirivong",
@@ -325,7 +337,9 @@
       "colors": [
         "#EA580C",
         "#7C2D12"
-      ]
+      ],
+      "logoIcon": "book",
+      "category": "Culture & Tourism"
     }
   },
   "experience": {

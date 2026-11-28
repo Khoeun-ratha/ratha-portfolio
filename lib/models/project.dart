@@ -15,6 +15,7 @@ class Project {
     this.logoIcon = '',
     this.logoWide = false,
     this.colors = const [],
+    this.category = '',
   });
 
   final String id;
@@ -48,6 +49,9 @@ class Project {
   /// Cover gradient, 1-3 hex colors like "#1E3A8A".
   final List<String> colors;
 
+  /// Small label on the cover, e.g. "Government", "E-commerce".
+  final String category;
+
   /// True when the card should show the branded cover instead of the
   /// screenshot.
   bool get hasCover =>
@@ -68,6 +72,7 @@ class Project {
     logoIcon: m['logoIcon'] as String? ?? '',
     logoWide: m['logoWide'] as bool? ?? false,
     colors: [for (final c in (m['colors'] as List?) ?? const []) c.toString()],
+    category: m['category'] as String? ?? '',
   );
 
   Map<String, dynamic> toMap() => {
@@ -84,5 +89,6 @@ class Project {
     'logoIcon': logoIcon,
     'logoWide': logoWide,
     'colors': colors,
+    'category': category,
   };
 }

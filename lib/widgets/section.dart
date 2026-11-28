@@ -139,11 +139,15 @@ class ResponsiveGrid extends StatelessWidget {
     required this.children,
     this.maxColumns = 3,
     this.spacing = AppSpacing.lg,
+    this.equalHeight = false,
   });
 
   final List<Widget> children;
   final int maxColumns;
   final double spacing;
+
+  /// Cards in the same row get the same height (their bottoms line up).
+  final bool equalHeight;
 
   static int columnsFor(double width, int max) {
     final c = width < Breakpoints.mobile
@@ -160,6 +164,30 @@ class ResponsiveGrid extends StatelessWidget {
       builder: (context, box) {
         final cols = columnsFor(box.maxWidth, maxColumns);
         final itemWidth = (box.maxWidth - spacing * (cols - 1)) / cols;
+        if (equalHeight) {
+          return Column(
+            children: [
+              for (var r = 0; r < children.length; r += cols) ...[
+                if (r > 0) SizedBox(height: spacing),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var c = 0; c < cols; c++) ...[
+                        if (c > 0) SizedBox(width: spacing),
+                        Expanded(
+                          child: r + c < children.length
+                              ? children[r + c]
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          );
+        }
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,

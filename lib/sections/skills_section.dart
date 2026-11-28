@@ -45,6 +45,7 @@ class SkillsSection extends StatelessWidget {
           }
           final groups = group(skills);
           return ResponsiveGrid(
+            equalHeight: true,
             // 4 groups read better as 2 x 2 than 3 + 1.
             maxColumns: groups.length == 4 || groups.length == 2 ? 2 : 3,
             children: [

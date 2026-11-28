@@ -49,6 +49,7 @@ class ProjectsSection extends StatelessWidget {
             );
           }
           return ResponsiveGrid(
+            equalHeight: true,
             children: [
               for (final (i, project) in sorted(projects).indexed)
                 Reveal(
@@ -104,28 +105,31 @@ class ProjectCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (project.featured) ...[
-                        const _FeaturedBadge(),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (project.featured) ...[
+                          const _FeaturedBadge(),
+                          const SizedBox(height: AppSpacing.sm),
+                        ],
+                        Text(project.title, style: t.titleMedium),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          project.summary,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.bodyMedium?.copyWith(color: p.textSecondary),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        _TechChips(project.techStack),
+                        const Spacer(),
                         const SizedBox(height: AppSpacing.sm),
+                        ProjectLinks(project: project),
                       ],
-                      Text(project.title, style: t.titleMedium),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        project.summary,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: t.bodyMedium?.copyWith(color: p.textSecondary),
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      _TechChips(project.techStack),
-                      const SizedBox(height: AppSpacing.sm),
-                      ProjectLinks(project: project),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -224,6 +228,7 @@ class ProjectCover extends StatelessWidget {
     };
     final markColor = colors.first;
     final wide = project.logoWide;
+    final hasImage = project.logoUrl.isNotEmpty;
 
     final logo = project.logoUrl.isNotEmpty
         ? SmartImage(
@@ -266,11 +271,37 @@ class ProjectCover extends StatelessWidget {
               ),
             ),
           ),
+          if (project.category.isNotEmpty)
+            Positioned(
+              left: AppSpacing.sm,
+              top: AppSpacing.sm,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xs + 2,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.22),
+                  borderRadius: AppRadius.pillBorder,
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.28),
+                  ),
+                ),
+                child: Text(
+                  project.category,
+                  style: context.text.labelSmall?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+              ),
+            ),
           Center(
             child: Container(
-              width: wide ? 176 : 88,
-              height: wide ? 72 : 88,
-              padding: EdgeInsets.all(wide ? 12 : 18),
+              width: wide ? 188 : (hasImage ? 104 : 88),
+              height: wide ? 80 : (hasImage ? 104 : 88),
+              padding: EdgeInsets.all(wide ? 10 : (hasImage ? 12 : 18)),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(22),

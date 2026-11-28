@@ -64,6 +64,8 @@ class _TiltSpotlightState extends State<TiltSpotlight> {
         builder: (_, m, child) =>
             Transform(alignment: Alignment.center, transform: m, child: child),
         child: Stack(
+          // passthrough: the card can still stretch to its row height
+          fit: StackFit.passthrough,
           children: [
             widget.child,
             Positioned.fill(
