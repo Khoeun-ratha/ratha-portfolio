@@ -1,8 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portfolio/data/sample_content.dart';
-import 'package:portfolio/models/models.dart';
 import 'package:portfolio/pages/home_page.dart';
 import 'package:portfolio/sections/projects_section.dart';
 import 'package:portfolio/sections/skills_section.dart';
@@ -11,25 +9,7 @@ import 'package:portfolio/theme/theme.dart';
 import 'package:portfolio/utils/links.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
-class FakeRepo implements PortfolioRepository {
-  FakeRepo({this.fail = false});
-  final bool fail;
-
-  Future<T> _r<T>(T v) => fail ? Future.error('offline') : Future.value(v);
-
-  @override
-  Future<Profile?> profile() => _r(SampleContent.profile);
-  @override
-  Future<List<Skill>> skills() => _r(SampleContent.skills);
-  @override
-  Future<List<Project>> projects() => _r(SampleContent.projects);
-  @override
-  Future<List<Experience>> experience() => _r(SampleContent.experience);
-  @override
-  void refresh() {}
-  @override
-  ValueListenable<bool> get usingSample => ValueNotifier(false);
-}
+import 'fake_repo.dart';
 
 Widget app(PortfolioRepository repo, {bool dark = false}) => MaterialApp(
   theme: dark ? AppTheme.dark() : AppTheme.light(),

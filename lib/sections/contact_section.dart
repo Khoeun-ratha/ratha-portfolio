@@ -9,9 +9,10 @@ import '../widgets/async_view.dart';
 import '../widgets/hoverable.dart';
 import '../widgets/reveal.dart';
 import '../widgets/section.dart';
+import 'contact_form.dart';
 
-/// Contact links (email, LinkedIn, GitHub).
-/// STEP 7 adds the contact form below these cards.
+/// Contact links (email, LinkedIn, GitHub) + contact form (STEP 7).
+/// Wide screens: links left, form right. Narrow: form first, links below.
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key, required this.repository});
 
@@ -19,36 +20,60 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final links = AsyncView<Profile?>(
+      load: repository.profile,
+      onRetry: repository.refresh,
+      loading: (_) => const Column(
+        children: [
+          Skeleton(height: 80, radius: AppRadius.card),
+          SizedBox(height: AppSpacing.md),
+          Skeleton(height: 80, radius: AppRadius.card),
+        ],
+      ),
+      builder: (context, profile) {
+        if (profile == null) return const SizedBox.shrink();
+        final items = [
+          (Icons.mail_outline_rounded, 'Email', profile.email),
+          (Icons.work_outline_rounded, 'LinkedIn', profile.linkedin),
+          (Icons.code_rounded, 'GitHub', profile.github),
+        ].where((c) => linkUri(c.$3) != null).toList();
+        return Column(
+          children: [
+            for (final (i, (icon, label, value)) in items.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                child: Reveal(
+                  delay: i * AppMotion.staggerMs,
+                  child: _ContactTile(icon: icon, label: label, value: value),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+    final form = Reveal(delay: 100, child: ContactForm(repository: repository));
+
     return Section(
       title: "Let's work together",
       subtitle: 'Have a project, a job offer or a question? I usually reply within a day.',
       background: context.palette.surface,
-      child: AsyncView<Profile?>(
-        load: repository.profile,
-        onRetry: repository.refresh,
-        loading: (_) => ResponsiveGrid(
-          children: List.generate(
-            3,
-            (_) => const Skeleton(height: 88, radius: AppRadius.card),
-          ),
-        ),
-        builder: (context, profile) {
-          if (profile == null) return const SizedBox.shrink();
-          final items = [
-            (Icons.mail_outline_rounded, 'Email', profile.email),
-            (Icons.work_outline_rounded, 'LinkedIn', profile.linkedin),
-            (Icons.code_rounded, 'GitHub', profile.github),
-          ].where((c) => linkUri(c.$3) != null).toList();
-          return ResponsiveGrid(
-            children: [
-              for (final (i, (icon, label, value)) in items.indexed)
-                Reveal(
-                  delay: i * AppMotion.staggerMs,
-                  child: _ContactTile(icon: icon, label: label, value: value),
-                ),
-            ],
-          );
-        },
+      child: LayoutBuilder(
+        builder: (context, box) => box.maxWidth >= 860
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 2, child: links),
+                  const SizedBox(width: AppSpacing.xl),
+                  Expanded(flex: 3, child: form),
+                ],
+              )
+            : Column(
+                children: [
+                  form,
+                  const SizedBox(height: AppSpacing.lg),
+                  links,
+                ],
+              ),
       ),
     );
   }

@@ -413,15 +413,25 @@ Build order:
 ---------------------------------------------------------------------
 STEP 7 - CONTACT FORM -> FIRESTORE
 ---------------------------------------------------------------------
-[ ] Form with fields: name, email, message (+ validation)
-[ ] On submit:
+DONE 2026-11-28: lib/sections/contact_form.dart
+  - Validation limits = Step 8 rule: name <100, email <200, message <2000
+    (+ min 10 chars, email format). Text is trimmed before sending.
+  - Button: Send -> spinner -> check mark -> "Thank you, <name>!" panel,
+    "Send another message" resets the form. Double-click sends once.
+  - On failure: text is kept, red "Couldn't send..." message shown.
+  - Layout: links left + form right (wide); form then links (narrow).
+  - NOTE: sending FAILS until the Step 8 rules are deployed.
+  - test/contact_form_test.dart covers all of the above.
+
+[x] Form with fields: name, email, message (+ validation)
+[x] On submit:
         await FirebaseFirestore.instance.collection('messages').add({
           'name': name,
           'email': email,
           'message': message,
           'createdAt': FieldValue.serverTimestamp(),
         });
-[ ] Show "Thank you" message, clear the form
+[x] Show "Thank you" message, clear the form
 [ ] Optional: get an email for each message using the Firebase extension
     "Trigger Email from Firestore" (needs Blaze plan) or check
     messages in the console.
@@ -450,7 +460,10 @@ messages:
                       && request.resource.data.email is string
                       && request.resource.data.email.size() < 200
                       && request.resource.data.message is string
-                      && request.resource.data.message.size() < 2000;
+                      && request.resource.data.message.size() < 2000
+                      && request.resource.data.createdAt == request.time;
+                      // ^ added in STEP 7: the form sends serverTimestamp(),
+                      //   so a fake/backdated createdAt is rejected.
       }
     }
   }

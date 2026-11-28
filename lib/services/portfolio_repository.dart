@@ -11,6 +11,9 @@ abstract class PortfolioRepository {
   Future<List<Project>> projects();
   Future<List<Experience>> experience();
 
+  /// Save a contact-form message (messages/{auto-id}). Throws on failure.
+  Future<void> sendMessage(ContactMessage message);
+
   /// Forget cached results so the next call reads again (used by "Retry").
   void refresh();
 

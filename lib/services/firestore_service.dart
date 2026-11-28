@@ -65,6 +65,15 @@ class FirestoreService implements PortfolioRepository {
     return [for (final d in snap.docs) fromMap(d.id, d.data())];
   }
 
+  /// Never falls back to sample: a failed send must show as failed.
+  @override
+  Future<void> sendMessage(ContactMessage message) async {
+    await _db
+        .collection('messages')
+        .add(message.toMap())
+        .timeout(const Duration(seconds: 15));
+  }
+
   @override
   Future<Profile?> profile() => _cached(
     'profile',
