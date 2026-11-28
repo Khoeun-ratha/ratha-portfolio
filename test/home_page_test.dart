@@ -7,6 +7,8 @@ import 'package:portfolio/sections/skills_section.dart';
 import 'package:portfolio/services/portfolio_repository.dart';
 import 'package:portfolio/theme/theme.dart';
 import 'package:portfolio/utils/links.dart';
+import 'package:portfolio/widgets/tech_icon.dart';
+import 'package:simple_icons/simple_icons.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import 'fake_repo.dart';
@@ -196,6 +198,31 @@ void main() {
     test('skills grouped in order', () {
       final g = SkillsSection.group(SampleContent.skills);
       expect(g.keys.toList(), ['Languages', 'Frameworks', 'Tools']);
+    });
+
+    test('tech names map to the right logos', () {
+      expect(TechIcon.of('Flutter').icon, SimpleIcons.flutter);
+      expect(TechIcon.of('Vue 3 + Pinia').icon, SimpleIcons.vuedotjs);
+      expect(TechIcon.of('Pinia').icon, SimpleIcons.pinia);
+      expect(TechIcon.of('Node.js').icon, SimpleIcons.nodedotjs);
+      expect(TechIcon.of('JavaScript').icon, SimpleIcons.javascript);
+      expect(TechIcon.of('Tailwind CSS').icon, SimpleIcons.tailwindcss);
+      expect(TechIcon.of('HTML & CSS').icon, SimpleIcons.html5);
+      expect(TechIcon.of('Git & GitHub').icon, SimpleIcons.github);
+      expect(TechIcon.of('Git').icon, SimpleIcons.git);
+      expect(TechIcon.of('Google Play Releases').icon, SimpleIcons.googleplay);
+      expect(TechIcon.of('Google Maps API').icon, SimpleIcons.googlemaps);
+      expect(TechIcon.of('Cloud Firestore').icon, SimpleIcons.firebase);
+      expect(TechIcon.of('RESTful APIs').brand, isNull);
+      expect(TechIcon.of('Something new').icon, TechIcon.fallback.icon);
+    });
+
+    test('dark brand logos stay visible on dark cards', () {
+      const darkSurface = Color(0xFF0D1322);
+      const text = Color(0xFFE8EDF7);
+      final c = TechIcon.of('GitHub').colorOn(darkSurface, text, text);
+      final l1 = c.computeLuminance(), l2 = darkSurface.computeLuminance();
+      expect((l1 + 0.05) / (l2 + 0.05), greaterThanOrEqualTo(3.5));
     });
 
     test('featured projects first', () {

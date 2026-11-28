@@ -12,6 +12,7 @@ import '../widgets/async_view.dart';
 import '../widgets/buttons.dart';
 import '../widgets/reveal.dart';
 import '../widgets/smart_image.dart';
+import '../widgets/tech_icon.dart';
 import '../widgets/theme_toggle.dart';
 import 'page_section.dart';
 
@@ -713,13 +714,6 @@ class _FloatingBadge extends StatelessWidget {
   final String label;
   final int index;
 
-  static const _icons = [
-    Icons.phone_iphone_rounded,
-    Icons.web_rounded,
-    Icons.dashboard_customize_outlined,
-    Icons.storage_rounded,
-  ];
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -737,7 +731,7 @@ class _FloatingBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(_icons[index % _icons.length], size: 16, color: p.primary),
+          TechLogo(label, size: 16),
           const SizedBox(width: AppSpacing.xs),
           Text(
             label,
