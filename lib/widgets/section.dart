@@ -85,12 +85,16 @@ class SectionTitle extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 28,
-              height: 3,
-              decoration: BoxDecoration(
-                gradient: p.brandGradient,
-                borderRadius: AppRadius.pillBorder,
+            RevealBuilder(
+              builder: (context, visible) => AnimatedContainer(
+                duration: const Duration(milliseconds: 700),
+                curve: AppMotion.entranceCurve,
+                width: visible || context.reduceMotion ? 28 : 0,
+                height: 3,
+                decoration: BoxDecoration(
+                  gradient: p.brandGradient,
+                  borderRadius: AppRadius.pillBorder,
+                ),
               ),
             ),
             if (eyebrow != null) ...[

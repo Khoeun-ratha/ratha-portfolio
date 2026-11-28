@@ -31,6 +31,8 @@ class _HomePageState extends State<HomePage> {
   final _keys = {for (final s in PageSection.values) s: GlobalKey()};
   final _active = ValueNotifier(PageSection.home);
   final _scrolled = ValueNotifier(false);
+  final _progress = ValueNotifier(0.0); // 0..1 scroll progress
+  final _showTop = ValueNotifier(false); // back-to-top button
 
   /// Sections with no content (e.g. no experience yet) are hidden from
   /// the page and the nav.
@@ -54,6 +56,8 @@ class _HomePageState extends State<HomePage> {
     _scroll.dispose();
     _active.dispose();
     _scrolled.dispose();
+    _progress.dispose();
+    _showTop.dispose();
     _hidden.dispose();
     super.dispose();
   }
@@ -62,6 +66,10 @@ class _HomePageState extends State<HomePage> {
     if (!_scroll.hasClients) return;
     final pos = _scroll.position;
     _scrolled.value = pos.pixels > 50;
+    _showTop.value = pos.pixels > 700;
+    _progress.value = pos.maxScrollExtent <= 0
+        ? 0
+        : (pos.pixels / pos.maxScrollExtent).clamp(0.0, 1.0);
 
     // At the very bottom, the last section is active even if it is short.
     if (pos.pixels >= pos.maxScrollExtent - 4) {
@@ -171,6 +179,53 @@ class _HomePageState extends State<HomePage> {
                   active: _active,
                   scrolled: _scrolled,
                   onSelect: _goTo,
+                ),
+              ),
+            ),
+          ),
+          // Scroll progress line along the top edge.
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 3,
+            child: IgnorePointer(
+              child: ValueListenableBuilder<double>(
+                valueListenable: _progress,
+                builder: (context, v, _) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: v,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: context.palette.brandGradient,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Back-to-top button, springs in after scrolling down.
+          Positioned(
+            right: AppSpacing.lg,
+            bottom: AppSpacing.lg,
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _showTop,
+              builder: (context, show, _) => AnimatedScale(
+                scale: show ? 1 : 0,
+                duration: AppMotion.entrance,
+                curve: show ? Curves.easeOutBack : Curves.easeInCubic,
+                child: IconButton.filled(
+                  tooltip: 'Back to top',
+                  onPressed: show ? () => _goTo(PageSection.home) : null,
+                  style: IconButton.styleFrom(
+                    backgroundColor: context.palette.primary,
+                    foregroundColor: context.palette.onPrimary,
+                    fixedSize: const Size(48, 48),
+                    elevation: 4,
+                  ),
+                  icon: const Icon(Icons.arrow_upward_rounded),
                 ),
               ),
             ),

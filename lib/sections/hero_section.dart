@@ -340,7 +340,7 @@ class _StatsRow extends StatelessWidget {
                   ? CrossAxisAlignment.center
                   : CrossAxisAlignment.start,
               children: [
-                Text(
+                CountUpText(
                   s.value,
                   style: t.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w800,
@@ -587,32 +587,40 @@ class _HeroPhotoState extends State<_HeroPhoto>
             ),
           ),
           Container(
-            width: s + 4,
-            height: s + 4,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: p.background,
-              boxShadow: AppShadows.cardHover(context.brightness),
-            ),
-            padding: const EdgeInsets.all(4),
-            child: ClipOval(
-              child: SmartImage(
-                widget.profile.photoUrl,
-                semanticLabel: 'Photo of $name',
-                placeholder: Container(
-                  color: p.surfaceVariant,
-                  alignment: Alignment.center,
-                  child: Text(
-                    initials.isEmpty ? '?' : initials,
-                    style: context.text.displayLarge?.copyWith(
-                      color: p.primary,
-                      fontSize: s * 0.3,
+                width: s + 4,
+                height: s + 4,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: p.background,
+                  boxShadow: AppShadows.cardHover(context.brightness),
+                ),
+                padding: const EdgeInsets.all(4),
+                child: ClipOval(
+                  child: SmartImage(
+                    widget.profile.photoUrl,
+                    semanticLabel: 'Photo of $name',
+                    placeholder: Container(
+                      color: p.surfaceVariant,
+                      alignment: Alignment.center,
+                      child: Text(
+                        initials.isEmpty ? '?' : initials,
+                        style: context.text.displayLarge?.copyWith(
+                          color: p.primary,
+                          fontSize: s * 0.3,
+                        ),
+                      ),
                     ),
                   ),
                 ),
+              )
+              .animate()
+              .fadeIn(duration: 500.ms)
+              .scaleXY(
+                begin: context.reduceMotion ? 1 : 0.85,
+                end: 1,
+                duration: 800.ms,
+                curve: Curves.easeOutBack,
               ),
-            ),
-          ),
           for (final (i, label) in badges.indexed)
             Align(
               alignment: spots[i],
@@ -673,6 +681,15 @@ class _FloatingBadge extends StatelessWidget {
           end: -8,
           duration: (2200 + index * 350).ms,
           curve: Curves.easeInOut,
+        )
+        // entrance: pop in one by one after the photo
+        .animate(delay: (700 + index * 150).ms)
+        .fadeIn(duration: 400.ms)
+        .scaleXY(
+          begin: 0.5,
+          end: 1,
+          duration: 600.ms,
+          curve: Curves.easeOutBack,
         );
   }
 }

@@ -5,6 +5,7 @@ import '../services/portfolio_repository.dart';
 import '../theme/theme.dart';
 import '../utils/links.dart';
 import '../widgets/app_card.dart';
+import '../widgets/tilt_spotlight.dart';
 import '../widgets/async_view.dart';
 import '../widgets/hoverable.dart';
 import '../widgets/reveal.dart';
@@ -82,51 +83,53 @@ class ProjectCard extends StatelessWidget {
         scale: hovered && !reduce ? AppMotion.hoverScale : 1,
         duration: AppMotion.hover,
         curve: AppMotion.hoverCurve,
-        child: AppCard(
-          hovered: hovered,
-          padding: EdgeInsets.zero,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(AppRadius.card - 1),
-                ),
-                child: AspectRatio(
-                  aspectRatio: 16 / 10,
-                  child: AnimatedScale(
-                    scale: hovered && !reduce ? 1.05 : 1,
-                    duration: AppMotion.themeSwitch,
-                    curve: AppMotion.hoverCurve,
-                    child: ProjectImage(project: project),
+        child: TiltSpotlight(
+          child: AppCard(
+            hovered: hovered,
+            padding: EdgeInsets.zero,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(AppRadius.card - 1),
+                  ),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 10,
+                    child: AnimatedScale(
+                      scale: hovered && !reduce ? 1.05 : 1,
+                      duration: AppMotion.themeSwitch,
+                      curve: AppMotion.hoverCurve,
+                      child: ProjectImage(project: project),
+                    ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (project.featured) ...[
-                      const _FeaturedBadge(),
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (project.featured) ...[
+                        const _FeaturedBadge(),
+                        const SizedBox(height: AppSpacing.sm),
+                      ],
+                      Text(project.title, style: t.titleMedium),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        project.summary,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.bodyMedium?.copyWith(color: p.textSecondary),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      _TechChips(project.techStack),
                       const SizedBox(height: AppSpacing.sm),
+                      ProjectLinks(project: project),
                     ],
-                    Text(project.title, style: t.titleMedium),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      project.summary,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.bodyMedium?.copyWith(color: p.textSecondary),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _TechChips(project.techStack),
-                    const SizedBox(height: AppSpacing.sm),
-                    ProjectLinks(project: project),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

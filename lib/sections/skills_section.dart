@@ -62,6 +62,7 @@ class SkillsSection extends StatelessWidget {
                           children: [
                             for (final (i, s) in entry.value.indexed)
                               Reveal(
+                                pop: true,
                                 delay: gi * AppMotion.staggerMs + 150 + i * 60,
                                 child: SkillChip(s.name),
                               ),

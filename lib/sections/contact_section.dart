@@ -5,6 +5,7 @@ import '../services/portfolio_repository.dart';
 import '../theme/theme.dart';
 import '../utils/links.dart';
 import '../widgets/app_card.dart';
+import '../widgets/tilt_spotlight.dart';
 import '../widgets/async_view.dart';
 import '../widgets/hoverable.dart';
 import '../widgets/reveal.dart';
@@ -103,46 +104,50 @@ class _ContactTile extends StatelessWidget {
     return Hoverable(
       label: '$label: ${pretty(value)}',
       onTap: () => openLink(value),
-      builder: (context, hovered) => AppCard(
-        hovered: hovered,
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Row(
-          children: [
-            AnimatedContainer(
-              duration: AppMotion.hover,
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: hovered ? p.primary : p.primary.withValues(alpha: 0.12),
-                borderRadius: AppRadius.cardBorder,
+      builder: (context, hovered) => TiltSpotlight(
+        child: AppCard(
+          hovered: hovered,
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(
+            children: [
+              AnimatedContainer(
+                duration: AppMotion.hover,
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: hovered
+                      ? p.primary
+                      : p.primary.withValues(alpha: 0.12),
+                  borderRadius: AppRadius.cardBorder,
+                ),
+                child: Icon(icon, color: hovered ? p.onPrimary : p.primary),
               ),
-              child: Icon(icon, color: hovered ? p.onPrimary : p.primary),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: context.text.titleSmall),
-                  Text(
-                    pretty(value),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.bodySmall,
-                  ),
-                ],
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: context.text.titleSmall),
+                    Text(
+                      pretty(value),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.bodySmall,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            AnimatedSlide(
-              offset: Offset(hovered && !context.reduceMotion ? 0.2 : 0, 0),
-              duration: AppMotion.hover,
-              child: Icon(
-                Icons.arrow_forward,
-                size: 18,
-                color: p.textSecondary,
+              AnimatedSlide(
+                offset: Offset(hovered && !context.reduceMotion ? 0.2 : 0, 0),
+                duration: AppMotion.hover,
+                child: Icon(
+                  Icons.arrow_forward,
+                  size: 18,
+                  color: p.textSecondary,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -141,6 +141,41 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('stats count up and back-to-top appears after scrolling', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1440, 900));
+    await tester.pumpWidget(app(FakeRepo()));
+    await settle(tester);
+    expect(find.text('5+'), findsOneWidget); // counted up to the target
+    expect(find.text('30+'), findsOneWidget);
+    expect(find.byTooltip('Back to top'), findsOneWidget);
+    final before = tester.widget<AnimatedScale>(
+      find
+          .ancestor(
+            of: find.byTooltip('Back to top'),
+            matching: find.byType(AnimatedScale),
+          )
+          .first,
+    );
+    expect(before.scale, 0);
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -2000),
+    );
+    await settle(tester);
+    final after = tester.widget<AnimatedScale>(
+      find
+          .ancestor(
+            of: find.byTooltip('Back to top'),
+            matching: find.byType(AnimatedScale),
+          )
+          .first,
+    );
+    expect(after.scale, 1);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   group('helpers', () {
     test('formatMonth', () {
       expect(formatMonth('2024-01'), 'Jan 2024');
