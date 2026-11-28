@@ -1,0 +1,94 @@
+import '../models/models.dart';
+
+/// SAMPLE content shown in debug builds while Firestore is empty or
+/// locked. Never shown in release builds. Your real content goes in
+/// Firestore (see content/content.json).
+abstract final class SampleContent {
+  static const profile = Profile(
+    name: 'Your Name',
+    title: 'Flutter Developer, UI Designer, Firebase Builder',
+    headline: 'I build fast, clean apps for web and mobile.',
+    about:
+        'Sample text: replace this in Firestore (profile/main -> about). '
+        'Write 3-5 sentences about who you are, what you build, what you '
+        'are good at, and what kind of work you are looking for.',
+    photoUrl: 'assets/images/profile.jpg',
+    cvUrl: '/files/cv.pdf',
+    email: 'you@example.com',
+    linkedin: 'https://www.linkedin.com/',
+    github: 'https://github.com/',
+  );
+
+  static const skills = [
+    Skill(id: 'dart', name: 'Dart', category: 'Languages', order: 1),
+    Skill(id: 'js', name: 'JavaScript', category: 'Languages', order: 2),
+    Skill(id: 'sql', name: 'SQL', category: 'Languages', order: 3),
+    Skill(id: 'flutter', name: 'Flutter', category: 'Frameworks', order: 4),
+    Skill(id: 'react', name: 'React', category: 'Frameworks', order: 5),
+    Skill(id: 'firebase', name: 'Firebase', category: 'Tools', order: 6),
+    Skill(id: 'git', name: 'Git', category: 'Tools', order: 7),
+    Skill(id: 'figma', name: 'Figma', category: 'Tools', order: 8),
+  ];
+
+  static const projects = [
+    Project(
+      id: 'sample-1',
+      title: 'Sample project one',
+      summary: 'One line that says what it is and who it helps.',
+      description:
+          'Problem: what was hard. What I did: the key work. '
+          'Result: a number or outcome.',
+      techStack: ['Flutter', 'Firebase'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: '',
+      order: 1,
+      featured: true,
+    ),
+    Project(
+      id: 'sample-2',
+      title: 'Sample project two',
+      summary: 'Another short card summary.',
+      description: 'Problem -> what I did -> result.',
+      techStack: ['Dart', 'REST API'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: '',
+      order: 2,
+      featured: false,
+    ),
+    Project(
+      id: 'sample-3',
+      title: 'Sample project three',
+      summary: 'Keep it to one line.',
+      description: 'Problem -> what I did -> result.',
+      techStack: ['Flutter', 'Figma'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: '',
+      order: 3,
+      featured: false,
+    ),
+  ];
+
+  static const experience = [
+    Experience(
+      id: 'sample-exp-1',
+      role: 'Sample role',
+      company: 'Sample company',
+      startDate: '2024-01',
+      endDate: '',
+      description: 'What you did and what changed because of it.',
+      order: 1,
+    ),
+    Experience(
+      id: 'sample-exp-2',
+      role: 'Sample degree',
+      company: 'Sample university',
+      startDate: '2020-09',
+      endDate: '2024-06',
+      description: 'Main subjects or achievements.',
+      order: 2,
+    ),
+  ];
+}

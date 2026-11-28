@@ -15,26 +15,37 @@ import 'package:google_fonts/google_fonts.dart';
 ///   bodySmall      14              captions, dates (secondary color)
 ///   labelLarge     15              buttons
 abstract final class AppTypography {
+  /// Set false in widget tests (no network to download fonts).
+  static bool useGoogleFonts = true;
+
   static TextTheme textTheme({
     required Color primary,
     required Color secondary,
   }) {
-    TextStyle heading(double size, FontWeight weight) =>
-        GoogleFonts.plusJakartaSans(
-          fontSize: size,
-          fontWeight: weight,
-          height: 1.2,
-          letterSpacing: size >= 32 ? -0.5 : 0,
-          color: primary,
-        );
+    TextStyle heading(double size, FontWeight weight) {
+      final s = TextStyle(
+        fontSize: size,
+        fontWeight: weight,
+        height: 1.2,
+        letterSpacing: size >= 32 ? -0.5 : 0,
+        color: primary,
+      );
+      return useGoogleFonts ? GoogleFonts.plusJakartaSans(textStyle: s) : s;
+    }
 
-    TextStyle body(double size, {FontWeight weight = FontWeight.w400, Color? color}) =>
-        GoogleFonts.inter(
-          fontSize: size,
-          fontWeight: weight,
-          height: 1.5,
-          color: color ?? primary,
-        );
+    TextStyle body(
+      double size, {
+      FontWeight weight = FontWeight.w400,
+      Color? color,
+    }) {
+      final s = TextStyle(
+        fontSize: size,
+        fontWeight: weight,
+        height: 1.5,
+        color: color ?? primary,
+      );
+      return useGoogleFonts ? GoogleFonts.inter(textStyle: s) : s;
+    }
 
     return TextTheme(
       displayLarge: heading(56, FontWeight.w700),
@@ -57,12 +68,12 @@ abstract final class AppTypography {
 
   /// Smaller headings for phones (width < Breakpoints.mobile).
   static TextTheme mobile(TextTheme t) => t.copyWith(
-        displayLarge: t.displayLarge?.copyWith(fontSize: 36),
-        displayMedium: t.displayMedium?.copyWith(fontSize: 34),
-        displaySmall: t.displaySmall?.copyWith(fontSize: 32),
-        headlineLarge: t.headlineLarge?.copyWith(fontSize: 30),
-        headlineMedium: t.headlineMedium?.copyWith(fontSize: 26),
-        headlineSmall: t.headlineSmall?.copyWith(fontSize: 22),
-        bodyLarge: t.bodyLarge?.copyWith(fontSize: 17),
-      );
+    displayLarge: t.displayLarge?.copyWith(fontSize: 36),
+    displayMedium: t.displayMedium?.copyWith(fontSize: 34),
+    displaySmall: t.displaySmall?.copyWith(fontSize: 32),
+    headlineLarge: t.headlineLarge?.copyWith(fontSize: 30),
+    headlineMedium: t.headlineMedium?.copyWith(fontSize: 26),
+    headlineSmall: t.headlineSmall?.copyWith(fontSize: 22),
+    bodyLarge: t.bodyLarge?.copyWith(fontSize: 17),
+  );
 }

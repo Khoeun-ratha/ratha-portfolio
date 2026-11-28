@@ -27,26 +27,26 @@ class Profile {
   final String github;
 
   factory Profile.fromMap(Map<String, dynamic> m) => Profile(
-        name: m['name'] as String? ?? '',
-        title: m['title'] as String? ?? '',
-        headline: m['headline'] as String? ?? '',
-        about: m['about'] as String? ?? '',
-        photoUrl: m['photoUrl'] as String? ?? '',
-        cvUrl: m['cvUrl'] as String? ?? '',
-        email: m['email'] as String? ?? '',
-        linkedin: m['linkedin'] as String? ?? '',
-        github: m['github'] as String? ?? '',
-      );
+    name: m['name'] as String? ?? '',
+    title: m['title'] as String? ?? '',
+    headline: m['headline'] as String? ?? '',
+    about: m['about'] as String? ?? '',
+    photoUrl: m['photoUrl'] as String? ?? '',
+    cvUrl: m['cvUrl'] as String? ?? '',
+    email: m['email'] as String? ?? '',
+    linkedin: m['linkedin'] as String? ?? '',
+    github: m['github'] as String? ?? '',
+  );
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'title': title,
-        'headline': headline,
-        'about': about,
-        'photoUrl': photoUrl,
-        'cvUrl': cvUrl,
-        'email': email,
-        'linkedin': linkedin,
-        'github': github,
-      };
+    'name': name,
+    'title': title,
+    'headline': headline,
+    'about': about,
+    'photoUrl': photoUrl,
+    'cvUrl': cvUrl,
+    'email': email,
+    'linkedin': linkedin,
+    'github': github,
+  };
 }

@@ -62,24 +62,24 @@ abstract final class AppShadows {
   /// Soft shadow in light mode; none in dark mode (use a border instead).
   static List<BoxShadow> card(Brightness brightness) =>
       brightness == Brightness.dark
-          ? const []
-          : const [
-              BoxShadow(
-                color: Color(0x0F0F172A), // textPrimary @ 6%
-                blurRadius: 24,
-                offset: Offset(0, 8),
-              ),
-            ];
+      ? const []
+      : const [
+          BoxShadow(
+            color: Color(0x0F0F172A), // textPrimary @ 6%
+            blurRadius: 24,
+            offset: Offset(0, 8),
+          ),
+        ];
 
   /// Stronger lift for hovered cards in light mode.
   static List<BoxShadow> cardHover(Brightness brightness) =>
       brightness == Brightness.dark
-          ? const []
-          : const [
-              BoxShadow(
-                color: Color(0x1A0F172A), // 10%
-                blurRadius: 32,
-                offset: Offset(0, 16),
-              ),
-            ];
+      ? const []
+      : const [
+          BoxShadow(
+            color: Color(0x1A0F172A), // 10%
+            blurRadius: 32,
+            offset: Offset(0, 16),
+          ),
+        ];
 }

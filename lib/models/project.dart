@@ -31,27 +31,27 @@ class Project {
   final bool featured;
 
   factory Project.fromMap(String id, Map<String, dynamic> m) => Project(
-        id: id,
-        title: m['title'] as String? ?? '',
-        summary: m['summary'] as String? ?? '',
-        description: m['description'] as String? ?? '',
-        techStack: List<String>.from(m['techStack'] as List? ?? const []),
-        imageUrl: m['imageUrl'] as String? ?? '',
-        liveUrl: m['liveUrl'] as String? ?? '',
-        githubUrl: m['githubUrl'] as String? ?? '',
-        order: (m['order'] as num?)?.toInt() ?? 0,
-        featured: m['featured'] as bool? ?? false,
-      );
+    id: id,
+    title: m['title'] as String? ?? '',
+    summary: m['summary'] as String? ?? '',
+    description: m['description'] as String? ?? '',
+    techStack: List<String>.from(m['techStack'] as List? ?? const []),
+    imageUrl: m['imageUrl'] as String? ?? '',
+    liveUrl: m['liveUrl'] as String? ?? '',
+    githubUrl: m['githubUrl'] as String? ?? '',
+    order: (m['order'] as num?)?.toInt() ?? 0,
+    featured: m['featured'] as bool? ?? false,
+  );
 
   Map<String, dynamic> toMap() => {
-        'title': title,
-        'summary': summary,
-        'description': description,
-        'techStack': techStack,
-        'imageUrl': imageUrl,
-        'liveUrl': liveUrl,
-        'githubUrl': githubUrl,
-        'order': order,
-        'featured': featured,
-      };
+    'title': title,
+    'summary': summary,
+    'description': description,
+    'techStack': techStack,
+    'imageUrl': imageUrl,
+    'liveUrl': liveUrl,
+    'githubUrl': githubUrl,
+    'order': order,
+    'featured': featured,
+  };
 }

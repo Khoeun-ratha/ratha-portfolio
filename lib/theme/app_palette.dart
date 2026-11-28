@@ -66,10 +66,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Primary -> accent, left to right. Use in 1-3 places max
   /// (hero name, primary CTA, section underline).
   LinearGradient get brandGradient => LinearGradient(
-        colors: [primary, accent],
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-      );
+    colors: [primary, accent],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
 
   @override
   AppPalette copyWith({
@@ -84,20 +84,19 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? accent,
     Color? success,
     Color? error,
-  }) =>
-      AppPalette(
-        background: background ?? this.background,
-        surface: surface ?? this.surface,
-        surfaceVariant: surfaceVariant ?? this.surfaceVariant,
-        border: border ?? this.border,
-        textPrimary: textPrimary ?? this.textPrimary,
-        textSecondary: textSecondary ?? this.textSecondary,
-        primary: primary ?? this.primary,
-        onPrimary: onPrimary ?? this.onPrimary,
-        accent: accent ?? this.accent,
-        success: success ?? this.success,
-        error: error ?? this.error,
-      );
+  }) => AppPalette(
+    background: background ?? this.background,
+    surface: surface ?? this.surface,
+    surfaceVariant: surfaceVariant ?? this.surfaceVariant,
+    border: border ?? this.border,
+    textPrimary: textPrimary ?? this.textPrimary,
+    textSecondary: textSecondary ?? this.textSecondary,
+    primary: primary ?? this.primary,
+    onPrimary: onPrimary ?? this.onPrimary,
+    accent: accent ?? this.accent,
+    success: success ?? this.success,
+    error: error ?? this.error,
+  );
 
   @override
   AppPalette lerp(ThemeExtension<AppPalette>? other, double t) {

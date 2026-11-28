@@ -1,0 +1,158 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:portfolio/data/sample_content.dart';
+import 'package:portfolio/models/models.dart';
+import 'package:portfolio/pages/home_page.dart';
+import 'package:portfolio/sections/projects_section.dart';
+import 'package:portfolio/sections/skills_section.dart';
+import 'package:portfolio/services/portfolio_repository.dart';
+import 'package:portfolio/theme/theme.dart';
+import 'package:portfolio/utils/links.dart';
+import 'package:visibility_detector/visibility_detector.dart';
+
+class FakeRepo implements PortfolioRepository {
+  FakeRepo({this.fail = false});
+  final bool fail;
+
+  Future<T> _r<T>(T v) => fail ? Future.error('offline') : Future.value(v);
+
+  @override
+  Future<Profile?> profile() => _r(SampleContent.profile);
+  @override
+  Future<List<Skill>> skills() => _r(SampleContent.skills);
+  @override
+  Future<List<Project>> projects() => _r(SampleContent.projects);
+  @override
+  Future<List<Experience>> experience() => _r(SampleContent.experience);
+  @override
+  void refresh() {}
+  @override
+  ValueListenable<bool> get usingSample => ValueNotifier(false);
+}
+
+Widget app(PortfolioRepository repo, {bool dark = false}) => MaterialApp(
+  theme: dark ? AppTheme.dark() : AppTheme.light(),
+  home: HomePage(repository: repo),
+);
+
+Future<void> setSize(WidgetTester tester, Size size) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+/// Let futures, entrance animations and typing settle without waiting for
+/// the endless hero background.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 30; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  setUpAll(() {
+    AppTypography.useGoogleFonts = false;
+    VisibilityDetectorController.instance.updateInterval = Duration.zero;
+  });
+
+  for (final (name, size) in [
+    ('phone', const Size(375, 800)),
+    ('tablet', const Size(800, 1000)),
+    ('desktop', const Size(1440, 900)),
+  ]) {
+    for (final dark in [false, true]) {
+      testWidgets(
+        'renders without overflow: $name ${dark ? 'dark' : 'light'}',
+        (tester) async {
+          await setSize(tester, size);
+          await tester.pumpWidget(app(FakeRepo(), dark: dark));
+          await settle(tester);
+
+          expect(tester.takeException(), isNull);
+          expect(find.text("Hi, I'm"), findsOneWidget);
+          expect(find.text('Sample project one'), findsOneWidget);
+
+          // Scroll through the whole page so every section lays out.
+          await tester.drag(
+            find.byType(SingleChildScrollView),
+            const Offset(0, -6000),
+          );
+          await settle(tester);
+          expect(tester.takeException(), isNull);
+          expect(find.text('Back to top'), findsOneWidget);
+
+          await tester.pumpWidget(const SizedBox()); // dispose timers
+        },
+      );
+    }
+  }
+
+  testWidgets('nav link scrolls to section; card opens details', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1440, 900));
+    await tester.pumpWidget(app(FakeRepo()));
+    await settle(tester);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Projects'));
+    await settle(tester);
+    expect(find.text('Sample project one'), findsOneWidget);
+
+    await tester.tap(find.text('Sample project one'));
+    await settle(tester);
+    expect(find.byType(Dialog), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
+    await settle(tester);
+    expect(find.byType(Dialog), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('phone menu opens the drawer', (tester) async {
+    await setSize(tester, const Size(375, 800));
+    await tester.pumpWidget(app(FakeRepo()));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Menu'));
+    await settle(tester);
+    expect(find.byType(Drawer), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('failed reads show Retry', (tester) async {
+    await setSize(tester, const Size(1440, 900));
+    await tester.pumpWidget(app(FakeRepo(fail: true)));
+    await settle(tester);
+    expect(find.text('Retry'), findsWidgets);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  group('helpers', () {
+    test('formatMonth', () {
+      expect(formatMonth('2024-01'), 'Jan 2024');
+      expect(formatMonth(''), 'Present');
+      expect(formatMonth('2024'), '2024');
+    });
+
+    test('linkUri', () {
+      expect(linkUri('you@x.com').toString(), 'mailto:you@x.com');
+      expect(
+        linkUri('https://github.com/a').toString(),
+        'https://github.com/a',
+      );
+      expect(linkUri(''), isNull);
+      expect(linkUri('TODO https://x'), isNull);
+    });
+
+    test('skills grouped in order', () {
+      final g = SkillsSection.group(SampleContent.skills);
+      expect(g.keys.toList(), ['Languages', 'Frameworks', 'Tools']);
+    });
+
+    test('featured projects first', () {
+      final p = [SampleContent.projects[1], SampleContent.projects[0]];
+      expect(ProjectsSection.sorted(p).first.featured, isTrue);
+    });
+  });
+}

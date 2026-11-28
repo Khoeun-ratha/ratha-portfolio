@@ -176,7 +176,7 @@ DONE 2026-11-28 (code in lib/theme/ + lib/widgets/):
   app_typography.dart, app_theme.dart, theme_controller.dart,
   theme.dart (context.palette / context.text / context.isMobile ...)
   widgets/reveal.dart, theme_toggle.dart (+ GradientText), app_card.dart
-  pages/style_preview_page.dart = TEMPORARY home, check both modes there.
+  (temporary style preview page was replaced by the real home page in STEP 6)
   Contrast checked: all text colors >= 4.5:1 in both modes.
   Hover/scroll animations per section are wired up in STEP 6.
 
@@ -350,6 +350,23 @@ F) PROFESSIONAL CHECKLIST
 ---------------------------------------------------------------------
 STEP 6 - BUILD THE UI
 ---------------------------------------------------------------------
+DONE 2026-11-28:
+  services/firestore_service.dart (+ portfolio_repository.dart interface)
+  sections/ nav_bar, hero, about, skills, projects (+ details dialog),
+            experience (timeline), contact (links; form = STEP 7), footer
+  widgets/ section (Section, SectionTitle, ResponsiveGrid), async_view
+           (shimmer skeleton / error + Retry), smart_image, buttons,
+           hoverable, reveal, app_card, theme_toggle
+  pages/home_page.dart  (scroll-to nav, active link, solid nav after 50px)
+  data/sample_content.dart: shown ONLY in debug (or with
+    --dart-define=SAMPLE_CONTENT=true) while Firestore is empty/locked,
+    with a banner. Real release builds never show it.
+  test/home_page_test.dart: phone/tablet/desktop x light/dark, nav,
+    dialog, drawer, error+Retry.
+  Hero roles: profile.title is comma separated
+    ("Flutter Developer, UI Designer") -> typing effect.
+  Projects: featured first, then by order. Click card = details.
+
 Suggested folder structure:
 
   lib/
@@ -377,20 +394,20 @@ Suggested folder structure:
       theme_controller.dart   (light/dark toggle + save)
 
 Build order:
-[ ] Theme first: app_colors, app_theme (light + dark), theme_controller,
+[x] Theme first: app_colors, app_theme (light + dark), theme_controller,
     toggle button in nav bar (STEP 5B)
-[ ] Models + FirestoreService (fromMap / toMap)
-[ ] Home page = SingleChildScrollView with all sections in order
-[ ] Nav bar links scroll to sections (GlobalKey + Scrollable.ensureVisible)
-[ ] Hero: photo, name, title, buttons "View projects" / "Download CV"
-[ ] Projects: read from Firestore with StreamBuilder / FutureBuilder,
+[x] Models + FirestoreService (fromMap / toMap)
+[x] Home page = SingleChildScrollView with all sections in order
+[x] Nav bar links scroll to sections (GlobalKey + Scrollable.ensureVisible)
+[x] Hero: photo, name, title, buttons "View projects" / "Download CV"
+[x] Projects: read from Firestore with StreamBuilder / FutureBuilder,
     show as responsive grid of ProjectCard
-[ ] Links open with url_launcher (live site, GitHub, CV, social)
-[ ] Responsive layout with LayoutBuilder:
+[x] Links open with url_launcher (live site, GitHub, CV, social)
+[x] Responsive layout with LayoutBuilder:
       width < 600   -> mobile (1 column, hamburger menu)
       600 - 1024    -> tablet (2 columns)
       > 1024        -> desktop (3 columns)
-[ ] Loading + error states for every Firestore read
+[x] Loading + error states for every Firestore read
 
 
 ---------------------------------------------------------------------

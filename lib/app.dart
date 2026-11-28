@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'pages/style_preview_page.dart';
+import 'pages/home_page.dart';
+import 'services/portfolio_repository.dart';
 import 'theme/theme.dart';
 
 class PortfolioApp extends StatelessWidget {
-  const PortfolioApp({super.key});
+  const PortfolioApp({super.key, required this.repository});
+
+  final PortfolioRepository repository;
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +32,7 @@ class PortfolioApp extends StatelessWidget {
             child: child!,
           );
         },
-        // TODO(step 6): replace with HomePage.
-        home: const StylePreviewPage(),
+        home: HomePage(repository: repository),
       ),
     );
   }

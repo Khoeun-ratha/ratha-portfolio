@@ -15,15 +15,15 @@ class Skill {
   final int order;
 
   factory Skill.fromMap(String id, Map<String, dynamic> m) => Skill(
-        id: id,
-        name: m['name'] as String? ?? '',
-        category: m['category'] as String? ?? 'Other',
-        order: (m['order'] as num?)?.toInt() ?? 0,
-      );
+    id: id,
+    name: m['name'] as String? ?? '',
+    category: m['category'] as String? ?? 'Other',
+    order: (m['order'] as num?)?.toInt() ?? 0,
+  );
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'category': category,
-        'order': order,
-      };
+    'name': name,
+    'category': category,
+    'order': order,
+  };
 }

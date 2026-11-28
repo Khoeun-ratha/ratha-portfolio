@@ -23,21 +23,21 @@ class Experience {
   bool get isCurrent => endDate.isEmpty;
 
   factory Experience.fromMap(String id, Map<String, dynamic> m) => Experience(
-        id: id,
-        role: m['role'] as String? ?? '',
-        company: m['company'] as String? ?? '',
-        startDate: m['startDate'] as String? ?? '',
-        endDate: m['endDate'] as String? ?? '',
-        description: m['description'] as String? ?? '',
-        order: (m['order'] as num?)?.toInt() ?? 0,
-      );
+    id: id,
+    role: m['role'] as String? ?? '',
+    company: m['company'] as String? ?? '',
+    startDate: m['startDate'] as String? ?? '',
+    endDate: m['endDate'] as String? ?? '',
+    description: m['description'] as String? ?? '',
+    order: (m['order'] as num?)?.toInt() ?? 0,
+  );
 
   Map<String, dynamic> toMap() => {
-        'role': role,
-        'company': company,
-        'startDate': startDate,
-        'endDate': endDate,
-        'description': description,
-        'order': order,
-      };
+    'role': role,
+    'company': company,
+    'startDate': startDate,
+    'endDate': endDate,
+    'description': description,
+    'order': order,
+  };
 }

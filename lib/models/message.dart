@@ -15,9 +15,9 @@ class ContactMessage {
   /// Keys must match the Step 8 security rule:
   /// name, email, message, createdAt - nothing else.
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'email': email,
-        'message': message,
-        'createdAt': FieldValue.serverTimestamp(),
-      };
+    'name': name,
+    'email': email,
+    'message': message,
+    'createdAt': FieldValue.serverTimestamp(),
+  };
 }

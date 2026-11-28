@@ -8,8 +8,10 @@ void main() {
     final end = AppPalette.light.lerp(AppPalette.dark, 1);
     expect(end.background, AppPalette.dark.background);
     expect(end.primary, AppPalette.dark.primary);
-    expect(AppPalette.light.lerp(AppPalette.dark, 0).primary,
-        AppPalette.light.primary);
+    expect(
+      AppPalette.light.lerp(AppPalette.dark, 0).primary,
+      AppPalette.light.primary,
+    );
   });
 
   test('theme controller toggles and remembers the choice', () async {
