@@ -90,22 +90,25 @@ Storage skipped (use Flutter assets/ folder, stay on free Spark plan)
 ---------------------------------------------------------------------
 STEP 4 - CREATE FLUTTER PROJECT + CONNECT FIREBASE
 ---------------------------------------------------------------------
-[ ] Create the project (inside D:\owner):
+DONE 2026-11-28: Flutter 3.47.6, web/android/ios apps registered,
+lib/firebase_options.dart generated, web build OK, first git commit.
+
+[x] Create the project (inside D:\owner):
         cd D:\owner\portfolio
         flutter create --platforms web,android,ios .
-[ ] Run it once to check:
+[x] Run it once to check:
         flutter run -d chrome
-[ ] Connect to Firebase (creates lib/firebase_options.dart):
+[x] Connect to Firebase (creates lib/firebase_options.dart):
         flutterfire configure
     - choose your Firebase project, select web (+ android/ios if needed)
-[ ] Add packages:
-        flutter pub add firebase_core cloud_firestore firebase_storage
+[x] Add packages:
+        flutter pub add firebase_core cloud_firestore   (firebase_storage skipped)
         flutter pub add firebase_analytics url_launcher google_fonts
-[ ] Add design / animation packages (see STEP 5B):
+[x] Add design / animation packages (see STEP 5B):
         flutter pub add flutter_animate visibility_detector shared_preferences
         flutter pub add animated_text_kit shimmer
     (optional: go_router for pages)
-[ ] Initialize Firebase in lib/main.dart:
+[x] Initialize Firebase in lib/main.dart:
 
         import 'package:flutter/material.dart';
         import 'package:firebase_core/firebase_core.dart';
@@ -119,7 +122,7 @@ STEP 4 - CREATE FLUTTER PROJECT + CONNECT FIREBASE
           runApp(const PortfolioApp());
         }
 
-[ ] git init, first commit, push to a new GitHub repo
+[x] git init, first commit   [x] push to a new GitHub repo (TODO)
 
 
 ---------------------------------------------------------------------
