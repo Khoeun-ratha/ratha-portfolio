@@ -12,16 +12,43 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Khoeun Ratha | Full-Stack Developer</title>
-  <meta name="description" content="Khoeun Ratha, full-stack developer. Web apps with Angular, Vue and Laravel, mobile apps with Flutter.">
+  <title>Khoeun Ratha | Software Developer</title>
+  <meta name="description" content="Khoeun Ratha, software developer at CloudNET in Phnom Penh. Full-stack web and mobile apps with Flutter, Angular, Vue and Laravel: Crime Tip, GlobeSO, AgriTech and more.">
+  <link rel="canonical" href="https://ratha-portfolio.web.app/">
+
+  <!-- Start connecting early to the servers the app needs -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 
   <!-- Link previews (LinkedIn, WhatsApp, Telegram...) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Khoeun Ratha | Full-Stack Developer">
-  <meta property="og:description" content="Projects, skills and experience.">
+  <meta property="og:title" content="Khoeun Ratha | Software Developer">
+  <meta property="og:description" content="Full-stack web and mobile developer at CloudNET. Flutter, Angular, Vue, Laravel. See my projects and experience.">
   <meta property="og:url" content="https://ratha-portfolio.web.app/">
-  <meta property="og:image" content="https://ratha-portfolio.web.app/assets/assets/images/profile-2026.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://ratha-portfolio.web.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khoeun Ratha, Software Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ratha-portfolio.web.app/og-image.png">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khoeun Ratha",
+    "jobTitle": "Software Developer",
+    "worksFor": { "@type": "Organization", "name": "CloudNET Co., Ltd." },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Royal University of Phnom Penh" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Phnom Penh", "addressCountry": "KH" },
+    "url": "https://ratha-portfolio.web.app/",
+    "image": "https://ratha-portfolio.web.app/og-image.png",
+    "sameAs": ["https://github.com/Khoeun-ratha"],
+    "knowsAbout": ["Flutter", "Dart", "Angular", "TypeScript", "Vue", "Laravel", "PHP", "REST APIs", "MySQL", "Firebase"]
+  }
+  </script>
   <meta name="author" content="Khoeun Ratha">
 
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -32,6 +59,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Khoeun Ratha">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
@@ -63,7 +91,16 @@
 </head>
 <body>
   <div id="loader" role="progressbar" aria-label="Loading"><div></div></div>
-  <noscript>This portfolio needs JavaScript to run.</noscript>
+  <noscript>
+    <h1>Khoeun Ratha, Software Developer</h1>
+    <p>Software developer at CloudNET Co., Ltd. in Phnom Penh, building
+      full-stack web and mobile apps with Flutter, Angular, Vue and Laravel.</p>
+    <p>Projects: Crime Tip (Cambodian National Police), GlobeSO SuperApp,
+      AgriTech Farm Management, Eragold E-commerce, Digital Kirivong.</p>
+    <p>Bachelor of Computer Science, Royal University of Phnom Penh.
+      GitHub: <a href="https://github.com/Khoeun-ratha">Khoeun-ratha</a></p>
+    <p>This site needs JavaScript to show the full portfolio.</p>
+  </noscript>
   <script>
     // Hide the loading screen once Flutter draws its first frame.
     window.addEventListener('flutter-first-frame', function () {

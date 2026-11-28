@@ -563,6 +563,23 @@ D) MAINTAIN
 [ ] Later: Android app from the same code: flutter build apk
 
 ---------------------------------------------------------------------
+LAUNCH POLISH (2026-11-29)
+---------------------------------------------------------------------
+- Favicon + app icons + link-preview card (web/og-image.png, 1200x630):
+    python scripts/make_brand_images.py     (re-run after photo/role change)
+- Tech logos font: assets/fonts/TechLogos.ttf = Simple Icons subset (27
+  logos, 9 KB instead of 1.3 MB). To add a logo: find its codepoint in the
+  simple_icons package (icon_data.g.dart), add it to the --unicodes list:
+    python -m fontTools.subset <SimpleIcons.ttf> --unicodes=U+EDF4,... ^
+      --output-file=assets/fonts/TechLogos.ttf --no-hinting --desubroutinize
+  then add the IconData + color in lib/widgets/tech_icon.dart.
+- SEO: canonical, description, Open Graph + Twitter large card, JSON-LD
+  Person, noscript summary, robots.txt, sitemap.xml (all in web/).
+- Removed unused package firebase_analytics.
+- README.md describes the project for GitHub visitors.
+- First load measured: DOMContentLoaded 0.7 s, 643 KB from the site.
+
+---------------------------------------------------------------------
 NOTES / THINGS TO KNOW
 ---------------------------------------------------------------------
 - Flutter web is weaker for SEO (Google finds less text) and the first

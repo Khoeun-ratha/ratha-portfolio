@@ -9,7 +9,6 @@ import 'package:portfolio/services/portfolio_repository.dart';
 import 'package:portfolio/theme/theme.dart';
 import 'package:portfolio/utils/links.dart';
 import 'package:portfolio/widgets/tech_icon.dart';
-import 'package:simple_icons/simple_icons.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import 'fake_repo.dart';
@@ -202,18 +201,18 @@ void main() {
     });
 
     test('tech names map to the right logos', () {
-      expect(TechIcon.of('Flutter').icon, SimpleIcons.flutter);
-      expect(TechIcon.of('Vue 3 + Pinia').icon, SimpleIcons.vuedotjs);
-      expect(TechIcon.of('Pinia').icon, SimpleIcons.pinia);
-      expect(TechIcon.of('Node.js').icon, SimpleIcons.nodedotjs);
-      expect(TechIcon.of('JavaScript').icon, SimpleIcons.javascript);
-      expect(TechIcon.of('Tailwind CSS').icon, SimpleIcons.tailwindcss);
-      expect(TechIcon.of('HTML & CSS').icon, SimpleIcons.html5);
-      expect(TechIcon.of('Git & GitHub').icon, SimpleIcons.github);
-      expect(TechIcon.of('Git').icon, SimpleIcons.git);
-      expect(TechIcon.of('Google Play Releases').icon, SimpleIcons.googleplay);
-      expect(TechIcon.of('Google Maps API').icon, SimpleIcons.googlemaps);
-      expect(TechIcon.of('Cloud Firestore').icon, SimpleIcons.firebase);
+      expect(TechIcon.of('Flutter').icon, TechLogos.flutter);
+      expect(TechIcon.of('Vue 3 + Pinia').icon, TechLogos.vuedotjs);
+      expect(TechIcon.of('Pinia').icon, TechLogos.pinia);
+      expect(TechIcon.of('Node.js').icon, TechLogos.nodedotjs);
+      expect(TechIcon.of('JavaScript').icon, TechLogos.javascript);
+      expect(TechIcon.of('Tailwind CSS').icon, TechLogos.tailwindcss);
+      expect(TechIcon.of('HTML & CSS').icon, TechLogos.html5);
+      expect(TechIcon.of('Git & GitHub').icon, TechLogos.github);
+      expect(TechIcon.of('Git').icon, TechLogos.git);
+      expect(TechIcon.of('Google Play Releases').icon, TechLogos.googleplay);
+      expect(TechIcon.of('Google Maps API').icon, TechLogos.googlemaps);
+      expect(TechIcon.of('Cloud Firestore').icon, TechLogos.firebase);
       expect(TechIcon.of('RESTful APIs').brand, isNull);
       expect(TechIcon.of('Something new').icon, TechIcon.fallback.icon);
     });
