@@ -147,13 +147,23 @@ Firestore collections:
   messages/{id}           (written by the contact form)
     name, email, message, createdAt
 
-Storage folders:
-  images/profile.jpg
-  images/projects/<project-name>.png
-  files/cv.pdf
+Files (no Firebase Storage - free plan):
+  assets/images/profile.jpg                 -> photoUrl "assets/images/profile.jpg"
+  assets/images/projects/<project-id>.png   -> imageUrl "assets/images/projects/<id>.png"
+  web/files/cv.pdf                          -> cvUrl "/files/cv.pdf"
+  (Adding/replacing an image needs a rebuild + redeploy; text in
+   Firestore updates live.)
 
-[ ] Add your real content in the Firebase console (Firestore -> Add document)
-[ ] Upload images + CV to Storage, copy their download URLs into Firestore
+Code (done 2026-11-28):
+  lib/models/  profile, skill, project, experience, message (fromMap/toMap)
+  content/content.json  -> template of every document, fill it in
+
+Experience dates: strings "YYYY-MM"; endDate "" = Present.
+
+[x] Models in lib/models/, asset folders, pubspec assets registered
+[ ] Fill content/content.json with real content (Step 2 info)
+[ ] Load it into Firestore (ask Claude, or add documents in the console)
+[ ] Put photo + project screenshots in assets/images/, CV in web/files/
 [ ] Compress images first (https://squoosh.app), keep each < 300 KB
 
 

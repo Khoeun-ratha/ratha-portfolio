@@ -1,0 +1,45 @@
+{
+  "_readme": "Fill in your real content (no lorem ipsum). Each top-level key is a Firestore collection; each inner key is a document ID. Images go in assets/images/, the CV goes in web/files/cv.pdf.",
+  "profile": {
+    "main": {
+      "name": "TODO Your Name",
+      "title": "TODO e.g. Flutter Developer",
+      "headline": "TODO one line of value, e.g. I build fast, clean apps for web and mobile.",
+      "about": "TODO 3-5 sentences about you.",
+      "photoUrl": "assets/images/profile.jpg",
+      "cvUrl": "/files/cv.pdf",
+      "email": "TODO you@example.com",
+      "linkedin": "TODO https://www.linkedin.com/in/your-name",
+      "github": "TODO https://github.com/your-username"
+    }
+  },
+  "skills": {
+    "dart":     { "name": "Dart",     "category": "Languages",  "order": 1 },
+    "flutter":  { "name": "Flutter",  "category": "Frameworks", "order": 2 },
+    "firebase": { "name": "Firebase", "category": "Tools",      "order": 3 },
+    "git":      { "name": "Git",      "category": "Tools",      "order": 4 }
+  },
+  "projects": {
+    "project-1": {
+      "title": "TODO Project title",
+      "summary": "TODO one line for the card",
+      "description": "TODO Problem -> what I did -> result.",
+      "techStack": ["Flutter", "Firebase"],
+      "imageUrl": "assets/images/projects/project-1.png",
+      "liveUrl": "",
+      "githubUrl": "",
+      "order": 1,
+      "featured": true
+    }
+  },
+  "experience": {
+    "exp-1": {
+      "role": "TODO Role",
+      "company": "TODO Company / School",
+      "startDate": "2024-01",
+      "endDate": "",
+      "description": "TODO what you did",
+      "order": 1
+    }
+  }
+}
