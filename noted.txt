@@ -440,45 +440,23 @@ DONE 2026-11-28: lib/sections/contact_form.dart
 ---------------------------------------------------------------------
 STEP 8 - SECURITY RULES (important!)
 ---------------------------------------------------------------------
-Firestore rules (Console -> Firestore -> Rules), public read for portfolio
-content, nobody can edit it from the website, visitors can only CREATE
-messages:
+DONE + DEPLOYED 2026-11-28. The real rules live in firestore.rules
+(project root) - edit that file, not this note.
+  - profile, skills, projects, experience: anyone can read, nobody can
+    write from the site (edit content in the Firebase console).
+  - messages: create only. Must have exactly name, email, message,
+    createdAt; name 1-99 chars, email valid + <200, message 10-1999,
+    createdAt == server time. Nobody can read/edit/delete from the site.
+  - Any other collection: denied.
+  - Storage rules: not needed (Storage skipped, files are in assets/).
 
-  rules_version = '2';
-  service cloud.firestore {
-    match /databases/{database}/documents {
-      match /{col}/{doc} {
-        allow read: if col in ['profile', 'skills', 'projects', 'experience'];
-        allow write: if false;
-      }
-      match /messages/{id} {
-        allow read, update, delete: if false;
-        allow create: if request.resource.data.keys().hasOnly(
-                           ['name', 'email', 'message', 'createdAt'])
-                      && request.resource.data.name is string
-                      && request.resource.data.name.size() < 100
-                      && request.resource.data.email is string
-                      && request.resource.data.email.size() < 200
-                      && request.resource.data.message is string
-                      && request.resource.data.message.size() < 2000
-                      && request.resource.data.createdAt == request.time;
-                      // ^ added in STEP 7: the form sends serverTimestamp(),
-                      //   so a fake/backdated createdAt is rejected.
-      }
-    }
-  }
+Test the rules locally (needs Java; first time: npm --prefix rules-test install):
+    firebase emulators:exec --only firestore --project demo-portfolio-rules "npm --prefix rules-test test"
+Deploy after changing them:
+    firebase deploy --only firestore:rules
 
-Storage rules: public read, no write from the site:
-
-  rules_version = '2';
-  service firebase.storage {
-    match /b/{bucket}/o {
-      match /{allPaths=**} {
-        allow read: if true;
-        allow write: if false;
-      }
-    }
-  }
+Checked on the live project: content readable, messages not listable,
+content not writable, invalid message rejected.
 
 [ ] Optional: enable Firebase App Check to reduce spam on the contact form
 

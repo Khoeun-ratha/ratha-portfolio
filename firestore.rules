@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// Portfolio Firestore rules (STEP 8).
+// - Anyone can READ the public portfolio content.
+// - Nobody can WRITE content from the website (edit it in the console).
+// - Visitors can only CREATE a contact message, with strict checks.
+// - Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public, read-only content.
+    match /profile/{doc}    { allow read: if true; allow write: if false; }
+    match /skills/{doc}     { allow read: if true; allow write: if false; }
+    match /projects/{doc}   { allow read: if true; allow write: if false; }
+    match /experience/{doc} { allow read: if true; allow write: if false; }
+
+    // Contact form messages: create only. Nobody can read, list, edit or
+    // delete them from the site (read them in the Firebase console).
+    // Limits match lib/models/message.dart.
+    match /messages/{id} {
+      allow read, update, delete: if false;
+      allow create: if isValidMessage(request.resource.data);
+    }
+
+    function isValidMessage(d) {
+      return d.keys().hasOnly(['name', 'email', 'message', 'createdAt'])
+          && d.keys().hasAll(['name', 'email', 'message', 'createdAt'])
+          && d.name is string
+          && d.name.size() > 0 && d.name.size() < 100
+          && d.email is string
+          && d.email.size() < 200
+          && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+          && d.message is string
+          && d.message.size() >= 10 && d.message.size() < 2000
+          && d.createdAt == request.time;
+    }
+
+    // Anything not matched above (new collections etc.) is denied.
+  }
+}

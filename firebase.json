@@ -1,1 +1,32 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"ratha-portfolio","appId":"1:540580113124:android:ada377434d9d65451ddaf1","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"ratha-portfolio","configurations":{"android":"1:540580113124:android:ada377434d9d65451ddaf1","ios":"1:540580113124:ios:fcd058b807093b5f1ddaf1","web":"1:540580113124:web:0da4a4ee9b28de181ddaf1"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "firestore": { "port": 8080 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "ratha-portfolio",
+          "appId": "1:540580113124:android:ada377434d9d65451ddaf1",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "ratha-portfolio",
+          "configurations": {
+            "android": "1:540580113124:android:ada377434d9d65451ddaf1",
+            "ios": "1:540580113124:ios:fcd058b807093b5f1ddaf1",
+            "web": "1:540580113124:web:0da4a4ee9b28de181ddaf1"
+          }
+        }
+      }
+    }
+  }
+}
