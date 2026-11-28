@@ -514,15 +514,41 @@ Rules changed?  firebase deploy --only firestore:rules
 ---------------------------------------------------------------------
 STEP 11 - DOMAIN, SHARE, MAINTAIN
 ---------------------------------------------------------------------
-[ ] Optional: buy a domain (yourname.com, ~$10-15/year)
-    Firebase Console -> Hosting -> Add custom domain -> add DNS records
-    (HTTPS is set up automatically)
-[ ] Put the link on CV, LinkedIn, GitHub profile, email signature
-[ ] Ask 2-3 people for feedback and fix issues
-[ ] Add new projects in Firestore whenever you finish one
-[ ] Update CV every 3 months
-[ ] Later: build Android/iOS from the same code (flutter build apk)
+One-command update (analyze, test, build, deploy):
+        .\scripts\deploy.ps1          (add -Rules if firestore.rules changed)
 
+A) BEFORE SHARING THE LINK (blocking - site says "Coming soon" now)
+[ ] Add content in Firestore console: profile/main, skills, projects,
+    experience (template: content/content.json)
+[ ] Photo -> assets/images/profile.jpg, screenshots ->
+    assets/images/projects/<id>.png, CV -> web/files/cv.pdf
+    (compress with https://squoosh.app, each < 300 KB)
+[ ] Your name in web/index.html + web/manifest.json
+[ ] .\scripts\deploy.ps1, then proofread the live site on phone + laptop
+[ ] Delete the "Step 9 Test" message in Firestore -> messages
+
+B) CUSTOM DOMAIN (optional, ~$10-15/year)
+[ ] Buy yourname.com at a registrar (Cloudflare, Namecheap, Porkbun...)
+[ ] Firebase console -> Hosting -> Add custom domain -> type the domain
+[ ] Add the DNS records Firebase shows (TXT to verify, then A records)
+    at your registrar. Wait up to 24 h. HTTPS is automatic.
+[ ] Add both yourname.com and www.yourname.com (redirect www -> main)
+[ ] Update og:url / og:image in web/index.html to the new domain, redeploy
+(The free https://ratha-portfolio.web.app keeps working either way.)
+
+C) SHARE
+[ ] LinkedIn: Contact info -> Website, and Featured section
+[ ] GitHub profile README + repo "About" website field
+[ ] CV header, email signature
+[ ] Ask 2-3 people to try it on their phone; fix what confuses them
+
+D) MAINTAIN
+[ ] New project finished -> add a projects/{id} doc (+ screenshot, redeploy)
+[ ] Check Firestore -> messages weekly (or add email alerts later:
+    "Trigger Email" extension, needs Blaze plan)
+[ ] Every 3 months: update CV + experience, run flutter pub outdated
+[ ] Spam on the form? -> enable App Check (Firebase console)
+[ ] Later: Android app from the same code: flutter build apk
 
 ---------------------------------------------------------------------
 NOTES / THINGS TO KNOW
