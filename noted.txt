@@ -488,25 +488,27 @@ Re-run anytime:
 ---------------------------------------------------------------------
 STEP 10 - BUILD + DEPLOY TO FIREBASE HOSTING
 ---------------------------------------------------------------------
-[ ] Set the page title + description in web/index.html
-    (<title>, <meta name="description">), replace web/favicon.png
-[ ] Build:
-        flutter build web --release
-[ ] Set up hosting (first time only):
-        firebase init hosting
-    - Use existing project -> your portfolio project
-    - Public directory: build/web
-    - Single-page app (rewrite all urls to /index.html): Yes
-    - Automatic GitHub deploys: optional (Yes = deploy on every push)
-    - Overwrite build/web/index.html: NO
-[ ] Deploy:
-        firebase deploy --only hosting
-[ ] Open the URL:  https://<project-id>.web.app
+DONE + LIVE 2026-11-28:  https://ratha-portfolio.web.app
+  (also https://ratha-portfolio.firebaseapp.com)
+  - Hosting config is in firebase.json (no "firebase init" needed):
+    public build/web, all URLs -> index.html, security headers,
+    index/main.dart.js not cached (updates show at once),
+    assets/icons cached 1 day.
+  - web/index.html: title, description, link-preview tags, and a
+    loading spinner while Flutter downloads.
+  - Live now shows "Portfolio coming soon" / "Coming soon" in every
+    section because Firestore has no content yet.
 
-Every update later:
+[ ] When your content is in: set your name in web/index.html
+    (<title>, og:title, apple-mobile-web-app-title) and in
+    web/manifest.json, then redeploy.
+[ ] Optional: replace web/favicon.png and web/icons/* with your own logo
+
+Every update later (code, photo, screenshots, CV, index.html):
         flutter build web --release
         firebase deploy --only hosting
-(Content changes in Firestore show up live, no redeploy needed.)
+(Text in Firestore shows up live, no redeploy needed.)
+Rules changed?  firebase deploy --only firestore:rules
 
 
 ---------------------------------------------------------------------

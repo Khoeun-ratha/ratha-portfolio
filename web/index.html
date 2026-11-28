@@ -1,46 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
     href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
+    This placeholder is replaced by the `--base-href` argument of `flutter build`.
   -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TODO: put your name and role here once your content is ready. -->
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio: projects, skills and experience. Flutter developer building fast, clean apps for web and mobile.">
+
+  <!-- Link previews (LinkedIn, WhatsApp, Telegram...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio">
+  <meta property="og:description" content="Projects, skills and experience.">
+  <meta property="og:url" content="https://ratha-portfolio.web.app/">
+  <meta property="og:image" content="https://ratha-portfolio.web.app/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="portfolio">
+  <meta name="apple-mobile-web-app-title" content="Portfolio">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>portfolio</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Loading screen shown while Flutter (~2 MB) downloads.
+       Colors match the design system background/primary. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #FFFFFF; }
+    #loader {
+      position: fixed; inset: 0; display: flex;
+      align-items: center; justify-content: center;
+      transition: opacity 300ms ease;
+    }
+    #loader div {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 3px solid #E2E8F0; border-top-color: #4F46E5;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #0B1120; }
+      #loader div { border-color: #1E293B; border-top-color: #818CF8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #loader div { animation-duration: 3s; }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="loader" role="progressbar" aria-label="Loading"><div></div></div>
+  <noscript>This portfolio needs JavaScript to run.</noscript>
+  <script>
+    // Hide the loading screen once Flutter draws its first frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var l = document.getElementById('loader');
+      if (!l) return;
+      l.style.opacity = '0';
+      setTimeout(function () { l.remove(); }, 300);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
