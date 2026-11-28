@@ -32,12 +32,21 @@ class _HomePageState extends State<HomePage> {
   final _active = ValueNotifier(PageSection.home);
   final _scrolled = ValueNotifier(false);
 
+  /// Sections with no content (e.g. no experience yet) are hidden from
+  /// the page and the nav.
+  final _hidden = ValueNotifier<Set<PageSection>>({});
+
   PortfolioRepository get repo => widget.repository;
 
   @override
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
+    repo.experience().then((items) {
+      if (mounted && items.isEmpty) {
+        _hidden.value = {..._hidden.value, PageSection.experience};
+      }
+    }, onError: (_) {});
   }
 
   @override
@@ -45,6 +54,7 @@ class _HomePageState extends State<HomePage> {
     _scroll.dispose();
     _active.dispose();
     _scrolled.dispose();
+    _hidden.dispose();
     super.dispose();
   }
 
@@ -81,15 +91,24 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  List<PageSection> get _visibleSections => [
+    for (final s in PageSection.values)
+      if (!_hidden.value.contains(s)) s,
+  ];
+
   Widget _keyed(PageSection s, Widget child) =>
       KeyedSubtree(key: _keys[s], child: child);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      endDrawer: ValueListenableBuilder<PageSection>(
-        valueListenable: _active,
-        builder: (_, active, _) => NavDrawer(active: active, onSelect: _goTo),
+      endDrawer: ListenableBuilder(
+        listenable: Listenable.merge([_active, _hidden]),
+        builder: (_, _) => NavDrawer(
+          active: _active.value,
+          sections: _visibleSections,
+          onSelect: _goTo,
+        ),
       ),
       body: Stack(
         children: [
@@ -119,9 +138,15 @@ class _HomePageState extends State<HomePage> {
                     PageSection.projects,
                     ProjectsSection(repository: repo),
                   ),
-                  _keyed(
-                    PageSection.experience,
-                    ExperienceSection(repository: repo),
+                  ValueListenableBuilder<Set<PageSection>>(
+                    valueListenable: _hidden,
+                    builder: (_, hidden, _) =>
+                        hidden.contains(PageSection.experience)
+                        ? const SizedBox.shrink()
+                        : _keyed(
+                            PageSection.experience,
+                            ExperienceSection(repository: repo),
+                          ),
                   ),
                   _keyed(PageSection.contact, ContactSection(repository: repo)),
                   Footer(
@@ -138,11 +163,15 @@ class _HomePageState extends State<HomePage> {
             right: 0,
             child: FutureBuilder<Profile?>(
               future: repo.profile(),
-              builder: (_, snap) => NavBar(
-                brand: snap.data?.name ?? '',
-                active: _active,
-                scrolled: _scrolled,
-                onSelect: _goTo,
+              builder: (_, snap) => ValueListenableBuilder<Set<PageSection>>(
+                valueListenable: _hidden,
+                builder: (_, _, _) => NavBar(
+                  brand: snap.data?.name ?? '',
+                  sections: _visibleSections,
+                  active: _active,
+                  scrolled: _scrolled,
+                  onSelect: _goTo,
+                ),
               ),
             ),
           ),

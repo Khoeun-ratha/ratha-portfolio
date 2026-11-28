@@ -13,12 +13,16 @@ class NavBar extends StatelessWidget {
   const NavBar({
     super.key,
     required this.brand,
+    required this.sections,
     required this.active,
     required this.scrolled,
     required this.onSelect,
   });
 
   final String brand;
+
+  /// Sections to show as links (empty sections are left out).
+  final List<PageSection> sections;
   final ValueListenable<PageSection> active;
   final ValueListenable<bool> scrolled;
   final ValueChanged<PageSection> onSelect;
@@ -67,12 +71,13 @@ class NavBar extends StatelessWidget {
                     valueListenable: active,
                     builder: (_, current, _) => Row(
                       children: [
-                        for (final s in PageSection.values.skip(1))
-                          _NavLink(
-                            label: s.label,
-                            active: s == current,
-                            onTap: () => onSelect(s),
-                          ),
+                        for (final s in sections)
+                          if (s != PageSection.home)
+                            _NavLink(
+                              label: s.label,
+                              active: s == current,
+                              onTap: () => onSelect(s),
+                            ),
                       ],
                     ),
                   ),
@@ -215,9 +220,15 @@ class _NavLinkState extends State<_NavLink> {
 
 /// Mobile menu (end drawer).
 class NavDrawer extends StatelessWidget {
-  const NavDrawer({super.key, required this.active, required this.onSelect});
+  const NavDrawer({
+    super.key,
+    required this.active,
+    required this.sections,
+    required this.onSelect,
+  });
 
   final PageSection active;
+  final List<PageSection> sections;
   final ValueChanged<PageSection> onSelect;
 
   @override
@@ -244,7 +255,7 @@ class NavDrawer extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              for (final s in PageSection.values)
+              for (final s in sections)
                 ListTile(
                   title: Text(
                     s.label,

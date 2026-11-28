@@ -108,6 +108,18 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('empty experience hides the section and its nav link', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1440, 900));
+    await tester.pumpWidget(app(FakeRepo(noExperience: true)));
+    await settle(tester);
+    expect(find.widgetWithText(TextButton, 'Experience'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Projects'), findsOneWidget);
+    expect(find.text('Experience & education'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   group('helpers', () {
     test('formatMonth', () {
       expect(formatMonth('2024-01'), 'Jan 2024');

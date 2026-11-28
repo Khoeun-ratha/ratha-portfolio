@@ -6,7 +6,7 @@
   "hosting": {
     "public": "build/web",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "rewrites": [{ "source": "**", "destination": "/index.html" }],
+    "rewrites": [{ "regex": "^/[^.]*$", "destination": "/index.html" }],
     "headers": [
       {
         "source": "**",
@@ -18,7 +18,7 @@
         ]
       },
       {
-        "source": "/@(assets|icons|canvaskit)/**",
+        "source": "/@(icons|canvaskit)/**",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
       }
     ]

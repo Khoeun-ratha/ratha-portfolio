@@ -4,8 +4,13 @@ import 'package:portfolio/models/models.dart';
 import 'package:portfolio/services/portfolio_repository.dart';
 
 class FakeRepo implements PortfolioRepository {
-  FakeRepo({this.fail = false, this.sendFails = false});
+  FakeRepo({
+    this.fail = false,
+    this.sendFails = false,
+    this.noExperience = false,
+  });
   final bool fail;
+  final bool noExperience;
   final bool sendFails;
   final sent = <ContactMessage>[];
 
@@ -25,7 +30,8 @@ class FakeRepo implements PortfolioRepository {
   @override
   Future<List<Project>> projects() => _r(SampleContent.projects);
   @override
-  Future<List<Experience>> experience() => _r(SampleContent.experience);
+  Future<List<Experience>> experience() =>
+      _r(noExperience ? const <Experience>[] : SampleContent.experience);
   @override
   void refresh() {}
   @override

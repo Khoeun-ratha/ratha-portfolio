@@ -159,11 +159,19 @@ Code (done 2026-11-28):
   content/content.json  -> template of every document, fill it in
 
 Experience dates: strings "YYYY-MM"; endDate "" = Present.
+Empty experience = the Experience section and its nav link are hidden.
+Email is intentionally NOT shown on the site (contact form only).
 
 [x] Models in lib/models/, asset folders, pubspec assets registered
-[ ] Fill content/content.json with real content (Step 2 info)
-[ ] Load it into Firestore (ask Claude, or add documents in the console)
-[ ] Put photo + project screenshots in assets/images/, CV in web/files/
+[x] Fill content/content.json with real content (2026-11-28: profile,
+    15 skills, 5 projects from GitHub repos; experience still empty)
+[x] Load it into Firestore:  node scripts/load-content.mjs
+    (uses your firebase login; --dry-run to preview; never touches messages)
+[x] Photo in assets/images/profile.jpg, portfolio screenshot in
+    assets/images/projects/portfolio.png
+[ ] Screenshots for pos, daily-noted, moremore, kid-smile -> assets/images/projects/<id>.png
+    then set imageUrl in content.json, load-content, redeploy
+[ ] CV -> web/files/cv.pdf, set cvUrl "/files/cv.pdf"
 [ ] Compress images first (https://squoosh.app), keep each < 300 KB
 
 
@@ -499,9 +507,7 @@ DONE + LIVE 2026-11-28:  https://ratha-portfolio.web.app
   - Live now shows "Portfolio coming soon" / "Coming soon" in every
     section because Firestore has no content yet.
 
-[ ] When your content is in: set your name in web/index.html
-    (<title>, og:title, apple-mobile-web-app-title) and in
-    web/manifest.json, then redeploy.
+[x] Name set in web/index.html + web/manifest.json (2026-11-28)
 [ ] Optional: replace web/favicon.png and web/icons/* with your own logo
 
 Every update later (code, photo, screenshots, CV, index.html):
@@ -523,7 +529,7 @@ A) BEFORE SHARING THE LINK (blocking - site says "Coming soon" now)
 [ ] Photo -> assets/images/profile.jpg, screenshots ->
     assets/images/projects/<id>.png, CV -> web/files/cv.pdf
     (compress with https://squoosh.app, each < 300 KB)
-[ ] Your name in web/index.html + web/manifest.json
+[x] Your name in web/index.html + web/manifest.json
 [ ] .\scripts\deploy.ps1, then proofread the live site on phone + laptop
 [ ] Delete the "Step 9 Test" message in Firestore -> messages
 

@@ -1,45 +1,91 @@
 {
-  "_readme": "Fill in your real content (no lorem ipsum). Each top-level key is a Firestore collection; each inner key is a document ID. Images go in assets/images/, the CV goes in web/files/cv.pdf.",
+  "_readme": "Real content for Firestore. Load it with: node scripts/load-content.mjs   Top-level key = collection, inner key = document ID. Images live in assets/images/, the CV in web/files/cv.pdf. Empty strings hide that link/button on the site. An empty collection hides its section.",
   "profile": {
     "main": {
-      "name": "TODO Your Name",
-      "title": "TODO e.g. Flutter Developer",
-      "headline": "TODO one line of value, e.g. I build fast, clean apps for web and mobile.",
-      "about": "TODO 3-5 sentences about you.",
+      "name": "Khoeun Ratha",
+      "title": "Flutter Developer, Full-Stack Developer, Mobile App Developer",
+      "headline": "I build mobile apps, web dashboards and the APIs behind them, from point-of-sale systems to learning platforms.",
+      "about": "I'm Khoeun Ratha, a Flutter and full-stack developer. I build complete products: a Flutter app for the phone, a Vue web dashboard for the admin side, and a FastAPI or Firebase backend that ties them together.\n\nMy recent work includes a point-of-sale system for Cambodian shops with USD and riel payments, a learning platform with courses, quizzes and video, and an offline-first quiz app for kids. I care about clean, tested code and interfaces that feel simple to use.\n\nI'm open to Flutter or full-stack developer roles and freelance projects.",
       "photoUrl": "assets/images/profile.jpg",
-      "cvUrl": "/files/cv.pdf",
-      "email": "TODO you@example.com",
-      "linkedin": "TODO https://www.linkedin.com/in/your-name",
-      "github": "TODO https://github.com/your-username"
+      "cvUrl": "",
+      "email": "",
+      "linkedin": "",
+      "github": "https://github.com/Khoeun-ratha"
     }
   },
   "skills": {
-    "dart":     { "name": "Dart",     "category": "Languages",  "order": 1 },
-    "flutter":  { "name": "Flutter",  "category": "Frameworks", "order": 2 },
-    "firebase": { "name": "Firebase", "category": "Tools",      "order": 3 },
-    "git":      { "name": "Git",      "category": "Tools",      "order": 4 }
+    "dart":        { "name": "Dart",            "category": "Languages",            "order": 1 },
+    "python":      { "name": "Python",          "category": "Languages",            "order": 2 },
+    "javascript":  { "name": "JavaScript",      "category": "Languages",            "order": 3 },
+    "sql":         { "name": "SQL",             "category": "Languages",            "order": 4 },
+    "flutter":     { "name": "Flutter",         "category": "Frameworks",           "order": 5 },
+    "riverpod":    { "name": "Riverpod / Provider", "category": "Frameworks",       "order": 6 },
+    "fastapi":     { "name": "FastAPI",         "category": "Frameworks",           "order": 7 },
+    "vue":         { "name": "Vue 3",           "category": "Frameworks",           "order": 8 },
+    "firebase":    { "name": "Firebase (Auth, Firestore, Functions, Hosting)", "category": "Backend & Tools", "order": 9 },
+    "mysql":       { "name": "MySQL",           "category": "Backend & Tools",      "order": 10 },
+    "sqlite":      { "name": "SQLite",          "category": "Backend & Tools",      "order": 11 },
+    "sqlalchemy":  { "name": "SQLAlchemy",      "category": "Backend & Tools",      "order": 12 },
+    "rest":        { "name": "REST APIs",       "category": "Backend & Tools",      "order": 13 },
+    "docker":      { "name": "Docker",          "category": "Backend & Tools",      "order": 14 },
+    "git":         { "name": "Git & GitHub",    "category": "Backend & Tools",      "order": 15 }
   },
   "projects": {
-    "project-1": {
-      "title": "TODO Project title",
-      "summary": "TODO one line for the card",
-      "description": "TODO Problem -> what I did -> result.",
-      "techStack": ["Flutter", "Firebase"],
-      "imageUrl": "assets/images/projects/project-1.png",
+    "pos": {
+      "title": "POS System for Retail Shops",
+      "summary": "Point-of-sale for Cambodian shops and mini-marts: web till, mobile app and API, in USD and riel.",
+      "description": "Problem: small shops in Cambodia need a till that handles both US dollars and riel, barcode scanning, stock and staff shifts, without expensive software.\n\nWhat I did: built the whole system. A FastAPI + MySQL server (SQLAlchemy, Alembic migrations, JWT login with admin / manager / cashier roles), a Vue 3 web app and a Flutter mobile app. Features include barcode and camera scanning, USD/KHR cash with change in both, card, KHQR and split payments, 80 mm receipts, refunds with manager approval, shifts with over/short reports, inventory across branches and warehouses with stock transfers, expenses, and reports with Excel export.\n\nResult: one system that runs a shop end to end, from the sale to the profit report, on web and mobile.",
+      "techStack": ["Flutter", "FastAPI", "MySQL", "Vue 3", "SQLAlchemy"],
+      "imageUrl": "",
       "liveUrl": "",
-      "githubUrl": "",
+      "githubUrl": "https://github.com/Khoeun-ratha/pos",
       "order": 1,
       "featured": true
+    },
+    "daily-noted": {
+      "title": "Daily Noted",
+      "summary": "A daily notes and planning app with a calendar, reminders and Google sign-in, built on Firebase.",
+      "description": "Problem: keep daily notes in one place that syncs across devices and reminds you at the right time.\n\nWhat I did: built a Flutter app with a feature-based structure and Riverpod state management, Firebase Auth (email and Google sign-in, email verification, password reset), Cloud Firestore sync with an online/offline status indicator, a calendar view, local notifications with time zones, light/dark themes and an admin screen. Server logic runs on Firebase Cloud Functions in Python (Flask), with tests.\n\nResult: a cross-platform app (mobile and web) backed by a serverless Firebase backend.",
+      "techStack": ["Flutter", "Riverpod", "Firebase Auth", "Cloud Firestore", "Cloud Functions (Python)"],
+      "imageUrl": "",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/Khoeun-ratha/daily-noted",
+      "order": 2,
+      "featured": true
+    },
+    "moremore": {
+      "title": "MoreMore Learning Platform",
+      "summary": "Online learning: a Flutter app for learners, a Vue admin panel and a FastAPI backend on Firebase.",
+      "description": "Problem: a learning product needs a learner app, a way for admins to manage content, and one API both can trust.\n\nWhat I did: designed a three-part system. A FastAPI backend on Firebase (Firestore, Firebase Auth, Cloud Storage) with security rules, a Vue 3 admin panel to manage courses, lessons, quizzes and users, and a Flutter mobile app with video lessons, quizzes and secure login. The backend also runs in Docker or in-memory for local development.\n\nResult: a complete course platform where content added in the admin panel appears in the mobile app.",
+      "techStack": ["Flutter", "FastAPI", "Firebase", "Vue 3", "Docker"],
+      "imageUrl": "",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/Khoeun-ratha/moremore",
+      "order": 3,
+      "featured": false
+    },
+    "kid-smile": {
+      "title": "Kid Smile Quiz App",
+      "summary": "An offline-first quiz game for kids, with an admin dashboard to manage the questions.",
+      "description": "Problem: kids should be able to play anywhere, even without internet, while new questions can still be published.\n\nWhat I did: built a Flutter app that works fully offline from a bundled question pack stored in SQLite and syncs new content in the background when online. A FastAPI backend serves versioned question packs (with tests), and a Vue 3 dashboard lets admins edit categories and questions, import from Excel, and publish new pack versions.\n\nResult: the app works on first launch with no server, and picks up new content automatically.",
+      "techStack": ["Flutter", "SQLite", "FastAPI", "Vue 3"],
+      "imageUrl": "",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/Khoeun-ratha/kid-smile",
+      "order": 4,
+      "featured": false
+    },
+    "portfolio": {
+      "title": "Personal Portfolio",
+      "summary": "This website: a responsive Flutter web portfolio powered by Firebase.",
+      "description": "Problem: I needed one place to show my work and let people contact me, that I can update without touching code.\n\nWhat I did: built a one-page Flutter web app with its own design system (light/dark mode, scroll animations, responsive layout for phone, tablet and desktop). Content loads from Cloud Firestore, and the contact form saves messages behind security rules that I tested on the Firebase emulator.\n\nResult: live on Firebase Hosting; content updates instantly from the Firebase console, covered by widget tests and security-rule tests.",
+      "techStack": ["Flutter", "Dart", "Cloud Firestore", "Firebase Hosting"],
+      "imageUrl": "assets/images/projects/portfolio.png",
+      "liveUrl": "https://ratha-portfolio.web.app",
+      "githubUrl": "https://github.com/Khoeun-ratha/ratha-portfolio",
+      "order": 5,
+      "featured": false
     }
   },
-  "experience": {
-    "exp-1": {
-      "role": "TODO Role",
-      "company": "TODO Company / School",
-      "startDate": "2024-01",
-      "endDate": "",
-      "description": "TODO what you did",
-      "order": 1
-    }
-  }
+  "experience": {}
 }
