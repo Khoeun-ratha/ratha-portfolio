@@ -164,12 +164,13 @@ Email is intentionally NOT shown on the site (contact form only).
 
 [x] Models in lib/models/, asset folders, pubspec assets registered
 [x] Fill content/content.json with real content (2026-11-28: profile,
-    15 skills, 5 projects from GitHub repos; experience still empty)
+    15 skills, 5 real work projects (Crime Tip, GlobeSO, AgriTech,
+    Eragold, Digital Kirivong); experience still empty)
 [x] Load it into Firestore:  node scripts/load-content.mjs
     (uses your firebase login; --dry-run to preview; never touches messages)
 [x] Photo in assets/images/profile.jpg, portfolio screenshot in
     assets/images/projects/portfolio.png
-[ ] Screenshots for pos, daily-noted, moremore, kid-smile -> assets/images/projects/<id>.png
+[ ] Screenshots for globeso, agritech, eragold -> assets/images/projects/<id>.jpg
     then set imageUrl in content.json, load-content, redeploy
 [ ] CV -> web/files/cv.pdf, set cvUrl "/files/cv.pdf"
 [ ] Compress images first (https://squoosh.app), keep each < 300 KB

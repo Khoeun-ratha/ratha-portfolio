@@ -28,7 +28,7 @@ class ProjectsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Section(
       title: 'Projects',
-      subtitle: 'A few things I built: the problem, what I did and the result.',
+      subtitle: "Real products I've worked on, live and in use.",
       background: context.palette.surface,
       child: AsyncView<List<Project>>(
         load: repository.projects,
