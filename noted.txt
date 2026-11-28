@@ -170,6 +170,16 @@ Experience dates: strings "YYYY-MM"; endDate "" = Present.
 ---------------------------------------------------------------------
 STEP 5B - DESIGN SYSTEM (professional look, animation, light/dark)
 ---------------------------------------------------------------------
+DONE 2026-11-28 (code in lib/theme/ + lib/widgets/):
+  app_colors.dart, app_palette.dart (tokens as ThemeExtension, animates),
+  app_tokens.dart (spacing, radius, breakpoints, motion, shadows),
+  app_typography.dart, app_theme.dart, theme_controller.dart,
+  theme.dart (context.palette / context.text / context.isMobile ...)
+  widgets/reveal.dart, theme_toggle.dart (+ GradientText), app_card.dart
+  pages/style_preview_page.dart = TEMPORARY home, check both modes there.
+  Contrast checked: all text colors >= 4.5:1 in both modes.
+  Hover/scroll animations per section are wired up in STEP 6.
+
 Rule: one design system in code (lib/theme/), every widget uses it.
 Never hard-code a color or size inside a section.
 
@@ -186,8 +196,11 @@ A) COLOR PALETTE (professional: neutral base + 1 primary + 1 accent)
   primary            #4F46E5        #818CF8        buttons, links, active nav
   onPrimary          #FFFFFF        #0B1120        text on primary buttons
   accent             #06B6D4        #22D3EE        highlights, gradient end
-  success            #16A34A        #4ADE80        "message sent"
+  success            #15803D        #4ADE80        "message sent"
+                     (was #16A34A: only 3.3:1 on white)
   error              #DC2626        #F87171        form errors
+
+  accent is NOT for text in light mode (2.4:1) - gradients/highlights only.
 
   Hero gradient: primary -> accent (left to right), used sparingly
   (hero name, primary button, section underline). Too much gradient
