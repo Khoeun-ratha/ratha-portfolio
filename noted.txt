@@ -202,9 +202,10 @@ A) COLOR PALETTE (professional: neutral base + 1 primary + 1 accent)
   border             #E2E8F0        #1E293B        card borders, dividers
   textPrimary        #0F172A        #F1F5F9        headings, body
   textSecondary      #475569        #94A3B8        captions, dates
-  primary            #4F46E5        #818CF8        buttons, links, active nav
+  primary            #1E40AF        #60A5FA        buttons, links, active nav
+                     (navy to match the CV; was indigo #4F46E5 / #818CF8)
   onPrimary          #FFFFFF        #0B1120        text on primary buttons
-  accent             #06B6D4        #22D3EE        highlights, gradient end
+  accent             #0284C7        #38BDF8        highlights, gradient end
   success            #15803D        #4ADE80        "message sent"
                      (was #16A34A: only 3.3:1 on white)
   error              #DC2626        #F87171        form errors

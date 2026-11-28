@@ -3,10 +3,10 @@
   "profile": {
     "main": {
       "name": "Khoeun Ratha",
-      "title": "Full-Stack Developer, Angular & Vue Developer, Laravel Developer, Flutter Developer",
-      "headline": "I build web and mobile apps for real users, from police crime reporting to e-commerce and farm management.",
-      "about": "I'm Khoeun Ratha, a full-stack developer. I build web apps and admin dashboards with Angular, Vue and Laravel, and mobile apps with Flutter.\n\nI have worked on products used in Cambodia: Crime Tip, the crime-reporting site of the Cambodian National Police; the GlobeSO super app for social media and shopping; AgriTech, a farm management platform; the Eragold e-commerce back office; and the Digital Kirivong cultural park website. I care about clean, tested code and interfaces that feel simple to use.\n\nI'm open to Flutter or full-stack developer roles and freelance projects.",
-      "photoUrl": "assets/images/profile.jpg",
+      "title": "Software Developer, Full-Stack Developer, Flutter Developer",
+      "headline": "I build mobile apps, web systems and APIs end to end, from police crime reporting to farm management and e-commerce.",
+      "about": "I'm Khoeun Ratha, a software developer at CloudNET Co., Ltd. in Phnom Penh. I build complete systems end to end: Flutter mobile apps for iOS and Android, web interfaces, RESTful APIs and databases, from requirements and design through testing, release and troubleshooting.\n\nAt CloudNET I have worked on production projects including the Crime Tip system for the Cambodian National Police, the AgriTech farm platform, HRM Attendance, a digital library and e-commerce platforms. I follow Clean Architecture, SOLID and code reviews, and I manage app releases on Google Play.\n\nI hold a Bachelor of Computer Science from the Royal University of Phnom Penh, speak Khmer and English, and enjoy learning new technologies.",
+      "photoUrl": "assets/images/profile-2026.jpg",
       "cvUrl": "",
       "email": "",
       "linkedin": "",
@@ -14,120 +14,160 @@
     }
   },
   "skills": {
+    "dart": {
+      "name": "Dart",
+      "category": "Languages",
+      "order": 1
+    },
     "typescript": {
       "name": "TypeScript",
       "category": "Languages",
-      "order": 1
+      "order": 2
     },
     "javascript": {
       "name": "JavaScript",
       "category": "Languages",
-      "order": 2
+      "order": 3
     },
     "php": {
       "name": "PHP",
       "category": "Languages",
-      "order": 3
-    },
-    "dart": {
-      "name": "Dart",
-      "category": "Languages",
       "order": 4
-    },
-    "python": {
-      "name": "Python",
-      "category": "Languages",
-      "order": 5
-    },
-    "html-css": {
-      "name": "HTML & CSS",
-      "category": "Languages",
-      "order": 6
     },
     "sql": {
       "name": "SQL",
       "category": "Languages",
+      "order": 5
+    },
+    "java": {
+      "name": "Java",
+      "category": "Languages",
+      "order": 6
+    },
+    "python": {
+      "name": "Python",
+      "category": "Languages",
       "order": 7
     },
-    "angular": {
-      "name": "Angular",
-      "category": "Frameworks",
+    "html-css": {
+      "name": "HTML & CSS",
+      "category": "Languages",
       "order": 8
-    },
-    "vue": {
-      "name": "Vue 3 + Pinia",
-      "category": "Frameworks",
-      "order": 9
-    },
-    "laravel": {
-      "name": "Laravel",
-      "category": "Frameworks",
-      "order": 10
     },
     "flutter": {
       "name": "Flutter",
       "category": "Frameworks",
+      "order": 9
+    },
+    "provider-getx": {
+      "name": "Provider / GetX",
+      "category": "Frameworks",
+      "order": 10
+    },
+    "angular": {
+      "name": "Angular",
+      "category": "Frameworks",
       "order": 11
+    },
+    "vue": {
+      "name": "Vue 3 + Pinia",
+      "category": "Frameworks",
+      "order": 12
+    },
+    "laravel": {
+      "name": "Laravel",
+      "category": "Frameworks",
+      "order": 13
     },
     "fastapi": {
       "name": "FastAPI",
       "category": "Frameworks",
-      "order": 12
+      "order": 14
     },
     "tailwind": {
       "name": "Tailwind CSS",
       "category": "Frameworks",
-      "order": 13
+      "order": 15
     },
     "bootstrap": {
       "name": "Bootstrap",
       "category": "Frameworks",
-      "order": 14
+      "order": 16
     },
     "jquery": {
       "name": "jQuery",
       "category": "Frameworks",
-      "order": 15
+      "order": 17
     },
     "rest": {
-      "name": "REST APIs",
+      "name": "RESTful APIs",
       "category": "Backend & Tools",
-      "order": 16
+      "order": 18
+    },
+    "nodejs": {
+      "name": "Node.js",
+      "category": "Backend & Tools",
+      "order": 19
     },
     "mysql": {
       "name": "MySQL",
       "category": "Backend & Tools",
-      "order": 17
+      "order": 20
     },
     "firebase": {
       "name": "Firebase",
       "category": "Backend & Tools",
-      "order": 18
+      "order": 21
     },
     "google-maps": {
       "name": "Google Maps API",
       "category": "Backend & Tools",
-      "order": 19
+      "order": 22
     },
     "vite": {
       "name": "Vite",
       "category": "Backend & Tools",
-      "order": 20
-    },
-    "nginx": {
-      "name": "Nginx",
-      "category": "Backend & Tools",
-      "order": 21
+      "order": 23
     },
     "docker": {
       "name": "Docker",
       "category": "Backend & Tools",
-      "order": 22
+      "order": 24
     },
     "git": {
       "name": "Git & GitHub",
       "category": "Backend & Tools",
-      "order": 23
+      "order": 25
+    },
+    "clean-arch": {
+      "name": "Clean Architecture",
+      "category": "Practices",
+      "order": 26
+    },
+    "solid": {
+      "name": "SOLID & Clean Code",
+      "category": "Practices",
+      "order": 27
+    },
+    "code-review": {
+      "name": "Code Reviews & Pull Requests",
+      "category": "Practices",
+      "order": 28
+    },
+    "play-store": {
+      "name": "Google Play Releases",
+      "category": "Practices",
+      "order": 29
+    },
+    "debugging": {
+      "name": "Debugging & Troubleshooting",
+      "category": "Practices",
+      "order": 30
+    },
+    "ai-dev": {
+      "name": "AI-Assisted Development",
+      "category": "Practices",
+      "order": 31
     }
   },
   "projects": {
@@ -208,5 +248,22 @@
       "featured": false
     }
   },
-  "experience": {}
+  "experience": {
+    "cloudnet": {
+      "role": "Software Developer",
+      "company": "CloudNET Co., Ltd., Phnom Penh",
+      "startDate": "2025",
+      "endDate": "",
+      "description": "Design and build complete systems end to end: mobile apps, web interfaces, RESTful APIs and databases, for production projects including Crime Tip, AgriTech, HRM Attendance, Digital Library and e-commerce platforms. Build cross-platform Flutter apps (iOS & Android) with Clean Architecture and Provider / GetX state management, integrate backend services, and manage the full Google Play release cycle, from app signing to resolving store review and integrity issues. Work with UI/UX designers, developers and QA through code reviews and pull requests.",
+      "order": 1
+    },
+    "rupp": {
+      "role": "Bachelor of Computer Science",
+      "company": "Royal University of Phnom Penh",
+      "startDate": "2020",
+      "endDate": "2024",
+      "description": "Additional training: Java & SQL courses, and Flutter & Dart courses with hands-on projects.",
+      "order": 2
+    }
+  }
 }

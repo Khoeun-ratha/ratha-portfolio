@@ -1,4 +1,4 @@
-import '../models/models.dart';
+﻿import '../models/models.dart';
 
 /// SAMPLE content shown in debug builds while Firestore is empty or
 /// locked. Never shown in release builds. Your real content goes in
@@ -12,7 +12,7 @@ abstract final class SampleContent {
         'Sample text: replace this in Firestore (profile/main -> about). '
         'Write 3-5 sentences about who you are, what you build, what you '
         'are good at, and what kind of work you are looking for.',
-    photoUrl: 'assets/images/profile.jpg',
+    photoUrl: 'assets/images/profile-2026.jpg',
     cvUrl: '/files/cv.pdf',
     email: 'you@example.com',
     linkedin: 'https://www.linkedin.com/',
