@@ -122,7 +122,7 @@ lib/firebase_options.dart generated, web build OK, first git commit.
           runApp(const PortfolioApp());
         }
 
-[x] git init, first commit   [x] push to a new GitHub repo (TODO)
+[x] git init, first commit, pushed to github.com/Khoeun-ratha/ratha-portfolio
 
 
 ---------------------------------------------------------------------
