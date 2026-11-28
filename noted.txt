@@ -1,0 +1,500 @@
+=====================================================================
+ PERSONAL PORTFOLIO - FLUTTER + FIREBASE - PROCESS FLOW
+ Created: 2026-11-28
+ Project folder: D:\owner\portfolio
+=====================================================================
+
+OVERVIEW
+--------
+Goal   : A personal portfolio built with Flutter (web first, mobile later),
+         using Firebase for data, files, the contact form and hosting.
+Stack  : Flutter (Dart)           -> the website / app UI
+         Cloud Firestore          -> profile, skills, projects, messages
+         Firebase Storage         -> photo, project screenshots, CV PDF
+         Firebase Hosting         -> puts the website online (free)
+         Firebase Analytics       -> optional, see who visits
+
+FLOW AT A GLANCE
+----------------
+ [1] Install tools
+   -> [2] Plan content
+     -> [3] Create Firebase project
+       -> [4] Create Flutter project + connect Firebase
+         -> [5] Design data in Firestore / Storage
+          -> [5B] Design system (colors, fonts, light/dark, animation)
+           -> [6] Build UI sections
+             -> [7] Contact form -> Firestore
+               -> [8] Security rules
+                 -> [9] Test
+                   -> [10] Build web + deploy to Firebase Hosting
+                     -> [11] Custom domain, share, maintain
+
+
+---------------------------------------------------------------------
+STEP 1 - INSTALL TOOLS (Windows)
+---------------------------------------------------------------------
+[ ] Install Flutter SDK      https://docs.flutter.dev/get-started/install/windows
+    - Unzip to e.g. C:\src\flutter and add C:\src\flutter\bin to PATH
+[ ] Install Git              https://git-scm.com
+[ ] Install VS Code + extensions "Flutter" and "Dart"
+[ ] Install Chrome (for running Flutter web)
+[ ] Install Node.js LTS      https://nodejs.org   (needed for Firebase CLI)
+[ ] Check everything:
+        flutter doctor
+[ ] Install Firebase CLI and log in:
+        npm install -g firebase-tools
+        firebase login
+[ ] Install FlutterFire CLI:
+        dart pub global activate flutterfire_cli
+    (add %LOCALAPPDATA%\Pub\Cache\bin to PATH if "flutterfire" is not found)
+
+
+---------------------------------------------------------------------
+STEP 2 - PLAN CONTENT (before coding)
+---------------------------------------------------------------------
+[ ] Goal: what should this portfolio get me? (job / freelance / school)
+[ ] Headline: name + role + one line of value
+[ ] About: 3-5 sentences
+[ ] Photo: clear headshot
+[ ] Skills: 8-12, grouped (languages, frameworks, tools)
+[ ] Projects: best 3-5 -> title, problem, what I did, tech used,
+    result, screenshot, live link, GitHub link
+[ ] Experience / Education with dates
+[ ] CV as PDF
+[ ] Contact: email, LinkedIn, GitHub
+
+Sections of the site (one page, scroll):
+  Nav bar -> Hero -> About -> Skills -> Projects -> Experience -> Contact -> Footer
+
+
+---------------------------------------------------------------------
+STEP 3 - CREATE FIREBASE PROJECT
+---------------------------------------------------------------------
+DONE 2026-11-28: project "ratha-portfolio", Firestore (default) in
+asia-southeast1, Hosting site https://ratha-portfolio.web.app,
+Storage skipped (use Flutter assets/ folder, stay on free Spark plan)
+
+[x] Go to https://console.firebase.google.com -> Add project
+    - Name: e.g. "my-portfolio"
+    - Enable Google Analytics (optional)
+[x] Build -> Firestore Database -> Create database
+    - Start in PRODUCTION mode, pick a region close to you
+      (e.g. asia-southeast1 for Southeast Asia)
+[-] Build -> Storage -> Get started (same region)   (SKIPPED)
+    - Note: Storage may require the Blaze (pay-as-you-go) plan on new
+      projects. If you want to stay 100% free, put images in the
+      Flutter "assets/" folder instead and skip Storage.
+[x] Build -> Hosting -> Get started (just enable; deploy comes later)
+
+
+---------------------------------------------------------------------
+STEP 4 - CREATE FLUTTER PROJECT + CONNECT FIREBASE
+---------------------------------------------------------------------
+[ ] Create the project (inside D:\owner):
+        cd D:\owner\portfolio
+        flutter create --platforms web,android,ios .
+[ ] Run it once to check:
+        flutter run -d chrome
+[ ] Connect to Firebase (creates lib/firebase_options.dart):
+        flutterfire configure
+    - choose your Firebase project, select web (+ android/ios if needed)
+[ ] Add packages:
+        flutter pub add firebase_core cloud_firestore firebase_storage
+        flutter pub add firebase_analytics url_launcher google_fonts
+[ ] Add design / animation packages (see STEP 5B):
+        flutter pub add flutter_animate visibility_detector shared_preferences
+        flutter pub add animated_text_kit shimmer
+    (optional: go_router for pages)
+[ ] Initialize Firebase in lib/main.dart:
+
+        import 'package:flutter/material.dart';
+        import 'package:firebase_core/firebase_core.dart';
+        import 'firebase_options.dart';
+
+        Future<void> main() async {
+          WidgetsFlutterBinding.ensureInitialized();
+          await Firebase.initializeApp(
+            options: DefaultFirebaseOptions.currentPlatform,
+          );
+          runApp(const PortfolioApp());
+        }
+
+[ ] git init, first commit, push to a new GitHub repo
+
+
+---------------------------------------------------------------------
+STEP 5 - DESIGN DATA (Firestore + Storage)
+---------------------------------------------------------------------
+Firestore collections:
+
+  profile/main            (one document)
+    name, title, headline, about, photoUrl, cvUrl,
+    email, linkedin, github
+
+  skills/{id}
+    name, category, order
+
+  projects/{id}
+    title, summary, description, techStack (array),
+    imageUrl, liveUrl, githubUrl, order, featured (bool)
+
+  experience/{id}
+    role, company, startDate, endDate, description, order
+
+  messages/{id}           (written by the contact form)
+    name, email, message, createdAt
+
+Storage folders:
+  images/profile.jpg
+  images/projects/<project-name>.png
+  files/cv.pdf
+
+[ ] Add your real content in the Firebase console (Firestore -> Add document)
+[ ] Upload images + CV to Storage, copy their download URLs into Firestore
+[ ] Compress images first (https://squoosh.app), keep each < 300 KB
+
+
+---------------------------------------------------------------------
+STEP 5B - DESIGN SYSTEM (professional look, animation, light/dark)
+---------------------------------------------------------------------
+Rule: one design system in code (lib/theme/), every widget uses it.
+Never hard-code a color or size inside a section.
+
+A) COLOR PALETTE (professional: neutral base + 1 primary + 1 accent)
+
+  Token              LIGHT MODE     DARK MODE      Used for
+  -----------------  -------------  -------------  --------------------------
+  background         #FFFFFF        #0B1120        page background
+  surface            #F8FAFC        #111827        cards, nav bar
+  surfaceVariant     #F1F5F9        #1E293B        chips, inputs, hover
+  border             #E2E8F0        #1E293B        card borders, dividers
+  textPrimary        #0F172A        #F1F5F9        headings, body
+  textSecondary      #475569        #94A3B8        captions, dates
+  primary            #4F46E5        #818CF8        buttons, links, active nav
+  onPrimary          #FFFFFF        #0B1120        text on primary buttons
+  accent             #06B6D4        #22D3EE        highlights, gradient end
+  success            #16A34A        #4ADE80        "message sent"
+  error              #DC2626        #F87171        form errors
+
+  Hero gradient: primary -> accent (left to right), used sparingly
+  (hero name, primary button, section underline). Too much gradient
+  looks cheap; 1-3 places max.
+
+  Check contrast: text on background must be >= 4.5:1
+  (https://webaim.org/resources/contrastchecker/)
+
+B) TYPOGRAPHY (Google Fonts)
+  Headings : "Plus Jakarta Sans" or "Poppins"  (600-700 weight)
+  Body     : "Inter"                            (400-500 weight)
+  Scale    : display 56 / h1 40 / h2 32 / h3 24 / body 16 / small 14
+             (mobile: display 36, h1 30, h2 26)
+  Line height 1.5 for body, 1.2 for headings
+
+C) SPACING, SHAPE, ELEVATION
+  Spacing steps : 4, 8, 12, 16, 24, 32, 48, 64, 96
+  Section padding: 96 top/bottom desktop, 64 mobile
+  Max content width: 1200 px, centered
+  Corner radius : 12 cards, 999 (pill) buttons and chips
+  Shadows       : soft in light mode (blur 24, opacity 0.06);
+                  in dark mode use a 1px border instead of shadow
+
+D) LIGHT / DARK MODE
+  - Default = follow the system (ThemeMode.system)
+  - Toggle button (sun / moon icon) in the nav bar
+  - Save the choice with shared_preferences, load it on start
+  - MaterialApp animates between themes automatically
+    (themeAnimationDuration: 300 ms)
+
+  lib/theme/app_colors.dart  -> the palette above as constants
+  lib/theme/app_theme.dart   -> ThemeData light() and dark()
+  lib/theme/theme_controller.dart:
+
+      class ThemeController extends ValueNotifier<ThemeMode> {
+        ThemeController() : super(ThemeMode.system);
+        static const _key = 'theme_mode';
+
+        Future<void> load() async {
+          final p = await SharedPreferences.getInstance();
+          value = ThemeMode.values[p.getInt(_key) ?? 0];
+        }
+
+        Future<void> toggle(Brightness current) async {
+          value = current == Brightness.dark
+              ? ThemeMode.light : ThemeMode.dark;
+          final p = await SharedPreferences.getInstance();
+          await p.setInt(_key, value.index);
+        }
+      }
+
+  app.dart:
+
+      ValueListenableBuilder<ThemeMode>(
+        valueListenable: themeController,
+        builder: (_, mode, __) => MaterialApp(
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: mode,
+          themeAnimationDuration: const Duration(milliseconds: 300),
+          home: const HomePage(),
+        ),
+      );
+
+  app_theme.dart (sketch):
+
+      static ThemeData light() => ThemeData(
+        useMaterial3: true,
+        colorScheme: const ColorScheme.light(
+          primary: AppColors.primaryLight,
+          secondary: AppColors.accentLight,
+          surface: AppColors.surfaceLight,
+          onSurface: AppColors.textPrimaryLight,
+          error: AppColors.errorLight,
+        ),
+        scaffoldBackgroundColor: AppColors.backgroundLight,
+        textTheme: GoogleFonts.interTextTheme(),
+      );
+      // dark() is the same with the dark tokens
+
+E) ANIMATION (smooth, subtle, professional)
+  Motion rules:
+    - Durations: 150-200 ms hover, 300-500 ms entrance, max 800 ms
+    - Curve: Curves.easeOutCubic (entrance), easeInOut (hover)
+    - Move small distances (16-32 px). Fade + slide, no spinning/bouncing
+    - Stagger lists by 60-100 ms per item
+    - Respect "reduce motion": if MediaQuery.of(context).disableAnimations
+      is true, skip the animations
+
+  Where to animate:
+  [ ] Page load   : nav bar fades in; hero text slides up one line at a time
+  [ ] Hero        : typing effect for role
+                    ("Flutter Developer", "UI Designer"...) with
+                    animated_text_kit; slow moving gradient blob behind
+                    the photo (AnimationController, 10-20 s loop)
+  [ ] On scroll   : each section fades + slides up when it becomes visible
+                    (visibility_detector + flutter_animate), only once
+  [ ] Project cards: staggered entrance; on hover scale 1.03, lift shadow,
+                    image zoom 1.05, border turns primary (AnimatedContainer
+                    / AnimatedScale + MouseRegion)
+  [ ] Buttons     : hover color shift + small arrow slide (->)
+  [ ] Skills      : chips pop in with stagger; optional progress bars fill
+  [ ] Nav bar     : becomes solid + small shadow after scrolling 50 px;
+                    active section link underlined (AnimatedContainer)
+  [ ] Theme toggle: icon rotates/fades sun <-> moon (AnimatedSwitcher)
+  [ ] Loading     : shimmer skeleton cards while Firestore loads
+  [ ] Contact     : button shows spinner -> check mark on success
+
+  Example (scroll reveal widget, reuse everywhere):
+
+      class Reveal extends StatefulWidget {
+        const Reveal({super.key, required this.child, this.delay = 0});
+        final Widget child; final int delay;
+        @override State<Reveal> createState() => _RevealState();
+      }
+      class _RevealState extends State<Reveal> {
+        bool _visible = false;
+        final _key = UniqueKey(); // stable key, created once
+        @override
+        Widget build(BuildContext context) {
+          final reduce = MediaQuery.of(context).disableAnimations;
+          return VisibilityDetector(
+            key: _key,
+            onVisibilityChanged: (i) {
+              if (!_visible && i.visibleFraction > 0.15) {
+                setState(() => _visible = true);
+              }
+            },
+            child: reduce ? widget.child : widget.child
+                .animate(target: _visible ? 1 : 0)
+                .fadeIn(duration: 500.ms, delay: widget.delay.ms,
+                        curve: Curves.easeOutCubic)
+                .slideY(begin: 0.08, end: 0),
+          );
+        }
+      }
+
+F) PROFESSIONAL CHECKLIST
+  [ ] Same spacing, radius and colors everywhere (only from lib/theme/)
+  [ ] Both modes checked on every section (no white text on white)
+  [ ] Images look good on dark background (no white boxes around logos)
+  [ ] Animations smooth at 60 fps (test with: flutter run -d chrome --profile)
+  [ ] Nothing animates forever except the soft hero background
+  [ ] Real content, no "lorem ipsum"; consistent tone
+
+
+---------------------------------------------------------------------
+STEP 6 - BUILD THE UI
+---------------------------------------------------------------------
+Suggested folder structure:
+
+  lib/
+    main.dart
+    firebase_options.dart
+    app.dart                  (MaterialApp, theme, light/dark)
+    models/                   (Profile, Project, Skill, Experience)
+    services/
+      firestore_service.dart  (read profile/skills/projects/experience,
+                               send message)
+    sections/
+      nav_bar.dart
+      hero_section.dart
+      about_section.dart
+      skills_section.dart
+      projects_section.dart
+      experience_section.dart
+      contact_section.dart
+      footer.dart
+    widgets/                  (ProjectCard, SkillChip, SectionTitle ...)
+    widgets/reveal.dart       (scroll animation wrapper, STEP 5B-E)
+    theme/
+      app_colors.dart         (light + dark palette, STEP 5B-A)
+      app_theme.dart          (ThemeData light() / dark())
+      theme_controller.dart   (light/dark toggle + save)
+
+Build order:
+[ ] Theme first: app_colors, app_theme (light + dark), theme_controller,
+    toggle button in nav bar (STEP 5B)
+[ ] Models + FirestoreService (fromMap / toMap)
+[ ] Home page = SingleChildScrollView with all sections in order
+[ ] Nav bar links scroll to sections (GlobalKey + Scrollable.ensureVisible)
+[ ] Hero: photo, name, title, buttons "View projects" / "Download CV"
+[ ] Projects: read from Firestore with StreamBuilder / FutureBuilder,
+    show as responsive grid of ProjectCard
+[ ] Links open with url_launcher (live site, GitHub, CV, social)
+[ ] Responsive layout with LayoutBuilder:
+      width < 600   -> mobile (1 column, hamburger menu)
+      600 - 1024    -> tablet (2 columns)
+      > 1024        -> desktop (3 columns)
+[ ] Loading + error states for every Firestore read
+
+
+---------------------------------------------------------------------
+STEP 7 - CONTACT FORM -> FIRESTORE
+---------------------------------------------------------------------
+[ ] Form with fields: name, email, message (+ validation)
+[ ] On submit:
+        await FirebaseFirestore.instance.collection('messages').add({
+          'name': name,
+          'email': email,
+          'message': message,
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+[ ] Show "Thank you" message, clear the form
+[ ] Optional: get an email for each message using the Firebase extension
+    "Trigger Email from Firestore" (needs Blaze plan) or check
+    messages in the console.
+
+
+---------------------------------------------------------------------
+STEP 8 - SECURITY RULES (important!)
+---------------------------------------------------------------------
+Firestore rules (Console -> Firestore -> Rules), public read for portfolio
+content, nobody can edit it from the website, visitors can only CREATE
+messages:
+
+  rules_version = '2';
+  service cloud.firestore {
+    match /databases/{database}/documents {
+      match /{col}/{doc} {
+        allow read: if col in ['profile', 'skills', 'projects', 'experience'];
+        allow write: if false;
+      }
+      match /messages/{id} {
+        allow read, update, delete: if false;
+        allow create: if request.resource.data.keys().hasOnly(
+                           ['name', 'email', 'message', 'createdAt'])
+                      && request.resource.data.name is string
+                      && request.resource.data.name.size() < 100
+                      && request.resource.data.email is string
+                      && request.resource.data.email.size() < 200
+                      && request.resource.data.message is string
+                      && request.resource.data.message.size() < 2000;
+      }
+    }
+  }
+
+Storage rules: public read, no write from the site:
+
+  rules_version = '2';
+  service firebase.storage {
+    match /b/{bucket}/o {
+      match /{allPaths=**} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+  }
+
+[ ] Optional: enable Firebase App Check to reduce spam on the contact form
+
+
+---------------------------------------------------------------------
+STEP 9 - TEST
+---------------------------------------------------------------------
+[ ] flutter run -d chrome  -> click every section, link, button
+[ ] Test small / medium / large widths (Chrome DevTools device toolbar)
+[ ] Send a test message, confirm it appears in Firestore
+[ ] Proofread all text
+[ ] Check images load fast
+
+
+---------------------------------------------------------------------
+STEP 10 - BUILD + DEPLOY TO FIREBASE HOSTING
+---------------------------------------------------------------------
+[ ] Set the page title + description in web/index.html
+    (<title>, <meta name="description">), replace web/favicon.png
+[ ] Build:
+        flutter build web --release
+[ ] Set up hosting (first time only):
+        firebase init hosting
+    - Use existing project -> your portfolio project
+    - Public directory: build/web
+    - Single-page app (rewrite all urls to /index.html): Yes
+    - Automatic GitHub deploys: optional (Yes = deploy on every push)
+    - Overwrite build/web/index.html: NO
+[ ] Deploy:
+        firebase deploy --only hosting
+[ ] Open the URL:  https://<project-id>.web.app
+
+Every update later:
+        flutter build web --release
+        firebase deploy --only hosting
+(Content changes in Firestore show up live, no redeploy needed.)
+
+
+---------------------------------------------------------------------
+STEP 11 - DOMAIN, SHARE, MAINTAIN
+---------------------------------------------------------------------
+[ ] Optional: buy a domain (yourname.com, ~$10-15/year)
+    Firebase Console -> Hosting -> Add custom domain -> add DNS records
+    (HTTPS is set up automatically)
+[ ] Put the link on CV, LinkedIn, GitHub profile, email signature
+[ ] Ask 2-3 people for feedback and fix issues
+[ ] Add new projects in Firestore whenever you finish one
+[ ] Update CV every 3 months
+[ ] Later: build Android/iOS from the same code (flutter build apk)
+
+
+---------------------------------------------------------------------
+NOTES / THINGS TO KNOW
+---------------------------------------------------------------------
+- Flutter web is weaker for SEO (Google finds less text) and the first
+  load is heavier (~2 MB+) than a plain HTML site. It's fine for a
+  portfolio you share by link; just keep images small.
+- Firebase free (Spark) plan covers Firestore + Hosting for a portfolio.
+  Storage and email extensions may need the Blaze plan (still usually
+  $0 at portfolio traffic, but a billing card is required) - set a
+  budget alert if you upgrade.
+- Never commit secrets. firebase_options.dart is OK to commit (web keys
+  are public by design); security comes from the rules in Step 8.
+- Optional extra: a small admin page with Firebase Auth (only your
+  account) so you can edit projects from the site instead of the console.
+
+
+SUGGESTED TIMELINE
+------------------
+Week 1 : Steps 1-4  (tools, content, Firebase, Flutter project)
+Week 2 : Steps 5-6  (data, design system + light/dark, UI sections)
+         + add animations (STEP 5B-E) after the layout works
+Week 3 : Steps 7-9  (contact form, rules, testing)
+Week 4 : Steps 10-11 (deploy, domain, share)
+=====================================================================
