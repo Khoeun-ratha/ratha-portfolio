@@ -4,17 +4,22 @@ import '../theme/theme.dart';
 import 'reveal.dart';
 
 /// Standard page section: vertical padding, side gutter, max width 1200,
-/// optional title. Every section uses this, so spacing stays identical.
+/// optional eyebrow + title. Every section uses this, so spacing stays
+/// identical.
 class Section extends StatelessWidget {
   const Section({
     super.key,
     required this.child,
     this.title,
+    this.eyebrow,
     this.subtitle,
     this.background,
   });
 
   final String? title;
+
+  /// Small label above the title, e.g. "About".
+  final String? eyebrow;
   final String? subtitle;
   final Widget child;
 
@@ -44,7 +49,13 @@ class Section extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (title != null) ...[
-                  Reveal(child: SectionTitle(title!, subtitle: subtitle)),
+                  Reveal(
+                    child: SectionTitle(
+                      title!,
+                      eyebrow: eyebrow,
+                      subtitle: subtitle,
+                    ),
+                  ),
                   SizedBox(height: mobile ? AppSpacing.xl : AppSpacing.xxl),
                 ],
                 child,
@@ -57,11 +68,12 @@ class Section extends StatelessWidget {
   }
 }
 
-/// Heading + short gradient underline (one of the 1-3 gradient uses).
+/// Eyebrow (short gradient bar + small caps label), heading, subtitle.
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.subtitle});
+  const SectionTitle(this.text, {super.key, this.eyebrow, this.subtitle});
 
   final String text;
+  final String? eyebrow;
   final String? subtitle;
 
   @override
@@ -70,21 +82,37 @@ class SectionTitle extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          header: true,
-          child: Text(text, style: context.text.headlineMedium),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 28,
+              height: 3,
+              decoration: BoxDecoration(
+                gradient: p.brandGradient,
+                borderRadius: AppRadius.pillBorder,
+              ),
+            ),
+            if (eyebrow != null) ...[
+              const SizedBox(width: AppSpacing.sm),
+              Text(
+                eyebrow!.toUpperCase(),
+                style: context.text.labelMedium?.copyWith(
+                  color: p.primary,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        Container(
-          width: 48,
-          height: 4,
-          decoration: BoxDecoration(
-            gradient: p.brandGradient,
-            borderRadius: AppRadius.pillBorder,
-          ),
+        Semantics(
+          header: true,
+          child: Text(text, style: context.text.headlineLarge),
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.sm),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
             child: Text(

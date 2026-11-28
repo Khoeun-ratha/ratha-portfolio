@@ -17,6 +17,19 @@ abstract final class SampleContent {
     email: 'you@example.com',
     linkedin: 'https://www.linkedin.com/',
     github: 'https://github.com/',
+    location: 'Your City, Country',
+    availability: 'Open to new opportunities',
+    focus: ['Flutter', 'Angular', 'Vue', 'Laravel'],
+    stats: [
+      Stat(value: '5+', label: 'Live production projects'),
+      Stat(value: '30+', label: 'Languages, frameworks & tools'),
+      Stat(value: 'BSc', label: 'Computer Science'),
+    ],
+    facts: [
+      Fact(icon: 'work', label: 'Role', value: 'Software Developer'),
+      Fact(icon: 'location', label: 'Based in', value: 'Your City'),
+      Fact(icon: 'language', label: 'Languages', value: 'Khmer, English'),
+    ],
   );
 
   static const skills = [
@@ -80,6 +93,13 @@ abstract final class SampleContent {
       endDate: '',
       description: 'What you did and what changed because of it.',
       order: 1,
+      location: 'Your City',
+      highlights: [
+        'Mobile: built cross-platform apps with Flutter.',
+        'Backend & APIs: designed RESTful services.',
+      ],
+      projects: ['Sample product'],
+      tech: ['Flutter', 'Dart'],
     ),
     Experience(
       id: 'sample-exp-2',
@@ -89,6 +109,7 @@ abstract final class SampleContent {
       endDate: '2024-06',
       description: 'Main subjects or achievements.',
       order: 2,
+      type: 'education',
     ),
   ];
 }

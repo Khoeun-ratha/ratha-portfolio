@@ -120,6 +120,27 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('shows stats, at-a-glance facts and full experience', (
+    tester,
+  ) async {
+    await setSize(tester, const Size(1440, 900));
+    await tester.pumpWidget(app(FakeRepo()));
+    await settle(tester);
+    expect(find.text('Open to new opportunities'), findsOneWidget);
+    expect(find.text('Live production projects'), findsOneWidget);
+    expect(find.text('At a glance'), findsOneWidget);
+    expect(find.text('Software Developer'), findsWidgets);
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -3500),
+    );
+    await settle(tester);
+    expect(find.text('WHAT I DO'), findsOneWidget);
+    expect(find.text('Sample product'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   group('helpers', () {
     test('formatMonth', () {
       expect(formatMonth('2024-01'), 'Jan 2024');

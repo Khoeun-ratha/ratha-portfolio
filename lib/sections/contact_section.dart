@@ -54,6 +54,7 @@ class ContactSection extends StatelessWidget {
     final form = Reveal(delay: 100, child: ContactForm(repository: repository));
 
     return Section(
+      eyebrow: 'Contact',
       title: "Let's work together",
       subtitle: 'Have a project, a job offer or a question? I usually reply within a day.',
       background: context.palette.surface,

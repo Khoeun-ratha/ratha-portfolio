@@ -10,7 +10,61 @@
       "cvUrl": "",
       "email": "",
       "linkedin": "",
-      "github": "https://github.com/Khoeun-ratha"
+      "github": "https://github.com/Khoeun-ratha",
+      "location": "Phnom Penh, Cambodia",
+      "availability": "Open to new opportunities",
+      "focus": [
+        "Flutter",
+        "Angular",
+        "Vue",
+        "Laravel"
+      ],
+      "stats": [
+        {
+          "value": "5+",
+          "label": "Live production projects"
+        },
+        {
+          "value": "30+",
+          "label": "Languages, frameworks & tools"
+        },
+        {
+          "value": "BSc",
+          "label": "Computer Science, RUPP"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "work",
+          "label": "Role",
+          "value": "Software Developer"
+        },
+        {
+          "icon": "company",
+          "label": "Company",
+          "value": "CloudNET Co., Ltd. (2025 – present)"
+        },
+        {
+          "icon": "location",
+          "label": "Based in",
+          "value": "Phnom Penh, Cambodia"
+        },
+        {
+          "icon": "code",
+          "label": "Core stack",
+          "value": "Flutter · Angular · Vue · Laravel · REST APIs"
+        },
+        {
+          "icon": "school",
+          "label": "Education",
+          "value": "BSc Computer Science, Royal University of Phnom Penh (2024)"
+        },
+        {
+          "icon": "language",
+          "label": "Languages",
+          "value": "Khmer (native), English (intermediate)"
+        }
+      ]
     }
   },
   "skills": {
@@ -250,19 +304,62 @@
   },
   "experience": {
     "cloudnet": {
+      "type": "work",
       "role": "Software Developer",
-      "company": "CloudNET Co., Ltd., Phnom Penh",
+      "company": "CloudNET Co., Ltd.",
+      "location": "Phnom Penh",
       "startDate": "2025",
       "endDate": "",
-      "description": "Design and build complete systems end to end: mobile apps, web interfaces, RESTful APIs and databases, for production projects including Crime Tip, AgriTech, HRM Attendance, Digital Library and e-commerce platforms. Build cross-platform Flutter apps (iOS & Android) with Clean Architecture and Provider / GetX state management, integrate backend services, and manage the full Google Play release cycle, from app signing to resolving store review and integrity issues. Work with UI/UX designers, developers and QA through code reviews and pull requests.",
+      "description": "Build complete software systems end to end for production clients: mobile apps, web interfaces, RESTful APIs and databases.",
+      "highlights": [
+        "Full-stack development: design and build complete systems, from mobile apps and web interfaces to RESTful APIs and databases.",
+        "Mobile: cross-platform Flutter/Dart apps for iOS and Android, using Clean Architecture and OOP for scalable, testable code.",
+        "Backend & APIs: design and implement RESTful APIs and backend services, and integrate them with mobile and web apps.",
+        "State & data: efficient state management with Provider and GetX, and optimised client-server data flow for speed and stability.",
+        "Engineering practices: SOLID/DRY principles, Git workflows, code reviews and pull requests.",
+        "Release management: build configuration, app signing and Google Play deployment, including resolving store review and integrity issues.",
+        "Collaboration: work with UI/UX designers, developers and QA to turn requirements into technical solutions.",
+        "Debugging: diagnose and fix issues across mobile, web and backend through root-cause analysis."
+      ],
+      "projects": [
+        "Crime Tip",
+        "GlobeSO SuperApp",
+        "AgriTech",
+        "Eragold E-commerce",
+        "Digital Kirivong",
+        "HRM Attendance"
+      ],
+      "tech": [
+        "Flutter",
+        "Dart",
+        "Provider",
+        "GetX",
+        "Angular",
+        "TypeScript",
+        "Vue 3",
+        "Laravel",
+        "PHP",
+        "REST APIs",
+        "MySQL",
+        "Git"
+      ],
       "order": 1
     },
     "rupp": {
+      "type": "education",
       "role": "Bachelor of Computer Science",
       "company": "Royal University of Phnom Penh",
+      "location": "Phnom Penh",
       "startDate": "2020",
       "endDate": "2024",
-      "description": "Additional training: Java & SQL courses, and Flutter & Dart courses with hands-on projects.",
+      "description": "",
+      "highlights": [
+        "Training: Java & SQL courses with project work.",
+        "Training: Flutter & Dart courses with hands-on projects.",
+        "English: New Headway Elementary course."
+      ],
+      "projects": [],
+      "tech": [],
       "order": 2
     }
   }

@@ -26,7 +26,8 @@ class SkillsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Section(
-      title: 'Skills',
+      eyebrow: 'Skills',
+      title: 'Tech stack',
       subtitle: 'Languages, frameworks and tools I use to ship real products.',
       child: AsyncView<List<Skill>>(
         load: repository.skills,

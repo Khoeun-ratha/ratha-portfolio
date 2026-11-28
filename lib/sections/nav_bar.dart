@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -34,22 +36,31 @@ class NavBar extends StatelessWidget {
 
     final bar = ValueListenableBuilder<bool>(
       valueListenable: scrolled,
-      builder: (context, solid, child) => AnimatedContainer(
-        duration: AppMotion.themeSwitch,
-        curve: AppMotion.hoverCurve,
-        height: kNavHeight,
-        decoration: BoxDecoration(
-          color: solid
-              ? p.background.withValues(alpha: 0.94)
-              : p.background.withValues(alpha: 0),
-          border: Border(
-            bottom: BorderSide(
-              color: solid ? p.border : p.border.withValues(alpha: 0),
-            ),
+      builder: (context, solid, child) => ClipRect(
+        // Frosted glass once the page scrolls under the bar.
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(
+            sigmaX: solid ? 14 : 0,
+            sigmaY: solid ? 14 : 0,
           ),
-          boxShadow: solid ? AppShadows.card(context.brightness) : const [],
+          child: AnimatedContainer(
+            duration: AppMotion.themeSwitch,
+            curve: AppMotion.hoverCurve,
+            height: kNavHeight,
+            decoration: BoxDecoration(
+              color: solid
+                  ? p.background.withValues(alpha: 0.78)
+                  : p.background.withValues(alpha: 0),
+              border: Border(
+                bottom: BorderSide(
+                  color: solid ? p.border : p.border.withValues(alpha: 0),
+                ),
+              ),
+              boxShadow: solid ? AppShadows.card(context.brightness) : const [],
+            ),
+            child: child,
+          ),
         ),
-        child: child,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(

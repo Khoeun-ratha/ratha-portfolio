@@ -159,6 +159,12 @@ Code (done 2026-11-28):
   content/content.json  -> template of every document, fill it in
 
 Experience dates: strings "YYYY-MM"; endDate "" = Present.
+Redesign 2026-11-28 (all driven by content/content.json):
+  profile: location, availability (green pill), focus (badges around the
+  photo), stats (numbers under the hero), facts ("At a glance" card;
+  icon keys: work, company, location, school, language, code, available)
+  experience: type (work/education), location, highlights (bullets,
+  "Lead: text" makes the lead bold), projects, tech
 Empty experience = the Experience section and its nav link are hidden.
 Email is intentionally NOT shown on the site (contact form only).
 

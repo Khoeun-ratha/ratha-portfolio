@@ -27,7 +27,8 @@ class ProjectsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Section(
-      title: 'Projects',
+      eyebrow: 'Work',
+      title: 'Featured projects',
       subtitle: "Real products I've worked on, live and in use.",
       background: context.palette.surface,
       child: AsyncView<List<Project>>(

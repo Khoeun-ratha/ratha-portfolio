@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 import '../models/models.dart';
 import '../services/portfolio_repository.dart';
@@ -30,6 +31,26 @@ class HeroSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final mobile = context.isMobile;
     final screenH = MediaQuery.sizeOf(context).height;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _DotGridPainter(
+                  color: context.palette.textSecondary,
+                  glow: context.palette.primary,
+                ),
+              ),
+            ),
+          ),
+        ),
+        _heroBody(context, mobile, screenH),
+      ],
+    );
+  }
+
+  Widget _heroBody(BuildContext context, bool mobile, double screenH) {
     return Container(
       width: double.infinity,
       constraints: BoxConstraints(minHeight: math.min(screenH, 900)),
@@ -76,9 +97,10 @@ class _HeroContent extends StatelessWidget {
     final t = context.text;
     final wide = context.screenWidth >= Breakpoints.tablet - 200;
     final hasCv = linkUri(profile.cvUrl) != null;
+    final align = wide ? WrapAlignment.start : WrapAlignment.center;
 
     var i = 0;
-    Widget line(Widget child) => Reveal(delay: 100 + (i++) * 100, child: child);
+    Widget line(Widget child) => Reveal(delay: 100 + (i++) * 90, child: child);
 
     final text = Column(
       crossAxisAlignment: wide
@@ -86,17 +108,40 @@ class _HeroContent extends StatelessWidget {
           : CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (profile.availability.isNotEmpty || profile.location.isNotEmpty)
+          line(
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              alignment: align,
+              children: [
+                if (profile.availability.isNotEmpty)
+                  _AvailabilityPill(profile.availability),
+                if (profile.location.isNotEmpty)
+                  _InfoPill(
+                    icon: Icons.location_on_outlined,
+                    text: profile.location,
+                  ),
+              ],
+            ),
+          ),
+        const SizedBox(height: AppSpacing.lg),
         line(
           Text(
             "Hi, I'm",
             style: t.titleMedium?.copyWith(color: p.textSecondary),
           ),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        line(GradientText(profile.name, style: t.displayLarge)),
+        const SizedBox(height: AppSpacing.xxs),
+        line(
+          GradientText(
+            profile.name,
+            style: t.displayLarge?.copyWith(fontWeight: FontWeight.w800),
+          ),
+        ),
         const SizedBox(height: AppSpacing.sm),
         line(_Roles(roles: profile.title, center: !wide)),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         line(
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
@@ -112,7 +157,8 @@ class _HeroContent extends StatelessWidget {
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
-            alignment: wide ? WrapAlignment.start : WrapAlignment.center,
+            alignment: align,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ArrowButton(label: 'View projects', onPressed: onViewProjects),
               if (hasCv)
@@ -128,23 +174,36 @@ class _HeroContent extends StatelessWidget {
                   outlined: true,
                   onPressed: onContact,
                 ),
+              SocialLinks(profile: profile),
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        line(SocialLinks(profile: profile, center: !wide)),
+        if (profile.stats.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xxl),
+          line(_StatsRow(profile.stats, center: !wide)),
+        ],
       ],
     );
 
     final photo = Reveal(
-      child: _HeroPhoto(profile: profile, size: wide ? 340 : 220),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final max = box.maxWidth.isFinite ? box.maxWidth : 480.0;
+          final size = math.min(wide ? 320.0 : 220.0, max / 1.4);
+          return _HeroPhoto(
+            profile: profile,
+            size: size,
+            showBadges: !context.isMobile,
+          );
+        },
+      ),
     );
 
     if (wide) {
       return Row(
         children: [
-          Expanded(flex: 6, child: text),
-          const SizedBox(width: AppSpacing.xxl),
+          Expanded(flex: 7, child: text),
+          const SizedBox(width: AppSpacing.xl),
           Expanded(flex: 5, child: Center(child: photo)),
         ],
       );
@@ -152,11 +211,194 @@ class _HeroContent extends StatelessWidget {
     return Column(
       children: [
         photo,
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.lg),
         text,
       ],
     );
   }
+}
+
+/// Green "open to work" pill with a softly pulsing dot.
+class _AvailabilityPill extends StatelessWidget {
+  const _AvailabilityPill(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.palette.success;
+    Widget dot = Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+    );
+    if (!context.reduceMotion) {
+      dot = Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+              )
+              .animate(onPlay: (a) => a.repeat())
+              .scaleXY(begin: 1, end: 2.6, duration: 1600.ms)
+              .fadeOut(duration: 1600.ms),
+          dot,
+        ],
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xxs + 2,
+      ),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.1),
+        borderRadius: AppRadius.pillBorder,
+        border: Border.all(color: c.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(width: 12, height: 12, child: Center(child: dot)),
+          const SizedBox(width: AppSpacing.xs),
+          Flexible(
+            child: Text(
+              text,
+              style: context.text.labelMedium?.copyWith(
+                color: c,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoPill extends StatelessWidget {
+  const _InfoPill({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xxs + 2,
+      ),
+      decoration: BoxDecoration(
+        color: p.surfaceVariant,
+        borderRadius: AppRadius.pillBorder,
+        border: Border.all(color: p.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: p.textSecondary),
+          const SizedBox(width: AppSpacing.xxs),
+          Flexible(child: Text(text, style: context.text.labelMedium)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Key numbers, separated by thin dividers: 5+ | Live products ...
+class _StatsRow extends StatelessWidget {
+  const _StatsRow(this.stats, {required this.center});
+
+  final List<Stat> stats;
+  final bool center;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.text;
+    return Wrap(
+      alignment: center ? WrapAlignment.center : WrapAlignment.start,
+      runSpacing: AppSpacing.md,
+      children: [
+        for (final (i, s) in stats.indexed)
+          Container(
+            padding: EdgeInsets.only(
+              left: i == 0 ? 0 : AppSpacing.lg,
+              right: AppSpacing.lg,
+            ),
+            decoration: BoxDecoration(
+              border: i == 0
+                  ? null
+                  : Border(left: BorderSide(color: p.border, width: 1.5)),
+            ),
+            child: Column(
+              crossAxisAlignment: center
+                  ? CrossAxisAlignment.center
+                  : CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.value,
+                  style: t.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: p.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 140),
+                  child: Text(
+                    s.label,
+                    textAlign: center ? TextAlign.center : TextAlign.start,
+                    style: t.bodySmall,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Faint dot grid that fades out from a soft glow at the top right.
+class _DotGridPainter extends CustomPainter {
+  _DotGridPainter({required this.color, required this.glow});
+
+  final Color color;
+  final Color glow;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width * 0.75, size.height * 0.35);
+    final maxD = size.longestSide * 0.7;
+    canvas.drawCircle(
+      center,
+      maxD * 0.6,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [glow.withValues(alpha: 0.10), glow.withValues(alpha: 0)],
+        ).createShader(Rect.fromCircle(center: center, radius: maxD * 0.6)),
+    );
+    const gap = 26.0;
+    final dot = Paint();
+    for (var y = gap / 2; y < size.height; y += gap) {
+      for (var x = gap / 2; x < size.width; x += gap) {
+        final d = (Offset(x, y) - center).distance / maxD;
+        final a = (1 - d).clamp(0.0, 1.0) * 0.22;
+        if (a < 0.02) continue;
+        dot.color = color.withValues(alpha: a);
+        canvas.drawCircle(Offset(x, y), 1.1, dot);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DotGridPainter old) =>
+      old.color != color || old.glow != glow;
 }
 
 /// GitHub / LinkedIn / email icon buttons (hidden when a link is empty).
@@ -238,13 +480,19 @@ class _Roles extends StatelessWidget {
   }
 }
 
-/// Round photo with a soft gradient blob slowly circling behind it
-/// (the only thing on the page that animates forever).
+/// Round photo inside a slowly turning gradient ring, a soft glow behind,
+/// and the core stack floating around it. The hero is the only place with
+/// endless motion; all of it stops with "reduce motion".
 class _HeroPhoto extends StatefulWidget {
-  const _HeroPhoto({required this.profile, required this.size});
+  const _HeroPhoto({
+    required this.profile,
+    required this.size,
+    this.showBadges = true,
+  });
 
   final Profile profile;
   final double size;
+  final bool showBadges;
 
   @override
   State<_HeroPhoto> createState() => _HeroPhotoState();
@@ -254,7 +502,7 @@ class _HeroPhotoState extends State<_HeroPhoto>
     with SingleTickerProviderStateMixin {
   late final _c = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 16),
+    duration: const Duration(seconds: 14),
   );
 
   @override
@@ -277,6 +525,7 @@ class _HeroPhotoState extends State<_HeroPhoto>
   Widget build(BuildContext context) {
     final p = context.palette;
     final s = widget.size;
+    final box = s * 1.4;
     final name = widget.profile.name.trim();
     final initials = name
         .split(RegExp(r'\s+'))
@@ -285,46 +534,67 @@ class _HeroPhotoState extends State<_HeroPhoto>
         .map((w) => w[0].toUpperCase())
         .join();
 
-    Widget blob(Color color, double phase) => AnimatedBuilder(
-      animation: _c,
-      builder: (_, child) {
-        final a = (_c.value + phase) * 2 * math.pi;
-        return Transform.translate(
-          offset: Offset(math.cos(a) * s * 0.08, math.sin(a) * s * 0.08),
-          child: child,
-        );
-      },
-      child: Container(
-        width: s * 1.25,
-        height: s * 1.25,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [
-              color.withValues(alpha: context.isDark ? 0.35 : 0.28),
-              color.withValues(alpha: 0),
-            ],
-          ),
-        ),
-      ),
-    );
+    const spots = [
+      Alignment(-1, -0.62),
+      Alignment(1, -0.82),
+      Alignment(-0.96, 0.7),
+      Alignment(1, 0.5),
+    ];
+    final badges = widget.showBadges
+        ? widget.profile.focus.take(spots.length).toList()
+        : const <String>[];
 
     return SizedBox(
-      width: s * 1.3,
-      height: s * 1.3,
+      width: box,
+      height: box,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          RepaintBoundary(child: blob(p.primary, 0)),
-          RepaintBoundary(child: blob(p.accent, 0.5)),
           Container(
-            width: s,
-            height: s,
+            width: s * 1.35,
+            height: s * 1.35,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: p.border, width: 4),
+              gradient: RadialGradient(
+                colors: [
+                  p.primary.withValues(alpha: context.isDark ? 0.30 : 0.18),
+                  p.accent.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+          RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (_, child) =>
+                  Transform.rotate(angle: _c.value * 2 * math.pi, child: child),
+              child: Container(
+                width: s + 14,
+                height: s + 14,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: SweepGradient(
+                    colors: [
+                      p.primary,
+                      p.accent,
+                      p.primary.withValues(alpha: 0.15),
+                      p.primary,
+                    ],
+                    stops: const [0, 0.35, 0.7, 1],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Container(
+            width: s + 4,
+            height: s + 4,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: p.background,
               boxShadow: AppShadows.cardHover(context.brightness),
             ),
+            padding: const EdgeInsets.all(4),
             child: ClipOval(
               child: SmartImage(
                 widget.profile.photoUrl,
@@ -343,9 +613,67 @@ class _HeroPhotoState extends State<_HeroPhoto>
               ),
             ),
           ),
+          for (final (i, label) in badges.indexed)
+            Align(
+              alignment: spots[i],
+              child: _FloatingBadge(label: label, index: i),
+            ),
         ],
       ),
     );
+  }
+}
+
+class _FloatingBadge extends StatelessWidget {
+  const _FloatingBadge({required this.label, required this.index});
+
+  final String label;
+  final int index;
+
+  static const _icons = [
+    Icons.phone_iphone_rounded,
+    Icons.web_rounded,
+    Icons.dashboard_customize_outlined,
+    Icons.storage_rounded,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final badge = Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: AppRadius.pillBorder,
+        border: Border.all(color: p.border),
+        boxShadow: AppShadows.cardHover(context.brightness),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(_icons[index % _icons.length], size: 16, color: p.primary),
+          const SizedBox(width: AppSpacing.xs),
+          Text(
+            label,
+            style: context.text.labelMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+    if (context.reduceMotion) return badge;
+    return badge
+        .animate(onPlay: (c) => c.repeat(reverse: true))
+        .moveY(
+          begin: 0,
+          end: -8,
+          duration: (2200 + index * 350).ms,
+          curve: Curves.easeInOut,
+        );
   }
 }
 
