@@ -2,8 +2,9 @@
 
     python scripts/make_brand_images.py
 
-- web/favicon.png, web/icons/Icon-192/512.png, Icon-maskable-192/512.png:
-  "KR" monogram on the aurora gradient (blue -> violet -> cyan).
+- web/favicon.png, web/icons/Icon-192/512.png: profile photo (zoomed on the
+  face) in the aurora ring (blue -> violet -> cyan). Icon-maskable-192/512:
+  the photo full-bleed. monogram() keeps the old "KR" icon if needed.
 - web/og-image.png (1200x630): link preview card for LinkedIn/Telegram/...
   with photo, name, role and stack.
 
@@ -70,6 +71,36 @@ def monogram(size, maskable=False):
     box = d.textbbox((0, 0), 'KR', font=font)
     tw, th = box[2] - box[0], box[3] - box[1]
     d.text(((s - tw) / 2 - box[0], (s - th) / 2 - box[1]), 'KR', font=font, fill=(255, 255, 255, 255))
+    return icon.resize((size, size), Image.LANCZOS)
+
+
+def photo_icon(path, size, maskable=False):
+    """Profile photo zoomed on the face. Normal: circle in the aurora ring
+    on a transparent background. Maskable: full-bleed square (the OS crops)."""
+    s = size * 4
+    im = Image.open(path).convert('RGB')
+    side = min(im.size)
+    # zoom towards the face (head-and-shoulders photo): 70% of the short side
+    crop = int(side * 0.70)
+    cx, cy = im.width // 2, int(im.height * 0.40)
+    box = (cx - crop // 2, max(0, cy - crop // 2), cx + crop // 2, max(0, cy - crop // 2) + crop)
+    face = im.crop(box)
+    if maskable:
+        return face.resize((size, size), Image.LANCZOS)
+    ring = int(s * 0.07)
+    gap = int(s * 0.025)
+    icon = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    m = Image.new('L', (s, s), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, s - 1, s - 1), fill=255)
+    icon.paste(aurora((s, s)).convert('RGBA'), (0, 0), m)
+    inner = s - 2 * ring
+    m2 = Image.new('L', (inner, inner), 0)
+    ImageDraw.Draw(m2).ellipse((0, 0, inner - 1, inner - 1), fill=255)
+    icon.paste(Image.new('RGBA', (inner, inner), (255, 255, 255, 255)), (ring, ring), m2)
+    ph = inner - 2 * gap
+    m3 = Image.new('L', (ph, ph), 0)
+    ImageDraw.Draw(m3).ellipse((0, 0, ph - 1, ph - 1), fill=255)
+    icon.paste(face.resize((ph, ph), Image.LANCZOS), (ring + gap, ring + gap), m3)
     return icon.resize((size, size), Image.LANCZOS)
 
 
@@ -148,11 +179,12 @@ def og_image(photo, out):
 
 
 if __name__ == '__main__':
-    monogram(64).save('web/favicon.png', optimize=True)
+    photo = 'assets/images/profile-2026.jpg'
+    photo_icon(photo, 64).save('web/favicon.png', optimize=True)
     for n in (192, 512):
-        monogram(n).save(f'web/icons/Icon-{n}.png', optimize=True)
-        monogram(n, maskable=True).convert('RGB').save(f'web/icons/Icon-maskable-{n}.png', optimize=True)
-    og_image('assets/images/profile-2026.jpg', 'web/og-image.png')
+        photo_icon(photo, n).save(f'web/icons/Icon-{n}.png', optimize=True)
+        photo_icon(photo, n, maskable=True).save(f'web/icons/Icon-maskable-{n}.png', optimize=True)
+    og_image(photo, 'web/og-image.png')
     for f in ['web/favicon.png', 'web/icons/Icon-192.png', 'web/icons/Icon-512.png',
               'web/icons/Icon-maskable-512.png', 'web/og-image.png']:
         print(f, Image.open(f).size, os.path.getsize(f) // 1024, 'KB')

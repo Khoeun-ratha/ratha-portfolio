@@ -14,7 +14,7 @@ class PortfolioApp extends StatelessWidget {
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: themeController,
       builder: (_, mode, _) => MaterialApp(
-        title: 'Portfolio',
+        title: 'Khoeun Ratha | Software Developer',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
