@@ -730,7 +730,7 @@ class _ProjectDialog extends StatelessWidget {
                         project.imageUrl.trim().isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.sm),
                       Text(
-                        'SCREENSHOT',
+                        'PREVIEW · DESKTOP & MOBILE',
                         style: t.labelSmall?.copyWith(
                           color: p.textSecondary,
                           fontWeight: FontWeight.w700,

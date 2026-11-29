@@ -237,7 +237,7 @@
         "TypeScript",
         "Tailwind CSS"
       ],
-      "imageUrl": "assets/images/projects/crimetip.jpg",
+      "imageUrl": "assets/images/projects/crimetip-showcase.jpg",
       "liveUrl": "https://crimetip.police.gov.kh/",
       "githubUrl": "",
       "order": 1,
@@ -354,7 +354,7 @@
         "jQuery",
         "Bootstrap"
       ],
-      "imageUrl": "assets/images/projects/kirivong.jpg",
+      "imageUrl": "assets/images/projects/kirivong-showcase.jpg",
       "liveUrl": "https://digital-library.cloudnet.com.kh/",
       "githubUrl": "",
       "order": 5,
