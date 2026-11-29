@@ -101,11 +101,15 @@ class IconLink extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
+    this.color,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
+
+  /// Icon color (defaults to the text color).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +121,7 @@ class IconLink extends StatelessWidget {
         side: BorderSide(color: p.border),
         hoverColor: p.primary.withValues(alpha: 0.08),
       ),
-      icon: Icon(icon, size: 20, color: p.textPrimary),
+      icon: Icon(icon, size: 20, color: color ?? p.textPrimary),
     );
   }
 }

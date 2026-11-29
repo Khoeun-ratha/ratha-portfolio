@@ -7,6 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../models/models.dart';
 import '../services/portfolio_repository.dart';
 import '../theme/theme.dart';
+import '../utils/contact_channels.dart';
 import '../utils/links.dart';
 import '../widgets/async_view.dart';
 import '../widgets/buttons.dart';
@@ -474,7 +475,8 @@ class _DotGridPainter extends CustomPainter {
       old.color != color || old.glow != glow;
 }
 
-/// GitHub / LinkedIn / email icon buttons (hidden when a link is empty).
+/// Brand-logo buttons for every contact channel except the phone number
+/// (hidden when a value is empty).
 class SocialLinks extends StatelessWidget {
   const SocialLinks({super.key, required this.profile, this.center = false});
 
@@ -483,17 +485,21 @@ class SocialLinks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final links = [
-      (Icons.code_rounded, 'GitHub', profile.github),
-      (Icons.work_outline_rounded, 'LinkedIn', profile.linkedin),
-      (Icons.mail_outline_rounded, 'Email', profile.email),
-    ].where((l) => linkUri(l.$3) != null);
+    final p = context.palette;
+    final links = ContactChannel.of(profile)
+        .where((c) => c.label != 'Phone' && linkUri(c.url) != null);
     return Wrap(
       spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
       alignment: center ? WrapAlignment.center : WrapAlignment.start,
       children: [
-        for (final (icon, label, url) in links)
-          IconLink(icon: icon, tooltip: label, onPressed: () => openLink(url)),
+        for (final c in links)
+          IconLink(
+            icon: c.icon,
+            tooltip: '${c.label}: ${c.display}',
+            color: c.colorOn(p.background, p.textPrimary, p.primary),
+            onPressed: () => openLink(c.url),
+          ),
       ],
     );
   }

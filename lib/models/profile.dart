@@ -10,6 +10,9 @@ class Profile {
     required this.email,
     required this.linkedin,
     required this.github,
+    this.telegram = '',
+    this.facebook = '',
+    this.phone = '',
     this.location = '',
     this.availability = '',
     this.focus = const [],
@@ -32,6 +35,13 @@ class Profile {
   final String email;
   final String linkedin;
   final String github;
+
+  /// Telegram username ("@name") or t.me link.
+  final String telegram;
+  final String facebook;
+
+  /// Public phone in international form, e.g. "+855 87 407 079".
+  final String phone;
 
   /// e.g. "Phnom Penh, Cambodia" (city level only, never a street).
   final String location;
@@ -63,6 +73,9 @@ class Profile {
     email: m['email'] as String? ?? '',
     linkedin: m['linkedin'] as String? ?? '',
     github: m['github'] as String? ?? '',
+    telegram: m['telegram'] as String? ?? '',
+    facebook: m['facebook'] as String? ?? '',
+    phone: m['phone'] as String? ?? '',
     location: m['location'] as String? ?? '',
     availability: m['availability'] as String? ?? '',
     focus: List<String>.from((m['focus'] as List?) ?? const []),
@@ -80,6 +93,9 @@ class Profile {
     'email': email,
     'linkedin': linkedin,
     'github': github,
+    'telegram': telegram,
+    'facebook': facebook,
+    'phone': phone,
     'location': location,
     'availability': availability,
     'focus': focus,

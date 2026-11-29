@@ -4,8 +4,8 @@ import '../theme/theme.dart';
 
 /// Brand logos used on the site, from Simple Icons (CC0), subset into
 /// assets/fonts/TechLogos.ttf so visitors download ~9 KB instead of the
-/// full 1.3 MB font. To add a logo: re-run the subset command in noted.txt
-/// with the new codepoint, then add it here.
+/// full 1.3 MB font. To add a logo: add its codepoint in
+/// scripts/make_logo_font.py, re-run it, then add it here.
 abstract final class TechLogos {
   static const IconData flutter = IconData(0xedf4, fontFamily: 'TechLogos');
   static const IconData dart = IconData(0xecba, fontFamily: 'TechLogos');
@@ -34,6 +34,11 @@ abstract final class TechLogos {
   static const IconData github = IconData(0xee5e, fontFamily: 'TechLogos');
   static const IconData git = IconData(0xee55, fontFamily: 'TechLogos');
   static const IconData getx = IconData(0xee4d, fontFamily: 'TechLogos');
+  static const IconData facebook = IconData(0xeda7, fontFamily: 'TechLogos');
+  static const IconData telegram = IconData(0xf58e, fontFamily: 'TechLogos');
+
+  /// Drawn in scripts/make_logo_font.py (not in Simple Icons).
+  static const IconData linkedin = IconData(0xe000, fontFamily: 'TechLogos');
 }
 
 /// Official brand colors (Simple Icons).
@@ -65,6 +70,9 @@ abstract final class TechColors {
   static const Color github = Color(0xff181717);
   static const Color git = Color(0xfff03c2e);
   static const Color getx = Color(0xff8a2be2);
+  static const Color facebook = Color(0xff0866ff);
+  static const Color telegram = Color(0xff26a5e4);
+  static const Color linkedin = Color(0xff0a66c2);
 }
 
 /// Logo + brand color for a technology name ("Vue 3 + Pinia", "Node.js",

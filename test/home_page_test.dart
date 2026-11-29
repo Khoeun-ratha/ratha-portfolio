@@ -7,6 +7,7 @@ import 'package:portfolio/sections/projects_section.dart';
 import 'package:portfolio/sections/skills_section.dart';
 import 'package:portfolio/services/portfolio_repository.dart';
 import 'package:portfolio/theme/theme.dart';
+import 'package:portfolio/utils/contact_channels.dart';
 import 'package:portfolio/utils/links.dart';
 import 'package:portfolio/widgets/tech_icon.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -240,6 +241,32 @@ void main() {
       );
       expect(linkUri(''), isNull);
       expect(linkUri('TODO https://x'), isNull);
+    });
+
+    test('contact channels: order, display text and links', () {
+      final p = Profile.fromMap({
+        'phone': '+855 87 407 079',
+        'telegram': '@khoeunratha26',
+        'linkedin': 'https://www.linkedin.com/in/ratha-khoeun-87370431b',
+        'facebook': 'https://web.facebook.com/khoeun.ratha.26',
+        'github': 'https://github.com/Khoeun-ratha',
+      });
+      final c = ContactChannel.of(p);
+      expect(c.map((e) => e.label), [
+        'Phone',
+        'Telegram',
+        'LinkedIn',
+        'Facebook',
+        'GitHub',
+      ]);
+      expect(c[0].url, 'tel:+85587407079');
+      expect(c[1].display, '@khoeunratha26');
+      expect(c[1].url, 'https://t.me/khoeunratha26');
+      expect(c[2].icon, TechLogos.linkedin);
+      expect(c[3].display, 'facebook.com/khoeun.ratha.26');
+      expect(ContactChannel.telegramUser('https://t.me/abc'), 'abc');
+      expect(ContactChannel.of(Profile.fromMap({})), isEmpty);
+      expect(linkUri(c[0].url).toString(), 'tel:+85587407079');
     });
 
     test('skills grouped in order', () {

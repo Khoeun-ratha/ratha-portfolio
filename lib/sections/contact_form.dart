@@ -228,7 +228,7 @@ class _ContactFormState extends State<ContactForm> {
                     Expanded(
                       child: Text(
                         "Couldn't send your message. Please try again, or "
-                        'email me directly.',
+                        'message me on Telegram.',
                         style: t.bodySmall?.copyWith(color: p.error),
                       ),
                     ),

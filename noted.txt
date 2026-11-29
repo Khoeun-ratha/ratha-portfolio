@@ -567,12 +567,17 @@ LAUNCH POLISH (2026-11-29)
 ---------------------------------------------------------------------
 - Favicon + app icons + link-preview card (web/og-image.png, 1200x630):
     python scripts/make_brand_images.py     (re-run after photo/role change)
-- Tech logos font: assets/fonts/TechLogos.ttf = Simple Icons subset (27
-  logos, 9 KB instead of 1.3 MB). To add a logo: find its codepoint in the
-  simple_icons package (icon_data.g.dart), add it to the --unicodes list:
-    python -m fontTools.subset <SimpleIcons.ttf> --unicodes=U+EDF4,... ^
-      --output-file=assets/fonts/TechLogos.ttf --no-hinting --desubroutinize
-  then add the IconData + color in lib/widgets/tech_icon.dart.
+- Tech logos font: assets/fonts/TechLogos.ttf = Simple Icons subset
+  (29 logos) + a hand-drawn LinkedIn mark (U+E000; Simple Icons dropped
+  LinkedIn), ~9 KB instead of 1.3 MB. Rebuild with
+    python scripts/make_logo_font.py
+  To add a logo: put its codepoint (simple_icons icon_data.g.dart) in
+  CODEPOINTS there, re-run, then add the IconData + color in
+  lib/widgets/tech_icon.dart.
+- Contact channels (2026-11-29): phone, Telegram, LinkedIn, Facebook,
+  GitHub in profile/main (fields phone, telegram, facebook, linkedin,
+  github). Shown with brand logos in the hero, footer and Contact section
+  (lib/utils/contact_channels.dart). Empty field = hidden.
 - SEO: canonical, description, Open Graph + Twitter large card, JSON-LD
   Person, noscript summary, robots.txt, sitemap.xml (all in web/).
 - Removed unused package firebase_analytics.

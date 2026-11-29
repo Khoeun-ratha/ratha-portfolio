@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/models.dart';
 import '../services/portfolio_repository.dart';
 import '../theme/theme.dart';
+import '../utils/contact_channels.dart';
 import '../utils/links.dart';
 import '../widgets/app_card.dart';
 import '../widgets/tilt_spotlight.dart';
@@ -12,7 +13,8 @@ import '../widgets/reveal.dart';
 import '../widgets/section.dart';
 import 'contact_form.dart';
 
-/// Contact links (email, LinkedIn, GitHub) + contact form (STEP 7).
+/// Contact channels (phone, Telegram, LinkedIn, Facebook, GitHub) with
+/// brand logos + contact form (STEP 7).
 /// Wide screens: links left, form right. Narrow: form first, links below.
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key, required this.repository});
@@ -33,19 +35,17 @@ class ContactSection extends StatelessWidget {
       ),
       builder: (context, profile) {
         if (profile == null) return const SizedBox.shrink();
-        final items = [
-          (Icons.mail_outline_rounded, 'Email', profile.email),
-          (Icons.work_outline_rounded, 'LinkedIn', profile.linkedin),
-          (Icons.code_rounded, 'GitHub', profile.github),
-        ].where((c) => linkUri(c.$3) != null).toList();
+        final items = ContactChannel.of(profile)
+            .where((c) => linkUri(c.url) != null)
+            .toList();
         return Column(
           children: [
-            for (final (i, (icon, label, value)) in items.indexed)
+            for (final (i, c) in items.indexed)
               Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm + 4),
                 child: Reveal(
                   delay: i * AppMotion.staggerMs,
-                  child: _ContactTile(icon: icon, label: label, value: value),
+                  child: _ContactTile(channel: c),
                 ),
               ),
           ],
@@ -82,28 +82,22 @@ class ContactSection extends StatelessWidget {
 }
 
 class _ContactTile extends StatelessWidget {
-  const _ContactTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
+  const _ContactTile({required this.channel});
 
-  final IconData icon;
-  final String label;
-  final String value;
-
-  /// "https://www.linkedin.com/in/x/" -> "linkedin.com/in/x"
-  static String pretty(String v) => v
-      .replaceFirst(RegExp(r'^https?://'), '')
-      .replaceFirst(RegExp(r'^www\.'), '')
-      .replaceFirst(RegExp(r'/$'), '');
+  final ContactChannel channel;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final c = channel;
+    final brand = c.brand ?? p.primary;
+    final logo = c.colorOn(p.surface, p.textPrimary, p.primary);
+    // Filled tile on hover: brand color with a white logo. Near-black
+    // brands (GitHub) use the primary so the tile stays visible.
+    final fill = brand.computeLuminance() < 0.02 ? p.primary : brand;
     return Hoverable(
-      label: '$label: ${pretty(value)}',
-      onTap: () => openLink(value),
+      label: '${c.label}: ${c.display}',
+      onTap: () => openLink(c.url),
       builder: (context, hovered) => TiltSpotlight(
         child: AppCard(
           hovered: hovered,
@@ -115,21 +109,26 @@ class _ContactTile extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: hovered
-                      ? p.primary
-                      : p.primary.withValues(alpha: 0.12),
+                  color: hovered ? fill : fill.withValues(alpha: 0.12),
                   borderRadius: AppRadius.cardBorder,
+                  border: Border.all(
+                    color: hovered ? fill : fill.withValues(alpha: 0.25),
+                  ),
                 ),
-                child: Icon(icon, color: hovered ? p.onPrimary : p.primary),
+                child: Icon(
+                  c.icon,
+                  size: 22,
+                  color: hovered ? Colors.white : logo,
+                ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: context.text.titleSmall),
+                    Text(c.label, style: context.text.titleSmall),
                     Text(
-                      pretty(value),
+                      c.display,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.bodySmall,
