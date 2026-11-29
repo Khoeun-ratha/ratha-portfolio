@@ -217,33 +217,25 @@ class ProjectCover extends StatelessWidget {
     _ => Icons.code_rounded,
   };
 
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
+  /// Cover colors from [Project.colors], or the brand CTA gradient.
+  static List<Color> gradientFor(Project project, AppPalette p) {
     final parsed = [for (final c in project.colors) ?parseHex(c)];
-    final colors = switch (parsed.length) {
+    return switch (parsed.length) {
       0 => [p.ctaStart, p.ctaEnd],
       1 => [parsed.first, Color.lerp(parsed.first, Colors.black, 0.35)!],
       _ => parsed,
     };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final colors = gradientFor(project, p);
     final markColor = colors.first;
     final wide = project.logoWide;
     final hasImage = project.logoUrl.isNotEmpty;
 
-    final logo = project.logoUrl.isNotEmpty
-        ? SmartImage(
-            project.logoUrl,
-            fit: BoxFit.contain,
-            semanticLabel: '${project.title} logo',
-            placeholder: Icon(markFor(project.logoIcon), color: markColor),
-          )
-        : FittedBox(
-            child: Icon(
-              markFor(project.logoIcon),
-              color: markColor,
-              semanticLabel: '${project.title} logo',
-            ),
-          );
+    final logo = ProjectLogo(project: project, color: markColor);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -318,6 +310,69 @@ class ProjectCover extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The product logo image, or the designed mark when there is none.
+class ProjectLogo extends StatelessWidget {
+  const ProjectLogo({super.key, required this.project, required this.color});
+
+  final Project project;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final mark = ProjectCover.markFor(project.logoIcon);
+    if (project.logoUrl.isNotEmpty) {
+      return SmartImage(
+        project.logoUrl,
+        fit: BoxFit.contain,
+        semanticLabel: '${project.title} logo',
+        placeholder: FittedBox(child: Icon(mark, color: color)),
+      );
+    }
+    return FittedBox(
+      child: Icon(mark, color: color, semanticLabel: '${project.title} logo'),
+    );
+  }
+}
+
+/// Logo on a white rounded tile with a ring in the product color. Used in
+/// the details dialog header.
+class ProjectLogoTile extends StatelessWidget {
+  const ProjectLogoTile({super.key, required this.project, this.height = 64});
+
+  final Project project;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = ProjectCover.gradientFor(project, context.palette);
+    final wide = project.logoWide;
+    final hasImage = project.logoUrl.isNotEmpty;
+    return Container(
+      width: wide ? height * 2.2 : height,
+      height: height,
+      padding: EdgeInsets.all(
+        wide ? height * 0.14 : (hasImage ? height * 0.14 : height * 0.22),
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(height * 0.26),
+        border: Border.all(
+          color: colors.first.withValues(alpha: 0.35),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.first.withValues(alpha: 0.25),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: ProjectLogo(project: project, color: colors.first),
     );
   }
 }
@@ -493,8 +548,35 @@ class _ProjectDialog extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(project.title, style: t.headlineSmall),
-                    const SizedBox(height: AppSpacing.xs),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        if (project.hasCover) ...[
+                          ProjectLogoTile(project: project),
+                          const SizedBox(width: AppSpacing.md),
+                        ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (project.category.isNotEmpty) ...[
+                                Text(
+                                  project.category.toUpperCase(),
+                                  style: t.labelSmall?.copyWith(
+                                    color: p.primary,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                                const SizedBox(height: AppSpacing.xxs),
+                              ],
+                              Text(project.title, style: t.headlineSmall),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
                     Text(
                       project.summary,
                       style: t.bodyLarge?.copyWith(color: p.textSecondary),

@@ -91,6 +91,53 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  for (final wide in [false, true]) {
+    testWidgets('details dialog shows the project logo (wide: $wide)', (
+      tester,
+    ) async {
+      await setSize(tester, const Size(375, 800));
+      const project = Project(
+        id: 'x',
+        title: 'A rather long project title for a phone',
+        summary: 'Summary',
+        description: 'Description',
+        techStack: ['Flutter'],
+        imageUrl: '',
+        liveUrl: '',
+        githubUrl: '',
+        order: 0,
+        featured: true,
+        logoIcon: 'shield',
+        colors: ['#1E3A8A', '#0F172A'],
+        category: 'Government',
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showProjectDetails(
+                context,
+                wide
+                    ? Project.fromMap('x', {
+                        ...project.toMap(),
+                        'logoWide': true,
+                      })
+                    : project,
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await settle(tester);
+      expect(find.byType(ProjectLogoTile), findsOneWidget);
+      expect(find.text('GOVERNMENT'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('phone menu opens the drawer', (tester) async {
     await setSize(tester, const Size(375, 800));
     await tester.pumpWidget(app(FakeRepo()));
