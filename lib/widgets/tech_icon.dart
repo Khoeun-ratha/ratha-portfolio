@@ -240,12 +240,13 @@ class TechIcon {
     if (c == null) return primary;
     for (var t = 0.0; t <= 1.0; t += 0.1) {
       final mixed = Color.lerp(c, text, t)!;
-      if (_contrast(mixed, surface) >= 3.5) return mixed;
+      if (contrast(mixed, surface) >= 3.5) return mixed;
     }
     return text;
   }
 
-  static double _contrast(Color a, Color b) {
+  /// WCAG contrast ratio between two colors.
+  static double contrast(Color a, Color b) {
     final la = a.computeLuminance(), lb = b.computeLuminance();
     final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
     return (hi + 0.05) / (lo + 0.05);

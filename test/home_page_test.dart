@@ -264,6 +264,8 @@ void main() {
       expect(c[1].url, 'https://t.me/khoeunratha26');
       expect(c[2].icon, TechLogos.linkedin);
       expect(c[3].display, 'facebook.com/khoeun.ratha.26');
+      expect(c[1].subtitle, isNot(contains('t.me')));
+      expect(c[0].action, 'Call');
       expect(ContactChannel.telegramUser('https://t.me/abc'), 'abc');
       expect(ContactChannel.of(Profile.fromMap({})), isEmpty);
       expect(linkUri(c[0].url).toString(), 'tel:+85587407079');

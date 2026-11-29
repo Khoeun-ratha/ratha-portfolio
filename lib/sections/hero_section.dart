@@ -496,7 +496,7 @@ class SocialLinks extends StatelessWidget {
         for (final c in links)
           IconLink(
             icon: c.icon,
-            tooltip: '${c.label}: ${c.display}',
+            tooltip: c.label,
             color: c.colorOn(p.background, p.textPrimary, p.primary),
             onPressed: () => openLink(c.url),
           ),

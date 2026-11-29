@@ -11,6 +11,8 @@ class ContactChannel {
     required this.label,
     required this.display,
     required this.url,
+    required this.subtitle,
+    required this.action,
   });
 
   final IconData icon;
@@ -20,6 +22,12 @@ class ContactChannel {
   final String label;
   final String display;
   final String url;
+
+  /// Short line under the name, e.g. "Chat with me directly".
+  final String subtitle;
+
+  /// Verb on the action pill, e.g. "Message".
+  final String action;
 
   /// "https://www.linkedin.com/in/x/" -> "linkedin.com/in/x"
   static String pretty(String v) => v
@@ -49,6 +57,8 @@ class ContactChannel {
           label: 'Phone',
           display: p.phone.trim(),
           url: telUrl(p.phone),
+          subtitle: p.phone.trim(),
+          action: 'Call',
         ),
       if (tg.isNotEmpty)
         ContactChannel(
@@ -57,6 +67,8 @@ class ContactChannel {
           label: 'Telegram',
           display: '@$tg',
           url: 'https://t.me/$tg',
+          subtitle: 'Chat with me directly',
+          action: 'Message',
         ),
       if (p.email.trim().isNotEmpty)
         ContactChannel(
@@ -65,6 +77,8 @@ class ContactChannel {
           label: 'Email',
           display: p.email.trim(),
           url: p.email.trim(),
+          subtitle: 'Write me an email',
+          action: 'Email',
         ),
       if (p.linkedin.trim().isNotEmpty)
         ContactChannel(
@@ -73,6 +87,8 @@ class ContactChannel {
           label: 'LinkedIn',
           display: pretty(p.linkedin),
           url: p.linkedin.trim(),
+          subtitle: 'Professional profile',
+          action: 'Connect',
         ),
       if (p.facebook.trim().isNotEmpty)
         ContactChannel(
@@ -81,6 +97,8 @@ class ContactChannel {
           label: 'Facebook',
           display: pretty(p.facebook),
           url: p.facebook.trim(),
+          subtitle: 'Follow my updates',
+          action: 'Follow',
         ),
       if (p.github.trim().isNotEmpty)
         ContactChannel(
@@ -89,6 +107,8 @@ class ContactChannel {
           label: 'GitHub',
           display: pretty(p.github),
           url: p.github.trim(),
+          subtitle: 'Code and repositories',
+          action: 'View',
         ),
     ];
   }
