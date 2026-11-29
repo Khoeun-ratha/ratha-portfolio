@@ -217,57 +217,60 @@ class _Brand extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm),
-              Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.text.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        height: 1.15,
+              // Phones: photo only (the name is in the hero right below).
+              if (!context.isMobile) ...[
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          height: 1.15,
+                        ),
                       ),
-                    ),
-                    if (role.isNotEmpty) ...[
-                      const SizedBox(height: 3),
-                      // Small caps line in the brand gradient, with a dot.
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              gradient: p.brandGradient,
-                              shape: BoxShape.circle,
+                      if (role.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        // Small caps line in the brand gradient, with a dot.
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                gradient: p.brandGradient,
+                                shape: BoxShape.circle,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: GradientText(
-                                role.toUpperCase(),
-                                style: context.text.labelSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 1.4,
-                                  fontSize: context.isMobile ? 9.5 : 10.5,
-                                  height: 1.1,
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: GradientText(
+                                  role.toUpperCase(),
+                                  style: context.text.labelSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 1.4,
+                                    fontSize: 10.5,
+                                    height: 1.1,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
