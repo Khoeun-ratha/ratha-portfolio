@@ -139,6 +139,61 @@ void main() {
     });
   }
 
+  for (final size in [const Size(375, 800), const Size(1440, 900)]) {
+    testWidgets('details dialog: web + mobile panels (${size.width})', (
+      tester,
+    ) async {
+      await setSize(tester, size);
+      final project = Project.fromMap('m', {
+        'title': 'Crime Tip',
+        'summary': 'Summary',
+        'description': 'What it is: a site.\n\nMobile app: a Flutter app.\n\nI worked on it.',
+        'techStack': ['Angular', 'TypeScript'],
+        'mobileTech': ['Flutter', 'Dart'],
+        'liveUrl': 'https://crimetip.police.gov.kh/',
+        'appStoreUrl': 'https://apps.apple.com/app/id1',
+        'playStoreUrl': 'https://play.google.com/store/apps/details?id=x',
+        'colors': ['#1E3A8A'],
+        'logoIcon': 'shield',
+      });
+      expect(project.platforms, ['Web', 'Android', 'iOS']);
+      expect(project.allTech, ['Flutter', 'Dart', 'Angular', 'TypeScript']);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark(),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Column(
+                children: [
+                  SizedBox(
+                    width: 360,
+                    height: 520,
+                    child: ProjectCard(project: project),
+                  ),
+                  TextButton(
+                    onPressed: () => showProjectDetails(context, project),
+                    child: const Text('open'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await settle(tester);
+      expect(find.text('Web + Mobile'), findsOneWidget);
+      await tester.tap(find.text('open'));
+      await settle(tester);
+      expect(find.text('Web app'), findsOneWidget);
+      expect(find.text('Mobile app'), findsOneWidget);
+      expect(find.text('App Store'), findsOneWidget);
+      expect(find.text('Google Play'), findsOneWidget);
+      expect(find.text('A Flutter app.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
   testWidgets('phone menu opens the drawer', (tester) async {
     await setSize(tester, const Size(375, 800));
     await tester.pumpWidget(app(FakeRepo()));

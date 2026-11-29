@@ -36,6 +36,9 @@ abstract final class TechLogos {
   static const IconData getx = IconData(0xee4d, fontFamily: 'TechLogos');
   static const IconData facebook = IconData(0xeda7, fontFamily: 'TechLogos');
   static const IconData telegram = IconData(0xf58e, fontFamily: 'TechLogos');
+  static const IconData android = IconData(0xea7e, fontFamily: 'TechLogos');
+  static const IconData apple = IconData(0xeac3, fontFamily: 'TechLogos');
+  static const IconData appstore = IconData(0xeabe, fontFamily: 'TechLogos');
 
   /// Drawn in scripts/make_logo_font.py (not in Simple Icons).
   static const IconData linkedin = IconData(0xe000, fontFamily: 'TechLogos');
@@ -72,6 +75,9 @@ abstract final class TechColors {
   static const Color getx = Color(0xff8a2be2);
   static const Color facebook = Color(0xff0866ff);
   static const Color telegram = Color(0xff26a5e4);
+  static const Color android = Color(0xff34a853);
+  static const Color apple = Color(0xff000000);
+  static const Color appstore = Color(0xff0d96f6);
   static const Color linkedin = Color(0xff0a66c2);
 }
 

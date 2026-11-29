@@ -230,8 +230,8 @@
   "projects": {
     "crimetip": {
       "title": "Crime Tip, Cambodian National Police",
-      "summary": "The police's public crime-reporting app: report crimes and online scams, or call for help with one SOS button.",
-      "description": "What it is: the Cambodian National Police's public site for reporting crimes, live at crimetip.police.gov.kh.\n\nFeatures: report a crime or a suspicious case, file an online-scam complaint, request emergency help for foreigners, find police stations and embassies, and call the 24/7 emergency line or police, fire and ambulance numbers. Reports are filled in step by step and kept as drafts until they are sent. Mobile-first design with an SOS button and a language switch.\n\nI worked on this project as part of the team that built it.",
+      "summary": "The police's crime-reporting website and mobile app: report crimes and online scams, or call for help with one SOS button.",
+      "description": "What it is: the Cambodian National Police's public site for reporting crimes, live at crimetip.police.gov.kh.\n\nFeatures: report a crime or a suspicious case, file an online-scam complaint, request emergency help for foreigners, find police stations and embassies, and call the 24/7 emergency line or police, fire and ambulance numbers. Reports are filled in step by step and kept as drafts until they are sent. Mobile-first design with an SOS button and a language switch.\n\nMobile app: a Flutter app for Android and iOS, published as \"Crime Tip\" on Google Play and the App Store, with the same reporting, SOS and help features as the website.\n\nI worked on this project as part of the team that built the web and mobile apps.",
       "techStack": [
         "Angular",
         "TypeScript",
@@ -249,12 +249,18 @@
       ],
       "logoUrl": "assets/images/logos/crimetip.png",
       "logoWide": false,
-      "category": "Government"
+      "category": "Government",
+      "mobileTech": [
+        "Flutter",
+        "Dart"
+      ],
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=kh.gov.fits.fits_mobile",
+      "appStoreUrl": "https://apps.apple.com/app/id6818046914"
     },
     "globeso": {
       "title": "GlobeSO SuperApp",
-      "summary": "A social and shopping super app: news feed, stories, reels, live video, chat and an online shop in one place.",
-      "description": "What it is: GlobeSO, a super app that combines a social network with e-commerce, live at globeso.com.\n\nFeatures: posts with photo and video, stories, reels and live video, friends and following, chat, a shop with daily deals, orders and favourites, product requests, a shopping assistant and importing products from China, plus a seller dashboard.\n\nI worked on this project as part of the team that built it.",
+      "summary": "A social and shopping super app on web and mobile: news feed, stories, reels, live video, chat and an online shop.",
+      "description": "What it is: GlobeSO, a super app that combines a social network with e-commerce, live at globeso.com.\n\nFeatures: posts with photo and video, stories, reels and live video, friends and following, chat, a shop with daily deals, orders and favourites, product requests, a shopping assistant and importing products from China, plus a seller dashboard.\n\nMobile app: a Flutter app for Android and iOS, published as \"GlobeSO Super App\" on Google Play and the App Store.\n\nI worked on this project as part of the team that built the web and mobile apps.",
       "techStack": [
         "Angular",
         "TypeScript"
@@ -271,12 +277,18 @@
       ],
       "logoIcon": "globe",
       "logoWide": false,
-      "category": "Super App"
+      "category": "Super App",
+      "mobileTech": [
+        "Flutter",
+        "Dart"
+      ],
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=globeso.com.globeso",
+      "appStoreUrl": "https://apps.apple.com/app/id1450485005"
     },
     "agritech": {
       "title": "AgriTech Farm Management",
-      "summary": "A precision farming platform: farm maps, crop cycles, tasks, weather, irrigation and AI recommendations.",
-      "description": "What it is: AgriTech, a precision farm platform for farm owners and their teams.\n\nFeatures: a dashboard with farm area, yield forecast, water usage, profit and risk level; farm maps with plots and zones; crop cycles and farm tasks; team members; live weather; AI recommendations in Khmer; leaf scanning and irrigation tools; and a marketplace where verified companies can publish products.\n\nI worked on this project as part of the team that built it.",
+      "summary": "A precision farming platform on web and mobile: farm maps, crop cycles, tasks, weather, irrigation and AI recommendations.",
+      "description": "What it is: AgriTech, a precision farm platform for farm owners and their teams.\n\nFeatures: a dashboard with farm area, yield forecast, water usage, profit and risk level; farm maps with plots and zones; crop cycles and farm tasks; team members; live weather; AI recommendations in Khmer; leaf scanning and irrigation tools; and a marketplace where verified companies can publish products.\n\nMobile app: a Flutter app for Android and iOS, published as \"AgriTech AI\" on Google Play and the App Store, so farm teams can work from the field.\n\nI worked on this project as part of the team that built the web and mobile apps.",
       "techStack": [
         "Vue 3",
         "Pinia",
@@ -296,12 +308,18 @@
       ],
       "logoUrl": "assets/images/logos/agritech.png",
       "logoWide": false,
-      "category": "AgriTech"
+      "category": "AgriTech",
+      "mobileTech": [
+        "Flutter",
+        "Dart"
+      ],
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.cloudnet.agritech",
+      "appStoreUrl": "https://apps.apple.com/app/id6779486374"
     },
     "eragold": {
       "title": "Eragold E-commerce Back Office",
-      "summary": "The back office for the Eragold online store, built on the EcommerceGO platform.",
-      "description": "What it is: the staff back office of the Eragold online store, running on EcommerceGO (ecom.globeso). Staff sign in here to run the store behind the scenes.\n\nI worked on this project as part of the team that built it.",
+      "summary": "The back office and staff mobile app for the Eragold store: sales, warehouse, delivery and HRM.",
+      "description": "What it is: the staff back office of the Eragold online store, running on EcommerceGO (ecom.globeso). Staff sign in here to run the store behind the scenes.\n\nMobile app: a Flutter app for Android and iOS for the company's staff: sales, warehouse and delivery tracking, plus HRM check-in/out and leave requests. It is now published as \"Colee\" on Google Play and the App Store.\n\nI worked on this project as part of the team that built the web and mobile apps.",
       "techStack": [
         "Angular",
         "TypeScript"
@@ -318,7 +336,13 @@
       ],
       "logoUrl": "assets/images/logos/eragold.png",
       "logoWide": true,
-      "category": "E-commerce"
+      "category": "E-commerce",
+      "mobileTech": [
+        "Flutter",
+        "Dart"
+      ],
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.eragold_eragold.eragold_app",
+      "appStoreUrl": "https://apps.apple.com/app/id6759082008"
     },
     "digital-kirivong": {
       "title": "Digital Kirivong",

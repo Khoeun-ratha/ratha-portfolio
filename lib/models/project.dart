@@ -16,6 +16,9 @@ class Project {
     this.logoWide = false,
     this.colors = const [],
     this.category = '',
+    this.mobileTech = const [],
+    this.appStoreUrl = '',
+    this.playStoreUrl = '',
   });
 
   final String id;
@@ -52,6 +55,36 @@ class Project {
   /// Small label on the cover, e.g. "Government", "E-commerce".
   final String category;
 
+  /// Stack of the mobile app, e.g. ["Flutter", "Dart"]. [techStack] is
+  /// the web stack.
+  final List<String> mobileTech;
+
+  /// Published mobile app links (empty = not shown).
+  final String appStoreUrl;
+  final String playStoreUrl;
+
+  bool get hasWeb => liveUrl.trim().isNotEmpty;
+
+  bool get hasMobile =>
+      mobileTech.isNotEmpty ||
+      appStoreUrl.trim().isNotEmpty ||
+      playStoreUrl.trim().isNotEmpty;
+
+  /// Platform labels for the card: Web, Android, iOS.
+  List<String> get platforms => [
+    if (hasWeb) 'Web',
+    if (playStoreUrl.trim().isNotEmpty) 'Android',
+    if (appStoreUrl.trim().isNotEmpty) 'iOS',
+    if (hasMobile && playStoreUrl.trim().isEmpty && appStoreUrl.trim().isEmpty)
+      'Mobile',
+  ];
+
+  /// Mobile stack first (it's the differentiator), then web, no repeats.
+  List<String> get allTech => [
+    for (final t in [...mobileTech, ...techStack])
+      if (t.trim().isNotEmpty) t,
+  ].fold<List<String>>([], (acc, t) => acc.contains(t) ? acc : [...acc, t]);
+
   /// True when the card should show the branded cover instead of the
   /// screenshot.
   bool get hasCover =>
@@ -73,6 +106,9 @@ class Project {
     logoWide: m['logoWide'] as bool? ?? false,
     colors: [for (final c in (m['colors'] as List?) ?? const []) c.toString()],
     category: m['category'] as String? ?? '',
+    mobileTech: List<String>.from(m['mobileTech'] as List? ?? const []),
+    appStoreUrl: m['appStoreUrl'] as String? ?? '',
+    playStoreUrl: m['playStoreUrl'] as String? ?? '',
   );
 
   Map<String, dynamic> toMap() => {
@@ -90,5 +126,8 @@ class Project {
     'logoWide': logoWide,
     'colors': colors,
     'category': category,
+    'mobileTech': mobileTech,
+    'appStoreUrl': appStoreUrl,
+    'playStoreUrl': playStoreUrl,
   };
 }

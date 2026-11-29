@@ -55,8 +55,11 @@ abstract final class SampleContent {
           'Problem: what was hard. What I did: the key work. '
           'Result: a number or outcome.',
       techStack: ['Flutter', 'Firebase'],
+      mobileTech: ['Flutter', 'Dart'],
+      appStoreUrl: 'https://apps.apple.com/',
+      playStoreUrl: 'https://play.google.com/store/apps',
       imageUrl: '',
-      liveUrl: '',
+      liveUrl: 'https://example.com/',
       githubUrl: '',
       order: 1,
       featured: true,

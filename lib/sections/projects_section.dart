@@ -11,6 +11,7 @@ import '../widgets/hoverable.dart';
 import '../widgets/reveal.dart';
 import '../widgets/section.dart';
 import '../widgets/smart_image.dart';
+import '../widgets/tech_icon.dart';
 import 'skills_section.dart';
 
 class ProjectsSection extends StatelessWidget {
@@ -111,10 +112,16 @@ class ProjectCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (project.featured) ...[
-                          const _FeaturedBadge(),
-                          const SizedBox(height: AppSpacing.sm),
-                        ],
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.xs,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            if (project.featured) const _FeaturedBadge(),
+                            PlatformRow(project: project),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
                         Text(project.title, style: t.titleMedium),
                         const SizedBox(height: AppSpacing.xs),
                         Text(
@@ -124,7 +131,7 @@ class ProjectCard extends StatelessWidget {
                           style: t.bodyMedium?.copyWith(color: p.textSecondary),
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        _TechChips(project.techStack),
+                        _TechChips(project.allTech, max: 5),
                         const Spacer(),
                         const SizedBox(height: AppSpacing.sm),
                         ProjectLinks(project: project),
@@ -289,6 +296,27 @@ class ProjectCover extends StatelessWidget {
                 ),
               ),
             ),
+          if (project.hasWeb && project.hasMobile)
+            Positioned(
+              right: AppSpacing.sm,
+              bottom: AppSpacing.sm,
+              child: _CoverPill(
+                icons: const [
+                  Icons.language_rounded,
+                  Icons.phone_iphone_rounded,
+                ],
+                label: 'Web + Mobile',
+              ),
+            )
+          else if (project.hasMobile)
+            Positioned(
+              right: AppSpacing.sm,
+              bottom: AppSpacing.sm,
+              child: _CoverPill(
+                icons: const [Icons.phone_iphone_rounded],
+                label: 'Mobile app',
+              ),
+            ),
           Center(
             child: Container(
               width: wide ? 188 : (hasImage ? 104 : 88),
@@ -406,22 +434,138 @@ class _FeaturedBadge extends StatelessWidget {
 }
 
 class _TechChips extends StatelessWidget {
-  const _TechChips(this.tech);
+  const _TechChips(this.tech, {this.max});
 
   final List<String> tech;
+
+  /// Show at most this many, then a "+N" chip.
+  final int? max;
 
   @override
   Widget build(BuildContext context) {
     if (tech.isEmpty) return const SizedBox.shrink();
+    final p = context.palette;
+    final shown = max == null || tech.length <= max! ? tech : tech.take(max!);
+    final more = tech.length - shown.length;
     return Wrap(
       spacing: AppSpacing.xs - 2,
       runSpacing: AppSpacing.xs - 2,
-      children: [for (final s in tech) SkillChip(s, dense: true)],
+      children: [
+        for (final s in shown) SkillChip(s, dense: true),
+        if (more > 0)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: p.surfaceVariant,
+              borderRadius: AppRadius.pillBorder,
+              border: Border.all(color: p.border),
+            ),
+            child: Text(
+              '+$more',
+              style: context.text.labelSmall?.copyWith(
+                color: p.textSecondary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
 
-/// "Live site" / "Code" text buttons; hidden when the link is empty.
+/// "Web · Android · iOS" with small logos.
+class PlatformRow extends StatelessWidget {
+  const PlatformRow({super.key, required this.project});
+
+  final Project project;
+
+  static IconData iconFor(String platform) => switch (platform) {
+    'Android' => TechLogos.android,
+    'iOS' => TechLogos.apple,
+    'Mobile' => Icons.phone_iphone_rounded,
+    _ => Icons.language_rounded,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final list = project.platforms;
+    if (list.isEmpty) return const SizedBox.shrink();
+    final style = context.text.labelSmall?.copyWith(
+      color: p.textSecondary,
+      fontWeight: FontWeight.w600,
+    );
+    return Semantics(
+      label: 'Platforms: ${list.join(', ')}',
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, name) in list.indexed) ...[
+              if (i > 0)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Container(
+                    width: 3,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: p.textSecondary.withValues(alpha: 0.6),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              Icon(iconFor(name), size: 13, color: p.textSecondary),
+              const SizedBox(width: 4),
+              Text(name, style: style),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Frosted pill on the cover, e.g. [web][phone] "Web + Mobile".
+class _CoverPill extends StatelessWidget {
+  const _CoverPill({required this.icons, required this.label});
+
+  final List<IconData> icons;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.28),
+        borderRadius: AppRadius.pillBorder,
+        border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final i in icons)
+            Padding(
+              padding: const EdgeInsets.only(right: 3),
+              child: Icon(i, size: 13, color: Colors.white),
+            ),
+          const SizedBox(width: 2),
+          Text(
+            label,
+            style: context.text.labelSmall?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Live site" / "Code" text buttons and App Store / Google Play logo
+/// buttons; each hidden when its link is empty.
 class ProjectLinks extends StatelessWidget {
   const ProjectLinks({super.key, required this.project});
 
@@ -429,11 +573,32 @@ class ProjectLinks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final live = linkUri(project.liveUrl) != null;
     final code = linkUri(project.githubUrl) != null;
-    if (!live && !code) return const SizedBox.shrink();
+    final ios = linkUri(project.appStoreUrl) != null;
+    final android = linkUri(project.playStoreUrl) != null;
+    if (!live && !code && !ios && !android) return const SizedBox.shrink();
+    Widget store(IconData icon, Color brand, String tip, String url) =>
+        IconButton(
+          tooltip: tip,
+          onPressed: () => openLink(url),
+          style: IconButton.styleFrom(
+            side: BorderSide(color: p.border),
+            hoverColor: p.primary.withValues(alpha: 0.08),
+          ),
+          icon: Icon(
+            icon,
+            size: 18,
+            color: TechIcon(
+              icon,
+              brand,
+            ).colorOn(p.surface, p.textPrimary, p.primary),
+          ),
+        );
     return Wrap(
       spacing: AppSpacing.xs,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         if (live)
           TextButton.icon(
@@ -446,6 +611,20 @@ class ProjectLinks extends StatelessWidget {
             onPressed: () => openLink(project.githubUrl),
             icon: const Icon(Icons.code_rounded, size: 18),
             label: const Text('Code'),
+          ),
+        if (ios)
+          store(
+            TechLogos.apple,
+            TechColors.apple,
+            'iOS app on the App Store',
+            project.appStoreUrl,
+          ),
+        if (android)
+          store(
+            TechLogos.googleplay,
+            const Color(0xff01875f),
+            'Android app on Google Play',
+            project.playStoreUrl,
           ),
       ],
     );
@@ -536,14 +715,17 @@ class _ProjectDialog extends StatelessWidget {
                       style: t.bodyLarge?.copyWith(color: p.textSecondary),
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    for (final para in project.description.split(
-                      RegExp(r'\n\s*\n'),
-                    ))
-                      if (para.trim().isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                          child: Text(para.trim(), style: t.bodyMedium),
-                        ),
+                    for (final para in _paragraphs(project).main)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                        child: _LeadText(para),
+                      ),
+                    const SizedBox(height: AppSpacing.sm),
+                    PlatformPanels(
+                      project: project,
+                      mobileNote: _paragraphs(project).mobile,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
                     if (project.hasCover &&
                         project.imageUrl.trim().isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.sm),
@@ -575,15 +757,343 @@ class _ProjectDialog extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacing.md),
                     ],
-                    const SizedBox(height: AppSpacing.sm),
-                    _TechChips(project.techStack),
-                    const SizedBox(height: AppSpacing.md),
-                    ProjectLinks(project: project),
+                    if (linkUri(project.githubUrl) != null)
+                      TextButton.icon(
+                        onPressed: () => openLink(project.githubUrl),
+                        icon: const Icon(Icons.code_rounded, size: 18),
+                        label: const Text('Code'),
+                      ),
                   ],
                 ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Description split into the main paragraphs and the "Mobile app: ..."
+/// paragraph (shown inside the mobile panel instead).
+({List<String> main, String mobile}) _paragraphs(Project project) {
+  final main = <String>[];
+  var mobile = '';
+  for (final raw in project.description.split(RegExp(r'\n\s*\n'))) {
+    final para = raw.trim();
+    if (para.isEmpty) continue;
+    if (para.startsWith('Mobile app:')) {
+      final rest = para.substring('Mobile app:'.length).trim();
+      mobile = rest.isEmpty ? rest : rest[0].toUpperCase() + rest.substring(1);
+    } else {
+      main.add(para);
+    }
+  }
+  return (main: main, mobile: mobile);
+}
+
+/// "Features: report a crime..." with the lead-in in bold.
+class _LeadText extends StatelessWidget {
+  const _LeadText(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.text;
+    final m = RegExp(r'^([A-Z][A-Za-z ]{1,20}):\s').firstMatch(text);
+    if (m == null) return Text(text, style: t.bodyMedium);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '${m.group(1)}  ',
+            style: t.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: context.palette.primary,
+            ),
+          ),
+          TextSpan(text: text.substring(m.end)),
+        ],
+      ),
+      style: t.bodyMedium,
+    );
+  }
+}
+
+/// Details dialog: one panel per platform. Web: stack + "Visit website".
+/// Mobile (Flutter): stack, note, App Store / Google Play badges.
+/// Side by side when there is room, stacked on phones.
+class PlatformPanels extends StatelessWidget {
+  const PlatformPanels({
+    super.key,
+    required this.project,
+    this.mobileNote = '',
+  });
+
+  final Project project;
+  final String mobileNote;
+
+  @override
+  Widget build(BuildContext context) {
+    final web = project.hasWeb || project.techStack.isNotEmpty
+        ? _Panel(
+            icon: Icons.language_rounded,
+            title: 'Web app',
+            subtitle: project.hasWeb
+                ? ContactHost.of(project.liveUrl)
+                : 'Browser',
+            tech: project.techStack,
+            actions: [
+              if (linkUri(project.liveUrl) != null)
+                FilledButton.tonalIcon(
+                  onPressed: () => openLink(project.liveUrl),
+                  icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                  label: const Text('Visit website'),
+                ),
+            ],
+          )
+        : null;
+    final mobile = project.hasMobile
+        ? _Panel(
+            icon: Icons.phone_iphone_rounded,
+            title: 'Mobile app',
+            subtitle: [
+              if (project.mobileTech.isNotEmpty) project.mobileTech.first,
+              [
+                if (project.playStoreUrl.isNotEmpty) 'Android',
+                if (project.appStoreUrl.isNotEmpty) 'iOS',
+              ].join(' & '),
+            ].where((s) => s.isNotEmpty).join(' · '),
+            tech: project.mobileTech,
+            note: mobileNote,
+            actions: [
+              if (linkUri(project.appStoreUrl) != null)
+                StoreBadge.appStore(project.appStoreUrl),
+              if (linkUri(project.playStoreUrl) != null)
+                StoreBadge.googlePlay(project.playStoreUrl),
+            ],
+          )
+        : null;
+    final panels = [?web, ?mobile];
+    if (panels.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (panels.length == 2 && box.maxWidth >= 560) {
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: panels[0]),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: panels[1]),
+              ],
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, panel) in panels.indexed) ...[
+              if (i > 0) const SizedBox(height: AppSpacing.md),
+              panel,
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// "https://www.globeso.com/x" -> "globeso.com"
+abstract final class ContactHost {
+  static String of(String url) {
+    final host = Uri.tryParse(url.trim())?.host ?? '';
+    return host.replaceFirst(RegExp(r'^www\.'), '');
+  }
+}
+
+class _Panel extends StatelessWidget {
+  const _Panel({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.tech,
+    required this.actions,
+    this.note = '',
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final List<String> tech;
+  final List<Widget> actions;
+  final String note;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = context.text;
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: p.surfaceVariant.withValues(alpha: 0.6),
+        borderRadius: AppRadius.cardBorder,
+        border: Border.all(color: p.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  gradient: p.brandGradient,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(icon, size: 20, color: Colors.white),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: t.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (subtitle.isNotEmpty)
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.bodySmall?.copyWith(color: p.textSecondary),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (note.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              note,
+              style: t.bodySmall?.copyWith(color: p.textSecondary, height: 1.5),
+            ),
+          ],
+          if (tech.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.sm),
+            _TechChips(tech),
+          ],
+          if (actions.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: actions,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Black store badge: logo + "Download on the / App Store".
+class StoreBadge extends StatelessWidget {
+  const StoreBadge({
+    super.key,
+    required this.icon,
+    required this.small,
+    required this.big,
+    required this.url,
+    required this.tooltip,
+  });
+
+  factory StoreBadge.appStore(String url) => StoreBadge(
+    icon: TechLogos.apple,
+    small: 'Download on the',
+    big: 'App Store',
+    url: url,
+    tooltip: 'iOS app on the App Store',
+  );
+
+  factory StoreBadge.googlePlay(String url) => StoreBadge(
+    icon: TechLogos.googleplay,
+    small: 'Get it on',
+    big: 'Google Play',
+    url: url,
+    tooltip: 'Android app on Google Play',
+  );
+
+  final IconData icon;
+  final String small;
+  final String big;
+  final String url;
+  final String tooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.text;
+    return Hoverable(
+      label: tooltip,
+      onTap: () => openLink(url),
+      builder: (context, hovered) => AnimatedContainer(
+        duration: AppMotion.hover,
+        transform: Matrix4.translationValues(
+          0,
+          hovered && !context.reduceMotion ? -2 : 0,
+          0,
+        ),
+        padding: const EdgeInsets.fromLTRB(10, 6, 14, 6),
+        decoration: BoxDecoration(
+          color: Colors.black,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: hovered ? 0.55 : 0.22),
+          ),
+          boxShadow: hovered
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.30),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  ),
+                ]
+              : const [],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 22, color: Colors.white),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  small,
+                  style: t.labelSmall?.copyWith(
+                    color: Colors.white.withValues(alpha: 0.85),
+                    fontSize: 9.5,
+                    height: 1.1,
+                  ),
+                ),
+                Text(
+                  big,
+                  style: t.titleSmall?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    height: 1.15,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
