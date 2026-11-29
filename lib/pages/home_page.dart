@@ -175,6 +175,7 @@ class _HomePageState extends State<HomePage> {
                 valueListenable: _hidden,
                 builder: (_, _, _) => NavBar(
                   brand: snap.data?.name ?? '',
+                  photoUrl: snap.data?.photoUrl ?? '',
                   sections: _visibleSections,
                   active: _active,
                   scrolled: _scrolled,

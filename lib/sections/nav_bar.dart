@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../theme/theme.dart';
+import '../widgets/smart_image.dart';
 import '../widgets/theme_toggle.dart';
 import 'page_section.dart';
 
@@ -19,9 +20,13 @@ class NavBar extends StatelessWidget {
     required this.active,
     required this.scrolled,
     required this.onSelect,
+    this.photoUrl = '',
   });
 
   final String brand;
+
+  /// Profile photo shown as the brand avatar (initials when empty).
+  final String photoUrl;
 
   /// Sections to show as links (empty sections are left out).
   final List<PageSection> sections;
@@ -75,7 +80,11 @@ class NavBar extends StatelessWidget {
             ),
             child: Row(
               children: [
-                _Brand(brand, onTap: () => onSelect(PageSection.home)),
+                _Brand(
+                  brand,
+                  photoUrl: photoUrl,
+                  onTap: () => onSelect(PageSection.home),
+                ),
                 const Spacer(),
                 if (!mobile)
                   ValueListenableBuilder<PageSection>(
@@ -123,9 +132,10 @@ class NavBar extends StatelessWidget {
 }
 
 class _Brand extends StatelessWidget {
-  const _Brand(this.name, {required this.onTap});
+  const _Brand(this.name, {required this.photoUrl, required this.onTap});
 
   final String name;
+  final String photoUrl;
   final VoidCallback onTap;
 
   @override
@@ -147,17 +157,51 @@ class _Brand extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Photo in a gradient ring (initials until it loads).
               Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
+                width: 40,
+                height: 40,
+                padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   gradient: p.brandGradient,
-                  borderRadius: BorderRadius.circular(10),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: p.primary.withValues(alpha: 0.30),
+                      blurRadius: 12,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
-                child: Text(
-                  initials.isEmpty ? 'P' : initials,
-                  style: context.text.titleSmall?.copyWith(color: p.onPrimary),
+                child: Container(
+                  padding: const EdgeInsets.all(1.5),
+                  decoration: BoxDecoration(
+                    color: p.background,
+                    shape: BoxShape.circle,
+                  ),
+                  child: ClipOval(
+                    // Zoom towards the face: the photo is a head-and-
+                    // shoulders shot.
+                    child: Transform.scale(
+                      scale: 1.45,
+                      alignment: const Alignment(0, -0.45),
+                      child: SmartImage(
+                        photoUrl,
+                        semanticLabel: null,
+                        placeholder: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(gradient: p.brandGradient),
+                          child: Text(
+                            initials.isEmpty ? 'P' : initials,
+                            style: context.text.labelMedium?.copyWith(
+                              color: p.onPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               if (!context.isMobile) ...[
