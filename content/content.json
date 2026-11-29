@@ -265,7 +265,7 @@
         "Angular",
         "TypeScript"
       ],
-      "imageUrl": "",
+      "imageUrl": "assets/images/projects/globeso-showcase.jpg",
       "liveUrl": "https://globeso.com/",
       "githubUrl": "",
       "order": 2,
@@ -296,7 +296,7 @@
         "Tailwind CSS",
         "Google Maps API"
       ],
-      "imageUrl": "",
+      "imageUrl": "assets/images/projects/agritech-showcase.jpg",
       "liveUrl": "https://agritech.icloud-erp.com/dashboard",
       "githubUrl": "",
       "order": 3,
@@ -324,7 +324,7 @@
         "Angular",
         "TypeScript"
       ],
-      "imageUrl": "",
+      "imageUrl": "assets/images/projects/eragold-showcase.jpg",
       "liveUrl": "https://eragold.globeso.com/dashboard",
       "githubUrl": "",
       "order": 4,

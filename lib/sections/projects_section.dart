@@ -255,7 +255,13 @@ class ProjectCover extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const RepaintBoundary(child: CustomPaint(painter: _CoverPainter())),
+          // Clipped: the rings are larger than the cover and would
+          // otherwise paint over the dialog text below it.
+          const ClipRect(
+            child: RepaintBoundary(
+              child: CustomPaint(painter: _CoverPainter()),
+            ),
+          ),
           // light sheen from the top
           DecoratedBox(
             decoration: BoxDecoration(
