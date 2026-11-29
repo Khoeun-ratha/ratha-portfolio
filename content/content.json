@@ -346,8 +346,8 @@
     },
     "digital-kirivong": {
       "title": "Digital Kirivong",
-      "summary": "Bilingual website for the Samdech Vibol Pahna Sok An Cultural Park in Kirivong, with a digital library.",
-      "description": "What it is: the website of the Samdech Vibol Pahna Sok An Cultural Park in Kirivong district, Takeo province.\n\nFeatures: Khmer and English versions; information about the park, Kirivong district and tourism; a digital library; the history of Samdech Sok An; a land-use plan; a photo gallery and a donate button.\n\nI worked on this project as part of the team that built it.",
+      "summary": "Bilingual website and mobile app for the Samdech Vibol Pahna Sok An Cultural Park in Kirivong, with a digital library.",
+      "description": "What it is: the website of the Samdech Vibol Pahna Sok An Cultural Park in Kirivong district, Takeo province.\n\nFeatures: Khmer and English versions; information about the park, Kirivong district and tourism; a digital library; the history of Samdech Sok An; a land-use plan; a photo gallery and a donate button.\n\nMobile app: a Flutter app for Android and iOS, published as \"Kirivong Library\" on Google Play and \"Kirivong Digital\" on the App Store: a free digital library with search and categories, a reader with adjustable font size, night mode and bookmarks, plus tourism highlights, news and culture from Kirivong district.\n\nI worked on this project as part of the team that built the web and mobile apps.",
       "techStack": [
         "Laravel",
         "PHP",
@@ -366,7 +366,13 @@
         "#7C2D12"
       ],
       "logoIcon": "book",
-      "category": "Culture & Tourism"
+      "category": "Culture & Tourism",
+      "mobileTech": [
+        "Flutter",
+        "Dart"
+      ],
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.kirivorng.library_app",
+      "appStoreUrl": "https://apps.apple.com/app/id6743385922"
     }
   },
   "experience": {
