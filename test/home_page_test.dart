@@ -132,7 +132,7 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await settle(tester);
-      expect(find.byType(ProjectLogoTile), findsOneWidget);
+      expect(find.byType(ProjectCover), findsOneWidget);
       expect(find.text('GOVERNMENT'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

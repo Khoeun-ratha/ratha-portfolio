@@ -338,45 +338,6 @@ class ProjectLogo extends StatelessWidget {
   }
 }
 
-/// Logo on a white rounded tile with a ring in the product color. Used in
-/// the details dialog header.
-class ProjectLogoTile extends StatelessWidget {
-  const ProjectLogoTile({super.key, required this.project, this.height = 64});
-
-  final Project project;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = ProjectCover.gradientFor(project, context.palette);
-    final wide = project.logoWide;
-    final hasImage = project.logoUrl.isNotEmpty;
-    return Container(
-      width: wide ? height * 2.2 : height,
-      height: height,
-      padding: EdgeInsets.all(
-        wide ? height * 0.14 : (hasImage ? height * 0.14 : height * 0.22),
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(height * 0.26),
-        border: Border.all(
-          color: colors.first.withValues(alpha: 0.35),
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: colors.first.withValues(alpha: 0.25),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: ProjectLogo(project: project, color: colors.first),
-    );
-  }
-}
-
 /// Decorative rings and dots in white, low opacity.
 class _CoverPainter extends CustomPainter {
   const _CoverPainter();
@@ -527,10 +488,7 @@ class _ProjectDialog extends StatelessWidget {
                 children: [
                   AspectRatio(
                     aspectRatio: 16 / 9,
-                    child: ProjectImage(
-                      project: project,
-                      screenshotFirst: true,
-                    ),
+                    child: ProjectImage(project: project),
                   ),
                   Positioned(
                     top: AppSpacing.xs,
@@ -551,10 +509,6 @@ class _ProjectDialog extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        if (project.hasCover) ...[
-                          ProjectLogoTile(project: project),
-                          const SizedBox(width: AppSpacing.md),
-                        ],
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -590,6 +544,37 @@ class _ProjectDialog extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                           child: Text(para.trim(), style: t.bodyMedium),
                         ),
+                    if (project.hasCover &&
+                        project.imageUrl.trim().isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        'SCREENSHOT',
+                        style: t.labelSmall?.copyWith(
+                          color: p.textSecondary,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: DecoratedBox(
+                          position: DecorationPosition.foreground,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: p.border),
+                          ),
+                          child: AspectRatio(
+                            aspectRatio: 16 / 9,
+                            child: ProjectImage(
+                              project: project,
+                              screenshotFirst: true,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
                     const SizedBox(height: AppSpacing.sm),
                     _TechChips(project.techStack),
                     const SizedBox(height: AppSpacing.md),
