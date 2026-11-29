@@ -176,6 +176,7 @@ class _HomePageState extends State<HomePage> {
                 builder: (_, _, _) => NavBar(
                   brand: snap.data?.name ?? '',
                   photoUrl: snap.data?.photoUrl ?? '',
+                  role: (snap.data?.title ?? '').split(',').first.trim(),
                   sections: _visibleSections,
                   active: _active,
                   scrolled: _scrolled,

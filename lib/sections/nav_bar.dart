@@ -21,12 +21,16 @@ class NavBar extends StatelessWidget {
     required this.scrolled,
     required this.onSelect,
     this.photoUrl = '',
+    this.role = '',
   });
 
   final String brand;
 
   /// Profile photo shown as the brand avatar (initials when empty).
   final String photoUrl;
+
+  /// Job title shown under the name, e.g. "Software Developer".
+  final String role;
 
   /// Sections to show as links (empty sections are left out).
   final List<PageSection> sections;
@@ -80,10 +84,13 @@ class NavBar extends StatelessWidget {
             ),
             child: Row(
               children: [
-                _Brand(
-                  brand,
-                  photoUrl: photoUrl,
-                  onTap: () => onSelect(PageSection.home),
+                Flexible(
+                  child: _Brand(
+                    brand,
+                    photoUrl: photoUrl,
+                    role: role,
+                    onTap: () => onSelect(PageSection.home),
+                  ),
                 ),
                 const Spacer(),
                 if (!mobile)
@@ -132,10 +139,16 @@ class NavBar extends StatelessWidget {
 }
 
 class _Brand extends StatelessWidget {
-  const _Brand(this.name, {required this.photoUrl, required this.onTap});
+  const _Brand(
+    this.name, {
+    required this.photoUrl,
+    required this.role,
+    required this.onTap,
+  });
 
   final String name;
   final String photoUrl;
+  final String role;
   final VoidCallback onTap;
 
   @override
@@ -145,13 +158,13 @@ class _Brand extends StatelessWidget {
     final initials = parts.take(2).map((s) => s[0].toUpperCase()).join();
     return Semantics(
       button: true,
-      label: '$name, back to top',
+      label: '$name, $role, back to top',
       child: InkWell(
         onTap: onTap,
         borderRadius: AppRadius.pillBorder,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.xs,
+            vertical: AppSpacing.xxs,
             horizontal: AppSpacing.xxs,
           ),
           child: Row(
@@ -159,22 +172,22 @@ class _Brand extends StatelessWidget {
             children: [
               // Photo in a gradient ring (initials until it loads).
               Container(
-                width: 40,
-                height: 40,
-                padding: const EdgeInsets.all(2),
+                width: context.isMobile ? 46 : 54,
+                height: context.isMobile ? 46 : 54,
+                padding: const EdgeInsets.all(2.5),
                 decoration: BoxDecoration(
                   gradient: p.brandGradient,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
                       color: p.primary.withValues(alpha: 0.30),
-                      blurRadius: 12,
-                      offset: const Offset(0, 3),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
                     ),
                   ],
                 ),
                 child: Container(
-                  padding: const EdgeInsets.all(1.5),
+                  padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     color: p.background,
                     shape: BoxShape.circle,
@@ -204,10 +217,57 @@ class _Brand extends StatelessWidget {
                   ),
                 ),
               ),
-              if (!context.isMobile) ...[
-                const SizedBox(width: AppSpacing.sm),
-                Text(name, style: context.text.titleMedium),
-              ],
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        height: 1.15,
+                      ),
+                    ),
+                    if (role.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      // Small caps line in the brand gradient, with a dot.
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 6,
+                            height: 6,
+                            decoration: BoxDecoration(
+                              gradient: p.brandGradient,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: GradientText(
+                                role.toUpperCase(),
+                                style: context.text.labelSmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.4,
+                                  fontSize: context.isMobile ? 9.5 : 10.5,
+                                  height: 1.1,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
         ),
